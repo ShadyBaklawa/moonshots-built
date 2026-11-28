@@ -152,3 +152,4 @@
 {"at": "2026-11-27T04:27:01+00:00", "label": "review:ep316-mission-match-board", "est_cost_usd": 0.2792, "turns": 9, "subtype": "success"}
 {"at": "2026-11-27T04:31:33+00:00", "label": "build:ep316-long-odds-lab", "est_cost_usd": 0.6699, "turns": 30, "subtype": "success"}
 {"at": "2026-11-27T04:33:56+00:00", "label": "review:ep316-long-odds-lab", "est_cost_usd": 0.2528, "turns": 14, "subtype": "success"}
+{"at": "2026-11-28T23:45:21+00:00", "label": "extract:can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317", "est_cost_usd": 0.6963, "turns": 5, "subtype": "success"}
