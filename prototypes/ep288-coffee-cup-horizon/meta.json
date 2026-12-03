@@ -2,7 +2,7 @@
   "slug": "ep288-coffee-cup-horizon",
   "title": "Coffee Cup Horizon",
   "one_liner": "Enter what an AI feat costs today and see when it gets cheaper than a cup of coffee.",
-  "headline": "Type in what an AI result costs today, watch an animated log-scale curve fall, and see the exact month it crosses the price of a daily coffee.",
+  "headline": "Type in what an AI result costs today, watch an animated log-scale curve fall, and see the exact month it crosses the price of a daily coffee (or a kWh, a kg, or a year of coffees).",
   "episode": {
     "slug": "should-we-slow-down-ai-progress-moonshots-288",
     "title": "Should we slow down AI progress? | MOONSHOTS #288",
@@ -12,19 +12,19 @@
   },
   "timestamp": "00:58:55",
   "idea_score": 4.55,
-  "version": 3,
+  "version": 4,
   "status": "ready",
   "scores": {
     "works": 9,
-    "fidelity": 9,
+    "fidelity": 8,
     "wow": 7,
     "ux": 8,
     "code": 8,
     "honesty": 9
   },
-  "overall": 8.35,
+  "overall": 8.15,
   "created": "2026-10-11T15:20:51+00:00",
-  "updated": "2026-11-04T14:57:24+00:00",
+  "updated": "2026-12-03T07:59:13+00:00",
   "history": [
     {
       "version": 1,
@@ -48,6 +48,15 @@
       "summary": "A polished, well-labeled exponential-decay visualizer that matches the episode's \"Coffee Cup Horizon\" demo brief closely: podcast-quoted presets, free-form custom math, a second \"year of daily coffees\" line, a shareable URL, and a side-by-side comparison strip. Every illustrative or projected number is clearly flagged in the UI and README, math checks out (122.47×/yr = sqrt(300000/20), crossing dates line up with the on-screen math), and it works cleanly on both desktop and mobile with no console errors.",
       "reasons": [
         "A newer episode (chamath-agi-is-here-anthropics-100b-giveaway-elons-spacex-shares-for-72m-kids-ep-304) revisits this topic: Re-price your shopping cart, salary and rent in kilowatt-hours and kilograms instead of dollars. (Elon predicts conventional money stops mattering and currency becomes power and mass. Peter notes that whoever owns power plants, mines and rockets would then control the money supply.)"
+      ]
+    },
+    {
+      "version": 4,
+      "at": "2026-12-03T07:59:13+00:00",
+      "overall": 8.15,
+      "summary": "This is a faithful, polished build of the \"Coffee Cup Horizon\" brief: a hand-rolled SVG log-scale curve animates toward a dashed coffee-price line, with two podcast-sourced presets, free custom input, a second \"year of daily coffees\" threshold, a shareable URL, and a side-by-side comparison strip. Every podcast figure, projection, and illustrative extension (kWh/kg units, the worker-equivalent panel) is clearly and consistently labeled in the UI, the on-chart badge, and the README, and the exponential math checks out across the chart, readouts, hero chips, and strip cards. No must-fixes found; it's publishable as-is.",
+      "reasons": [
+        "A newer episode (big-tech-s-3t-ai-bet-claude-writes-90-of-anthropic-s-code-ais-editing-ai-brains-ep-308) revisits this topic: Convert a day's AI token spend into 'human worker equivalents' and project it a year ahead. (Dave says one engineer burned half a billion tokens, about $5,000, in a day. At roughly a dollar per worker-day equivalent, that's about 5,000 people, and costs fall 10x a year, so it becomes 50,000 next year.)"
       ]
     }
   ]

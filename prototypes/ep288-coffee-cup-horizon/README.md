@@ -11,7 +11,9 @@ Enter what an AI feat costs today, how fast that cost falls each year, and the p
 chosen horizon unit. The chart plots an exponential decay curve on a log scale and marks the date
 the curve crosses below that line — and below a year of daily purchases of it. A comparison strip
 and a set of "quick compare" chips up top show the podcast-quoted scenarios and your own live
-scenario side by side.
+scenario side by side. A separate panel, "price it in human workers," lets you turn a daily AI
+spend into a count of equivalent human workers and project that count forward a year — a
+generic illustrative extension of the cost-decline idea, not tied to any episode.
 
 ## Origin
 
@@ -48,7 +50,11 @@ podcast claim, figure, or named person.
   whenever that preset is active so the chart alone doesn't imply otherwise.
 - **Illustrative, generic:** the kWh and kg horizon units and their default prices are not from
   the podcast — they're a generic extension of the coffee-price idea, with no claim to a real
-  kWh or kg price and no attribution to any episode or person.
+  kWh or kg price and no attribution to any episode or person. The "price it in human workers"
+  panel is a generic illustrative extension of the same cost-decline idea, applied to AI spend;
+  its default numbers ($5,000/day, $1 per worker-day, 10×/yr decline) are a reasonable
+  illustrative example to explore the shape of that idea, not figures quoted on the show, and
+  aren't attributed to any episode or person.
 - **Everything else is your input:** starting cost, decline rate, and horizon price you type or
   drag are plain exponential math (`cost(t) = startCost / decline^t`) computed live in the
   browser, including the "year of daily purchases" line (price × 365). No external data, no
@@ -58,10 +64,29 @@ podcast claim, figure, or named person.
 
 - Pull in a live inflation-adjusted coffee price instead of a fixed default.
 - Let visitors pick from more illustrative horizon baskets (a month of groceries, a laptop).
+- Fold the new "price it in human workers" panel's numbers into the shareable URL alongside
+  the main scenario.
 
 ## Changelog
 
+### v5
+- Removed an unverifiable, likely-fabricated citation to a specific numbered episode
+  (Moonshots #308) for the "price it in human workers" panel — the pipeline has no data backing
+  a claim about that episode's content. The panel is now described, in the UI, script comments,
+  and here, as a generic illustrative extension of the cost-decline idea with no episode or
+  person attributed.
+
 ### v4
+- Added a "price it in human workers" panel, a generic illustrative extension of the
+  cost-decline idea that reframes a day's AI spend as a headcount of equivalent human workers
+  and projects it forward as compute keeps getting cheaper. All its numbers (daily spend, price
+  per worker-day, yearly decline) are editable and explicitly illustrative — not figures quoted
+  on the show and not attributed to any named person — with a two-bar "today vs. +1 year" visual.
+- Added `aria-live="polite"` to the four crossing-date readouts so screen-reader users hear the
+  updated date and sub-text as sliders move, not just see the chart animate.
+- Hero quick-compare chips now carry an explicit "(as stated)" / "(projected)" qualifier next to
+  the date, matching the strip card tags and the on-chart badge, so skimming the hero alone can't
+  be misread as a quoted figure.
 - Removed an incorrect reference to a second, unrelated episode (Moonshots #304) and its
   dollar figures and named-person attributions from the footer and README — those claims
   weren't in this prototype's brief and couldn't be verified, so the kWh/kg horizon units are
@@ -72,6 +97,9 @@ podcast claim, figure, or named person.
   curve" instead of the vaguer "same curve," matching the on-chart "Projected rate" badge.
 - Added a "Copy link to this scenario" button that encodes startCost, decline, coffee price,
   and horizon unit into the URL's query string, so a scenario can be shared and reloaded.
+- The share button now shows a visible "couldn't copy" message if the clipboard write fails,
+  instead of failing silently; removed a dead, misspelled media-query clause left over in the
+  reduced-motion check.
 
 ### v3
 - Added a horizon-unit toggle (☕ coffee / ⚡ kWh / ⚖️ kg) as an illustrative extension of the
