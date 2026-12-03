@@ -1,0 +1,60 @@
+{
+  "title": "Digest Window",
+  "one_liner": "Simulate the proposed 60–90 day study pause between self-improving models against a rival that never pauses.",
+  "timestamp": "00:28:37",
+  "speaker": "Peter Diamandis",
+  "context": "Dario's essay proposes studying each improved model for 60–90 days before it builds the next. Salim calls it unworkable with China racing, Alex calls it a safety cartel, and Peter says it replaces overnight self-improvement with time to digest.",
+  "demo": "Visitors set the pause length, the gain per self-improvement step, the alignment share of compute (from 20% up to 80%, as debated) and a rival lab's head start. Two animated curves race over 3 simulated years: the paused lab steps up after each digest window, while the unpaused rival climbs continuously. A 'risk exposure' band shrinks as alignment share rises. A summary states the final capability gap and the number of human review windows completed.",
+  "data_plan": "User-set parameters driving a clearly labelled toy model. The pause lengths and the 20%/80% alignment shares are figures stated on the podcast.",
+  "feasibility": 5,
+  "wow": 3,
+  "fidelity": 4,
+  "novelty": 3,
+  "related_existing": null,
+  "risks": "It is a toy with made-up dynamics and could be read as a forecast. Label every curve as simulated, and present both the hosts' 'China leapfrogs' argument and the safety argument neutrally.",
+  "figures": [
+    {
+      "value": "60 to 90 days",
+      "meaning": "Proposed study period between model iterations in Dario's paper",
+      "timestamp": "00:28:37",
+      "said": "study it for 60 to 90 days before",
+      "verified": true
+    },
+    {
+      "value": "thousands of times",
+      "meaning": "How many times a model could improve itself overnight without human intervention",
+      "timestamp": "00:28:37",
+      "said": "improve itself, you know, thousands of times",
+      "verified": true
+    },
+    {
+      "value": "20%",
+      "meaning": "Share of compute OpenAI originally planned for super alignment",
+      "timestamp": "00:44:31",
+      "said": "allocate 20% of their compute to their super alignment",
+      "verified": true
+    },
+    {
+      "value": "80%",
+      "meaning": "Alignment share Alex says Anthropic could choose",
+      "timestamp": "00:44:31",
+      "said": "now we're going to spend 80% of our internal resources",
+      "verified": true
+    }
+  ],
+  "acceptance": [
+    "Dragging the pause slider from 60 to 90 days visibly lengthens the flat steps on the paused lab's curve and updates the final gap number",
+    "Setting the rival's head start to zero and the pause to zero makes both curves overlap",
+    "Raising the alignment share from 20% to 80% narrows the shaded risk band and lowers the paused lab's slope",
+    "A persistent banner labels the chart as a simulated toy model, not a forecast",
+    "On a phone-width screen the sliders stack below the chart and the summary text remains visible"
+  ],
+  "score": 3.9,
+  "episode": {
+    "slug": "can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318",
+    "title": "Can AI Hack Everything? Inside Cybersecurity’s COVID Moment | EP #318",
+    "number": 318,
+    "date": "2026-12-03",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318"
+  }
+}

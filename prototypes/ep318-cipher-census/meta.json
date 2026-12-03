@@ -1,0 +1,37 @@
+{
+  "slug": "ep318-cipher-census",
+  "kind": "tool",
+  "title": "Cipher Census",
+  "one_liner": "Paste certificates, SSH public keys or TLS cipher lists and get a ranked rotation table with post-quantum readiness flags.",
+  "headline": "Paste certificates, SSH keys or cipher lists and get a real, locally-computed rotation table ranking what's weakest, expiring soonest, or quantum-vulnerable — plus a CSV to hand off.",
+  "episode": {
+    "slug": "can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318",
+    "title": "Can AI Hack Everything? Inside Cybersecurity’s COVID Moment | EP #318",
+    "number": 318,
+    "date": "2026-12-03",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318"
+  },
+  "timestamp": "00:04:33",
+  "idea_score": 3.4,
+  "version": 1,
+  "status": "ready",
+  "scores": {
+    "works": 9,
+    "fidelity": 9,
+    "wow": 8,
+    "ux": 8,
+    "code": 9,
+    "honesty": 9
+  },
+  "overall": 8.65,
+  "created": "2026-12-03T18:28:50+00:00",
+  "updated": "2026-12-03T18:28:50+00:00",
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-03T18:28:50+00:00",
+      "overall": 8.65,
+      "summary": "This is a genuinely working tool, not a mock: it ships a hand-written DER/X.509 reader, an SSH wire-format parser and a cipher-suite classifier, all client-side, and every acceptance criterion checks out against the code and screenshots. The ledger-styled UI is clean, mobile-safe, honestly labeled (synthetic example keys, local-only note, correctly attributed podcast quotes) and matches the \"Key Rotation Readiness Sprint\" opportunity closely enough that an IT lead could plausibly use it as a first-pass inventory step."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cipher Census — crypto rotation inventory</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sheet">
+  <header class="letterhead">
+    <div class="stamp-corner">FORM CC-1 · LOCAL ONLY</div>
+    <h1>Cipher Census</h1>
+    <p class="subhead">For IT leads at mid-size companies: paste the certificates, SSH keys and
+      TLS cipher lists you can find, and get back a ranked rotation table — weakest and
+      soonest-to-expire first — plus a CSV you can hand to whoever owns the migration.</p>
+  </header>
+
+  <section class="intake">
+    <div class="intake-head">
+      <h2>1. Paste your inventory</h2>
+      <div class="examples">
+        <button type="button" id="load-cert" class="chip">Example: PEM certificate</button>
+        <button type="button" id="load-ssh" class="chip">Example: SSH keys</button>
+        <button type="button" id="load-ciphers" class="chip">Example: cipher list</button>
+        <button type="button" id="load-broken" class="chip chip-broken">Example: broken paste</button>
+      </div>
+    </div>
+    <textarea id="input" rows="10" spellcheck="false"
+      placeholder="Paste one or more PEM certificates (-----BEGIN CERTIFICATE-----), authorized_keys / known_hosts lines, or cipher-suite names (comma or colon separated, OpenSSL or TLS_ style) — any mix, any order."></textarea>
+    <div class="actions">
+      <button type="button" id="scan-btn" class="btn-primary">Scan &amp; rank</button>
+      <button type="button" id="clear-btn" class="btn-ghost">Clear</button>
+      <button type="button" id="download-csv" class="btn-ghost" disabled>Download CSV</button>
+    </div>
+    <p class="privacy-note">🔒 Everything above is parsed in this browser tab with plain
+      JavaScript. Nothing is uploaded, logged or sent anywhere — close the tab and it's gone.</p>
+  </section>
+
+  <section class="results">
+    <h2>2. Rotation priority</h2>
+    <div id="summary" class="summary"></div>
+    <p id="empty-state" class="empty-state">Nothing scanned yet. Paste an inventory above, or
+      load one of the examples, then click <strong>Scan &amp; rank</strong>.</p>
+    <div class="table-wrap">
+      <table id="results-table" style="display:none">
+        <thead>
+          <tr>
+            <th>Risk</th>
+            <th>Type</th>
+            <th>Identifier</th>
+            <th>Algorithm</th>
+            <th>Key size</th>
+            <th>Expiry</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div id="errors" class="errors" style="display:none">
+      <h3>Couldn't parse</h3>
+      <ul></ul>
+    </div>
+  </section>
+
+  <section class="context">
+    <h2>Why this matters right now</h2>
+    <p>On Moonshots episode 318, Salim Ismail argued institutions need an ongoing ability to
+      rotate cryptography rather than a fixed design, after rumours spread that an unreleased
+      model had <em>"sort of, quote, cracked 2048-bit encryption"</em> (as stated on the
+      podcast, 00:00:34). Salim separately said he expects <em>"the next 18 months will be
+      cyber security"</em> dominated by AI-driven offense (as stated on the podcast, 00:08:05).
+      Whether or not a break lands on that timeline, most companies can't answer a simpler
+      question today: where do all their RSA and elliptic-curve keys actually live? This page
+      is a first pass at that inventory.</p>
+  </section>
+
+  <footer class="footer">
+    Inspired by Moonshots episode 318, "Can AI Hack Everything? Inside Cybersecurity's COVID
+    Moment", around 00:04:33. Fan-made prototype, not affiliated with the show.
+    <a href="https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318" target="_blank" rel="noopener">Episode transcript ↗</a>
+  </footer>
+</div>
+
+<script src="algorithms.js"></script>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

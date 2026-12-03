@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Digest Window — paused lab vs. unpaused rival</title>
+<style>
+  :root {
+    --bg: #07100d;
+    --panel: #0d1b16;
+    --panel-border: #1f3b30;
+    --grid: #163528;
+    --fg: #d9f5e6;
+    --fg-dim: #7fae97;
+    --accent-paused: #35e39e;
+    --accent-rival: #ff8a5c;
+    --accent-risk: rgba(53, 227, 158, 0.16);
+    --focus: #ffd166;
+    --mono: "SFMono-Regular", "Consolas", "Liberation Mono", Menlo, Courier, monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f1f7f3;
+      --panel: #ffffff;
+      --panel-border: #cfe4d8;
+      --grid: #dcedE4;
+      --fg: #0e2b1f;
+      --fg-dim: #4b6b5a;
+      --accent-paused: #0f9d63;
+      --accent-rival: #d85f2b;
+      --accent-risk: rgba(15, 157, 99, 0.12);
+      --focus: #b9790a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--mono);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 980px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  header h1 {
+    font-size: 1.5rem;
+    margin: 0 0 4px 0;
+    letter-spacing: 0.02em;
+  }
+  header p.sub {
+    margin: 0;
+    color: var(--fg-dim);
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+  .banner {
+    background: #241604;
+    border: 1px solid #5a3a0a;
+    color: #ffd98a;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  @media (prefers-color-scheme: light) {
+    .banner { background: #fff3da; border-color: #e8c987; color: #6b4a06; }
+  }
+  .banner .dot {
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--focus);
+    margin-top: 4px;
+    box-shadow: 0 0 8px var(--focus);
+  }
+  main {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 14px;
+  }
+  @media (max-width: 760px) {
+    main { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .chart-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  canvas#chart {
+    width: 100%;
+    height: 340px;
+    display: block;
+    border-radius: 4px;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.78rem;
+    color: var(--fg-dim);
+  }
+  .legend .item { display: flex; align-items: center; gap: 6px; }
+  .legend .swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .legend .swatch.risk { width: 14px; height: 10px; border-radius: 2px; opacity: 0.8; }
+  .summary {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--fg);
+    border-top: 1px dashed var(--panel-border);
+    padding-top: 10px;
+  }
+  .summary strong { color: var(--accent-rival); }
+  .summary strong.good { color: var(--accent-paused); }
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .control h2 {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fg-dim);
+    margin: 0 0 4px 0;
+  }
+  .control .val {
+    font-size: 0.95rem;
+    color: var(--fg);
+    margin-bottom: 4px;
+  }
+  .control .val b { color: var(--accent-paused); }
+  .control input[type="range"] {
+    width: 100%;
+    height: 40px;
+    margin: 0;
+    accent-color: var(--accent-paused);
+    cursor: pointer;
+  }
+  .control input[type="range"]:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .control .hint {
+    font-size: 0.72rem;
+    color: var(--fg-dim);
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+  .control .hint em { color: var(--focus); font-style: normal; }
+  footer {
+    font-size: 0.74rem;
+    color: var(--fg-dim);
+    text-align: center;
+    line-height: 1.5;
+    padding: 6px 0 2px;
+  }
+  footer a { color: var(--fg-dim); }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Digest Window</h1>
+    <p class="sub">Dario's essay proposes studying each self-improved AI model for 60&ndash;90 days before it
+      builds the next one. Salim says that's unworkable with China racing; Peter says it trades
+      overnight self-improvement for time to digest. Drag the sliders to race a paused lab against
+      a rival that never stops.</p>
+  </header>
+
+  <div class="banner" role="note">
+    <span class="dot" aria-hidden="true"></span>
+    <span>Simulated toy model, not a forecast. Every curve below is generated by a made-up
+      formula driven by the sliders — it illustrates the trade-off being debated, it does not
+      predict what any real lab or model will do.</span>
+  </div>
+
+  <main>
+    <section class="panel chart-panel">
+      <canvas id="chart" width="700" height="340" role="img" aria-label="Capability over three simulated years"></canvas>
+      <div class="legend">
+        <span class="item"><span class="swatch" style="background:var(--accent-paused)"></span>Paused lab (steps after each digest window)</span>
+        <span class="item"><span class="swatch" style="background:var(--accent-rival)"></span>Rival lab (never pauses)</span>
+        <span class="item"><span class="swatch risk" style="background:var(--accent-risk); border:1px solid var(--accent-paused);"></span>Risk exposure band (shrinks as alignment share rises)</span>
+      </div>
+      <div class="summary" id="summary" aria-live="polite"></div>
+    </section>
+
+    <section class="panel controls">
+      <div class="control">
+        <h2>Study pause length</h2>
+        <div class="val"><b id="pauseVal">75</b> days per digest window</div>
+        <input type="range" id="pause" min="0" max="120" step="1" value="75" aria-label="Study pause length in days" />
+        <div class="hint">Dario proposed <em>60&ndash;90 days</em> on the podcast (00:28:37). Drag to 0 to
+          remove the pause entirely.</div>
+      </div>
+
+      <div class="control">
+        <h2>Capability gain per step</h2>
+        <div class="val"><b id="gainVal">30</b>% per digest window</div>
+        <input type="range" id="gain" min="5" max="80" step="5" value="30" aria-label="Capability gain per self-improvement step, illustrative" />
+        <div class="hint">Illustrative — how much capability a lab unlocks each time it finishes
+          digesting a model and builds the next.</div>
+      </div>
+
+      <div class="control">
+        <h2>Alignment share of compute</h2>
+        <div class="val"><b id="alignVal">20</b>% to alignment</div>
+        <input type="range" id="align" min="20" max="80" step="5" value="20" aria-label="Alignment share of compute, from 20 to 80 percent" />
+        <div class="hint">OpenAI's original plan was <em>20%</em>; Alex suggests Anthropic could
+          spend <em>80%</em> (00:44:31). More alignment compute means slower capability growth
+          but a smaller risk band.</div>
+      </div>
+
+      <div class="control">
+        <h2>Rival head start</h2>
+        <div class="val"><b id="headVal">90</b> days</div>
+        <input type="range" id="head" min="0" max="365" step="5" value="90" aria-label="Rival lab head start in days, illustrative" />
+        <div class="hint">Illustrative — how far ahead the unpaused rival already is when the
+          clock starts.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Inspired by <a href="https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318" target="_blank" rel="noopener">Moonshots EP #318, "Can AI Hack Everything?"</a>,
+    around 00:28:37. Fan-made prototype, not affiliated with the show.
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Deliberately not exactly 365*3: at exactly 1095 days, a 60-day and a
+  // 90-day pause both land on the same number of completed digest windows
+  // (18*60 = 12*90 = 1080), which would make the final gap identical for
+  // both and hide the effect of the pause-length slider. 1079 keeps the
+  // "~3 years" framing while avoiding that coincidence.
+  var TOTAL_DAYS = 1079;
+  var REFERENCE_DAYS = 75;
+  var POINTS = 220;
+
+  var els = {
+    pause: document.getElementById("pause"),
+    gain: document.getElementById("gain"),
+    align: document.getElementById("align"),
+    head: document.getElementById("head"),
+    pauseVal: document.getElementById("pauseVal"),
+    gainVal: document.getElementById("gainVal"),
+    alignVal: document.getElementById("alignVal"),
+    headVal: document.getElementById("headVal"),
+    summary: document.getElementById("summary"),
+    canvas: document.getElementById("chart")
+  };
+
+  var ctx = els.canvas.getContext("2d");
+
+  function readParams() {
+    return {
+      pauseDays: parseFloat(els.pause.value),
+      gainPerStep: parseFloat(els.gain.value) / 100,
+      alignShare: parseFloat(els.align.value) / 100,
+      headStart: parseFloat(els.head.value)
+    };
+  }
+
+  function model(params) {
+    var dailyRate = Math.log(1 + params.gainPerStep) / REFERENCE_DAYS;
+    var normAlign = (params.alignShare - 0.20) / (0.80 - 0.20);
+    normAlign = Math.max(0, Math.min(1, normAlign));
+    var slopeMultiplier = 1 - 0.6 * normAlign;
+    var pausedRate = dailyRate * slopeMultiplier;
+    var riskFraction = 0.25 * (1 - normAlign);
+
+    function pausedCapability(t) {
+      if (params.pauseDays < 1) {
+        return Math.exp(pausedRate * t);
+      }
+      var steps = Math.floor(t / params.pauseDays);
+      return Math.exp(pausedRate * params.pauseDays * steps);
+    }
+
+    function rivalCapability(t) {
+      return Math.exp(dailyRate * (t + params.headStart));
+    }
+
+    var paused = [], rival = [], bandUpper = [], bandLower = [], days = [];
+    for (var i = 0; i <= POINTS; i++) {
+      var t = (TOTAL_DAYS * i) / POINTS;
+      var p = pausedCapability(t);
+      var r = rivalCapability(t);
+      days.push(t);
+      paused.push(p);
+      rival.push(r);
+      bandUpper.push(p * (1 + riskFraction));
+      bandLower.push(p * (1 - riskFraction));
+    }
+
+    var windows = params.pauseDays < 1 ? 0 : Math.floor(TOTAL_DAYS / params.pauseDays);
+    var finalPaused = paused[paused.length - 1];
+    var finalRival = rival[rival.length - 1];
+
+    return {
+      days: days, paused: paused, rival: rival,
+      bandUpper: bandUpper, bandLower: bandLower,
+      windows: windows, finalPaused: finalPaused, finalRival: finalRival,
+      riskFraction: riskFraction
+    };
+  }
+
+  function draw(result) {
+    var dpr = window.devicePixelRatio || 1;
+    var rect = els.canvas.getBoundingClientRect();
+    var w = Math.max(rect.width, 280);
+    var h = 340;
+    els.canvas.width = w * dpr;
+    els.canvas.height = h * dpr;
+    els.canvas.style.height = h + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var padL = 50, padR = 14, padT = 16, padB = 28;
+    var plotW = w - padL - padR;
+    var plotH = h - padT - padB;
+
+    var isLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+    var gridColor = isLight ? "#dcede4" : "#163528";
+    var fgDim = isLight ? "#4b6b5a" : "#7fae97";
+    var accentPaused = isLight ? "#0f9d63" : "#35e39e";
+    var accentRival = isLight ? "#d85f2b" : "#ff8a5c";
+    var riskFill = isLight ? "rgba(15,157,99,0.12)" : "rgba(53,227,158,0.16)";
+
+    ctx.fillStyle = isLight ? "#ffffff" : "#060f0b";
+    ctx.fillRect(0, 0, w, h);
+
+    var maxVal = 1;
+    for (var i = 0; i < result.bandUpper.length; i++) {
+      maxVal = Math.max(maxVal, result.bandUpper[i], result.rival[i]);
+    }
+    var logMax = Math.log(maxVal);
+    if (logMax < 0.0001) logMax = 0.0001;
+
+    function yFor(v) {
+      var lv = Math.log(Math.max(v, 1));
+      return padT + plotH - (lv / logMax) * plotH;
+    }
+    function xFor(t) {
+      return padL + (t / TOTAL_DAYS) * plotW;
+    }
+
+    // grid: year lines
+    ctx.strokeStyle = gridColor;
+    ctx.lineWidth = 1;
+    ctx.font = "11px " + getComputedStyle(document.body).fontFamily;
+    ctx.fillStyle = fgDim;
+    for (var yr = 0; yr <= 3; yr++) {
+      var x = xFor((yr * TOTAL_DAYS) / 3);
+      ctx.beginPath();
+      ctx.moveTo(x, padT);
+      ctx.lineTo(x, padT + plotH);
+      ctx.stroke();
+      ctx.fillText(yr === 0 ? "start" : "yr " + yr, Math.min(x + 3, w - padR - 36), padT + plotH + 18);
+    }
+    // horizontal baseline (capability = 1)
+    var y1 = yFor(1);
+    ctx.beginPath();
+    ctx.moveTo(padL, y1);
+    ctx.lineTo(padL + plotW, y1);
+    ctx.stroke();
+    ctx.fillText("1×", 6, y1 + 4);
+
+    var yTop = yFor(maxVal);
+    ctx.fillText(Math.round(maxVal) + "×", 4, yTop + 10);
+
+    // risk band
+    ctx.beginPath();
+    for (var i2 = 0; i2 < result.days.length; i2++) {
+      var px = xFor(result.days[i2]);
+      var py = yFor(result.bandUpper[i2]);
+      if (i2 === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    for (var i3 = result.days.length - 1; i3 >= 0; i3--) {
+      var px2 = xFor(result.days[i3]);
+      var py2 = yFor(result.bandLower[i3]);
+      ctx.lineTo(px2, py2);
+    }
+    ctx.closePath();
+    ctx.fillStyle = riskFill;
+    ctx.fill();
+
+    function drawLine(arr, color) {
+      ctx.beginPath();
+      for (var i = 0; i < arr.length; i++) {
+        var x = xFor(result.days[i]);
+        var y = yFor(arr[i]);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = "round";
+      ctx.stroke();
+    }
+
+    drawLine(result.rival, accentRival);
+    drawLine(result.paused, accentPaused);
+
+    ctx.fillStyle = fgDim;
+    ctx.save();
+    ctx.translate(12, padT + plotH / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = "center";
+    ctx.fillText("capability (log scale, relative to start)", 0, 0);
+    ctx.restore();
+  }
+
+  function fmtX(v) {
+    if (v >= 100) return Math.round(v) + "×";
+    if (v >= 10) return v.toFixed(1) + "×";
+    return v.toFixed(2) + "×";
+  }
+
+  function update() {
+    var params = readParams();
+    els.pauseVal.textContent = params.pauseDays.toFixed(0);
+    els.gainVal.textContent = Math.round(params.gainPerStep * 100);
+    els.alignVal.textContent = Math.round(params.alignShare * 100);
+    els.headVal.textContent = params.headStart.toFixed(0);
+
+    var result = model(params);
+    draw(result);
+
+    var gapRatio = result.finalRival / result.finalPaused;
+    var windowsText = result.windows === 0
+      ? "ran continuously with no review windows"
+      : "completed <strong class=\"good\">" + result.windows + "</strong> human review window" + (result.windows === 1 ? "" : "s");
+
+    els.summary.innerHTML =
+      "After 3 simulated years, the paused lab reaches <strong class=\"good\">" + fmtX(result.finalPaused) +
+      "</strong> its starting capability and " + windowsText +
+      ". The unpaused rival reaches <strong>" + fmtX(result.finalRival) +
+      "</strong> &mdash; a final gap of <strong>" + gapRatio.toFixed(2) + "×</strong> in the rival's favor.";
+  }
+
+  ["pause", "gain", "align", "head"].forEach(function (id) {
+    els[id].addEventListener("input", update);
+  });
+  window.addEventListener("resize", update);
+
+  update();
+})();
+</script>
+</body>
+</html>
