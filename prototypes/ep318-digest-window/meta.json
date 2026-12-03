@@ -1,0 +1,37 @@
+{
+  "slug": "ep318-digest-window",
+  "kind": "demo",
+  "title": "Digest Window",
+  "one_liner": "Simulate the proposed 60–90 day study pause between self-improving models against a rival that never pauses.",
+  "headline": "Drag four sliders to race a paused AI lab's stepped growth curve against a rival that never stops, and watch the capability gap and review-window count update live.",
+  "episode": {
+    "slug": "can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318",
+    "title": "Can AI Hack Everything? Inside Cybersecurity’s COVID Moment | EP #318",
+    "number": 318,
+    "date": "2026-12-03",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318"
+  },
+  "timestamp": "00:28:37",
+  "idea_score": 3.9,
+  "version": 1,
+  "status": "ready",
+  "scores": {
+    "works": 9,
+    "fidelity": 7,
+    "wow": 6,
+    "ux": 7,
+    "code": 8,
+    "honesty": 9
+  },
+  "overall": 7.6,
+  "created": "2026-12-03T18:38:52+00:00",
+  "updated": "2026-12-03T18:38:52+00:00",
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-03T18:38:52+00:00",
+      "overall": 7.6,
+      "summary": "A clean, honest, single-file toy model that directly implements the episode's \"60-90 day digest window\" debate with four sliders, a log-scale canvas chart, a shrinking risk band, and a live summary — all correctly labeled as simulated and tied to verified podcast figures. The main shortcoming is that the \"race\" is a static instantly-redrawn chart rather than the animated race the idea brief describes, and some secondary text runs a bit under the 15px readability floor."
+    }
+  ]
+}

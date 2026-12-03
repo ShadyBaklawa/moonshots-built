@@ -1,0 +1,57 @@
+{
+  "title": "Dependency Diet Desk",
+  "one_liner": "Audits a startup's open-source dependency tree, then replaces trivial third-party packages with small in-house code.",
+  "timestamp": "00:23:16",
+  "speaker": "Alex Wissner-Gross",
+  "context": "Alex highlights that Anthropic says it is replacing third-party dependencies with internally built software for security, which he reads as rebuilding its whole stack. Separately, Anthropic says AI found 18,000 security issues in its own code.",
+  "customer": "Seed-to-Series-B JavaScript/TypeScript SaaS startups (5–50 engineers) with a SOC 2 audit or enterprise security questionnaire coming up",
+  "problem": "A typical web app pulls in hundreds or thousands of transitive packages, so every tiny utility is a supply-chain attack path. Teams don't have time to work out which ones to remove.",
+  "revenue_model": "Fixed-fee audit plus pull requests at about $3,000–$8,000 per repo, with an optional monthly drift check at about $300 (estimate)",
+  "why_now": "AI coding agents make it cheap to rewrite small dependencies in-house, which a lab is now doing openly. The episode also predicts a wave of AI-found vulnerabilities, so supply-chain risk is rising just as removal is getting cheaper.",
+  "first_steps": [
+    "Run the analyzer on 5 popular open-source repos' lockfiles and publish a 'how much of this could be cut' post",
+    "DM 10 startup CTOs with a free one-page report on their public repo",
+    "Deliver one paid audit with AI-written replacement PRs and record hours spent to set the price"
+  ],
+  "cost_to_start": "1–2 weeks and under $200 (estimate)",
+  "competition": "Software composition analysis tools flag known vulnerabilities, but few offer done-for-you dependency removal. Freelance security consultants do this ad hoc.",
+  "risks": "In-house rewrites can add bugs and maintenance burden. Clients may see it as optional. Results are hard to sell without a vulnerability scare.",
+  "money": 3,
+  "ease": 4,
+  "speed": 4,
+  "evidence": 3,
+  "tool": {
+    "title": "Lockfile Liposuction",
+    "one_liner": "Paste a package-lock.json and see which top-level packages drag in the most transitive code and which micro-utilities could become native one-liners.",
+    "demo": "The customer pastes package-lock.json (v2/v3). The page counts total packages, ranks direct dependencies by how many transitive packages each pulls in, and flags packages with install scripts. It also matches micro-utilities against a bundled list of native replacements. An optional button queries OSV.dev for known vulnerabilities and adds them to the report.",
+    "data_plan": "The customer's own lockfile, parsed locally. A bundled hand-written list of micro-packages and their native equivalents. Optional keyless OSV.dev querybatch API for vulnerability data. A bundled example lockfile powers example mode.",
+    "feasibility": 4,
+    "acceptance": [
+      "Loading the example lockfile shows total package count and a bar chart ranking direct dependencies by transitive package count",
+      "Packages with 'hasInstallScript' are listed in a separate flagged section",
+      "At least one micro-utility in the example (e.g. object-assign) shows a suggested native replacement snippet",
+      "Clicking 'Check OSV' adds a vulnerability column, and if the request fails the page shows a clear offline message while keeping the rest of the report",
+      "On a 390px-wide screen the ranking table scrolls horizontally without overlapping the chart"
+    ]
+  },
+  "figures": [
+    {
+      "value": "18,000",
+      "meaning": "Security issues Anthropic says it found and fixed in its own internal code using its own AI",
+      "timestamp": "00:19:15",
+      "said": "And the number for this week is 18,000.",
+      "verified": true
+    }
+  ],
+  "score": 3.4,
+  "slug": "ep318-dependency-diet-desk",
+  "episode": {
+    "slug": "can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318",
+    "title": "Can AI Hack Everything? Inside Cybersecurity’s COVID Moment | EP #318",
+    "number": 318,
+    "date": "2026-12-03",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318"
+  },
+  "tool_slug": null,
+  "created": "2026-12-03T18:38:52+00:00"
+}

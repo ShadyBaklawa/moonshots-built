@@ -1,0 +1,52 @@
+{
+  "title": "Cipher Census",
+  "one_liner": "Paste certificates, SSH public keys or TLS cipher lists and get a ranked rotation table with post-quantum readiness flags.",
+  "timestamp": "00:04:33",
+  "speaker": "Salim Ismail",
+  "context": "Responding to the 2048-bit cracking rumours, Salim argues institutions need an adaptive ability to keep rotating cryptography instead of a fixed design. Imad adds that frontier labs plus quantum computers make it urgent to redesign systems.",
+  "demo": "The customer pastes PEM certificates, authorized_keys/known_hosts lines and cipher-suite strings. The page parses each item in the browser, then lists algorithm, key size, expiry date and signature hash, and rates it quantum-vulnerable, weak or OK. It outputs a prioritised rotation table plus a downloadable CSV inventory.",
+  "data_plan": "Only the customer's own pasted input, parsed locally with a bundled ASN.1/PEM parser and a bundled table of algorithm OIDs and cipher names. The episode's 2048-bit rumour is shown only as context. No network calls.",
+  "feasibility": 4,
+  "risks": "Fear-based selling, which Alex warns about, can backfire if no break happens soon. Real post-quantum migration depends on vendor support the client can't control. Scanning internal networks needs client cooperation and careful scoping.",
+  "figures": [
+    {
+      "value": "2048-bit",
+      "meaning": "Encryption key size that, according to rumour, an unreleased Anthropic model had cracked",
+      "timestamp": "00:00:34",
+      "said": "sort of, quote, cracked 2048-bit encryption",
+      "verified": true
+    },
+    {
+      "value": "18 months",
+      "meaning": "Period Salim says will be dominated by AI cyber offense",
+      "timestamp": "00:08:05",
+      "said": "the next 18 months will be cyber security",
+      "verified": true
+    }
+  ],
+  "acceptance": [
+    "Pasting the bundled example PEM certificate shows a row with algorithm 'RSA', key size 2048, expiry date and a 'quantum-vulnerable' flag",
+    "Pasting an ssh-ed25519 line and an ssh-rsa line produces two rows, each with key type and a risk rating",
+    "Rows are sorted with expired or weakest items first, and a 'Download CSV' button saves the table",
+    "Malformed input shows a per-item parse error without breaking the other rows",
+    "A visible note says all parsing happens locally and nothing is uploaded"
+  ],
+  "related_existing": null,
+  "score": 3.4,
+  "kind": "tool",
+  "opportunity": {
+    "title": "Key Rotation Readiness Sprint",
+    "one_liner": "Fixed-fee sprint that inventories every certificate, SSH key and VPN cipher a mid-size firm uses and plans rotation off RSA.",
+    "customer": "US/EU mid-size companies (50–500 staff) with in-house IT but no dedicated crypto or PKI team, e.g. regional banks' vendors, SaaS firms, healthcare IT providers",
+    "problem": "Nobody knows where RSA and elliptic-curve keys live: in TLS certs, SSH keys, VPNs, code signing and vendor appliances. If a break or forced migration comes, they can't rotate quickly because the inventory doesn't exist.",
+    "revenue_model": "Fixed-fee inventory and rotation plan at about $6,000–$15,000 per company, then an optional quarterly re-scan retainer at about $750 a month (estimate)",
+    "why_now": "The hosts say rumours that 2048-bit encryption is falling and talk of a complexity-theory collapse are already moving markets. They say AI-driven offense will dominate the next 18 months and that the labs are getting quantum hardware, so crypto agility is becoming a board-level question."
+  },
+  "episode": {
+    "slug": "can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318",
+    "title": "Can AI Hack Everything? Inside Cybersecurity’s COVID Moment | EP #318",
+    "number": 318,
+    "date": "2026-12-03",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318"
+  }
+}
