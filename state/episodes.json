@@ -1,4 +1,62 @@
 {
+  "can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318": {
+    "title": "Can AI Hack Everything? Inside Cybersecurity’s COVID Moment | EP #318",
+    "date": "2026-12-03",
+    "number": 318,
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318",
+    "attempts": 0,
+    "found": "2026-12-03T18:13:46+00:00",
+    "status": "built",
+    "updated": "2026-12-03T18:38:52+00:00",
+    "prototypes": [
+      "ep318-cipher-census",
+      "ep318-digest-window"
+    ],
+    "briefs": [
+      "ep318-key-rotation-readiness-sprint",
+      "ep318-dependency-diet-desk"
+    ],
+    "ideas": [
+      {
+        "title": "Digest Window",
+        "score": 3.9,
+        "timestamp": "00:28:37"
+      },
+      {
+        "title": "Halo Manifest",
+        "score": 3.85,
+        "timestamp": "00:47:57"
+      },
+      {
+        "title": "Factoring Cliff",
+        "score": 3.55,
+        "timestamp": "00:12:07"
+      },
+      {
+        "title": "One Arrow Physics",
+        "score": 3.5,
+        "timestamp": "01:23:29"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Key Rotation Readiness Sprint",
+        "score": 3.4,
+        "timestamp": "00:04:33"
+      },
+      {
+        "title": "Dependency Diet Desk",
+        "score": 3.4,
+        "timestamp": "00:23:16"
+      },
+      {
+        "title": "Quiet Nerf Watch",
+        "score": 3.4,
+        "timestamp": "01:06:20"
+      }
+    ],
+    "summary": "The hosts call this cybersecurity's 'COVID moment'. Rumours that an unreleased AI model cracked 2048-bit encryption, Anthropic's claim that it found 18,000 security issues in its own code, and Dario's 'Pace the Frontier' call for 60–90 day pauses between self-improvement cycles all feed a debate about crypto agility, regulation and safety cartels. They also cover the FCC approving a million orbital data-center satellites, claims that Claude quietly degrades AI-research work, a four-page Lean-verified paper deriving quantum mechanics and special relativity from the dot product, and Google's open cell-response model."
+  },
   "can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317": {
     "title": "Can the GLP-1 Market Outpace the AI Market? Inside the Coming Longevity Boom With David Sinclair | #317",
     "date": "2026-11-28",

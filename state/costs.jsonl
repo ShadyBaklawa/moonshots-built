@@ -158,3 +158,8 @@
 {"at": "2026-12-03T07:57:01+00:00", "label": "review:ep288-coffee-cup-horizon", "est_cost_usd": 0.2678, "turns": 12, "subtype": "success"}
 {"at": "2026-12-03T07:57:54+00:00", "label": "upgrade:ep288-coffee-cup-horizon:fix1", "est_cost_usd": 0.162, "turns": 18, "subtype": "success"}
 {"at": "2026-12-03T07:59:13+00:00", "label": "review:ep288-coffee-cup-horizon", "est_cost_usd": 0.2531, "turns": 13, "subtype": "success"}
+{"at": "2026-12-03T18:17:10+00:00", "label": "extract:can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318", "est_cost_usd": 0.6857, "turns": 2, "subtype": "success"}
+{"at": "2026-12-03T18:26:06+00:00", "label": "build:ep318-cipher-census", "est_cost_usd": 1.2043, "turns": 44, "subtype": "success"}
+{"at": "2026-12-03T18:28:50+00:00", "label": "review:ep318-cipher-census", "est_cost_usd": 0.3482, "turns": 14, "subtype": "success"}
+{"at": "2026-12-03T18:36:45+00:00", "label": "build:ep318-digest-window", "est_cost_usd": 0.8271, "turns": 23, "subtype": "success"}
+{"at": "2026-12-03T18:38:52+00:00", "label": "review:ep318-digest-window", "est_cost_usd": 0.1919, "turns": 8, "subtype": "success"}
