@@ -88,13 +88,13 @@
         <p class="projected-badge" id="projectedBadge" hidden>⚠ Projected rate — not a quoted decline</p>
         <div class="readout">
           <span class="readout-label" id="crossLabel">Crosses the coffee line</span>
-          <span class="readout-value" id="crossDate">—</span>
-          <span class="readout-sub" id="crossSub"></span>
+          <span class="readout-value" id="crossDate" aria-live="polite">—</span>
+          <span class="readout-sub" id="crossSub" aria-live="polite"></span>
         </div>
         <div class="readout readout-secondary">
           <span class="readout-label" id="yearlyCrossLabel">Crosses a year of daily coffees</span>
-          <span class="readout-value readout-value-sub" id="yearlyCrossDate">—</span>
-          <span class="readout-sub" id="yearlyCrossSub"></span>
+          <span class="readout-value readout-value-sub" id="yearlyCrossDate" aria-live="polite">—</span>
+          <span class="readout-sub" id="yearlyCrossSub" aria-live="polite"></span>
         </div>
       </div>
       <div class="chart-wrap">
@@ -118,6 +118,68 @@
     <div class="strip" id="strip"></div>
   </section>
 
+  <section class="panel worker-panel" aria-label="Worker-equivalent projector">
+    <h2 class="worker-title">New to try — price it in human workers</h2>
+    <p class="worker-intro">
+      <strong>Illustrative:</strong> a generic extension of the cost-decline idea above, reframing a day's
+      AI spend as a headcount of equivalent human workers and projecting that headcount forward as the
+      same compute keeps getting cheaper. The starting numbers below are a reasonable example to explore
+      the shape of that idea — they are <em>not</em> figures quoted on the show — so change them to fit
+      your own assumptions.
+    </p>
+    <div class="worker-grid">
+      <div class="worker-inputs">
+        <div class="field">
+          <label for="workerSpend">Daily AI spend <span class="label-hint">(illustrative)</span></label>
+          <div class="field-row">
+            <span class="unit">$</span>
+            <input type="number" id="workerSpend" min="1" step="any" value="5000">
+          </div>
+          <input type="range" id="workerSpendSlider" min="1" max="6" step="0.01" value="3.69897" aria-label="Daily AI spend slider">
+        </div>
+        <div class="field">
+          <label for="workerPrice">Price per worker-day equivalent <span class="label-hint">(illustrative)</span></label>
+          <div class="field-row">
+            <span class="unit">$</span>
+            <input type="number" id="workerPrice" min="0.01" step="0.01" value="1">
+          </div>
+          <input type="range" id="workerPriceSlider" min="0.1" max="5" step="0.01" value="1" aria-label="Price per worker-day equivalent slider">
+        </div>
+        <div class="field">
+          <label for="workerDecline">Yearly cost decline <span class="label-hint">(illustrative — cost per worker-day equivalent divides by this much a year)</span></label>
+          <div class="field-row">
+            <span class="unit">÷</span>
+            <input type="number" id="workerDecline" min="1.01" step="0.1" value="10">
+            <span class="unit">/yr</span>
+          </div>
+          <input type="range" id="workerDeclineSlider" min="1.01" max="50" step="0.01" value="10" aria-label="Yearly cost decline slider for worker equivalents">
+        </div>
+      </div>
+      <div class="worker-output">
+        <div class="worker-stat">
+          <span class="worker-stat-label">Today, roughly</span>
+          <span class="worker-stat-value" id="workerToday" aria-live="polite">—</span>
+          <span class="worker-stat-sub">worker-day equivalents</span>
+        </div>
+        <div class="worker-bars" aria-hidden="true">
+          <div class="worker-bar-row">
+            <span class="worker-bar-tag">today</span>
+            <div class="worker-bar-track"><div class="worker-bar worker-bar-today" id="workerBarToday"></div></div>
+          </div>
+          <div class="worker-bar-row">
+            <span class="worker-bar-tag">+1 yr</span>
+            <div class="worker-bar-track"><div class="worker-bar worker-bar-next" id="workerBarNext"></div></div>
+          </div>
+        </div>
+        <div class="worker-stat">
+          <span class="worker-stat-label">In one year, roughly</span>
+          <span class="worker-stat-value worker-stat-value-next" id="workerNext" aria-live="polite">—</span>
+          <span class="worker-stat-sub">worker-day equivalents, same daily spend</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
     <p>
       Noam Brown's $300K→$20 claim is <strong>as stated on the podcast</strong>, though the exact starting figure
@@ -133,6 +195,11 @@
     <p>
       The kWh/kg horizon units are a generic illustrative extension of the same coffee-price idea — pricing the
       curve against a different everyday unit — and aren't tied to any podcast claim or figure.
+    </p>
+    <p>
+      The "price it in human workers" panel is a generic illustrative extension of this same cost-decline
+      idea, applied to AI spend. Its starting numbers are a reasonable example, not figures quoted on the
+      show, and aren't tied to any episode or named person.
     </p>
   </footer>
 

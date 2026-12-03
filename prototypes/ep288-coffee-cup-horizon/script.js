@@ -46,6 +46,16 @@
     heroCup: document.getElementById("heroCupGlyph"),
     svg: document.getElementById("chart"),
     shareBtn: document.getElementById("shareBtn"),
+    workerSpend: document.getElementById("workerSpend"),
+    workerSpendSlider: document.getElementById("workerSpendSlider"),
+    workerPrice: document.getElementById("workerPrice"),
+    workerPriceSlider: document.getElementById("workerPriceSlider"),
+    workerDecline: document.getElementById("workerDecline"),
+    workerDeclineSlider: document.getElementById("workerDeclineSlider"),
+    workerToday: document.getElementById("workerToday"),
+    workerNext: document.getElementById("workerNext"),
+    workerBarToday: document.getElementById("workerBarToday"),
+    workerBarNext: document.getElementById("workerBarNext"),
   };
 
   const layers = {
@@ -58,7 +68,7 @@
     axis: document.getElementById("axisLayer"),
   };
 
-  const reduceMotion = window.matchMedia("(prefers-reduce-motion: reduce), (prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let presets = [];
   let brownFactor = Math.sqrt(300000 / 20);
@@ -478,9 +488,10 @@
       const text = p.startCost <= state.coffee
         ? "already there"
         : (!isFinite(t) ? "never" : formatDate(dateAfterYears(t)));
+      const qualifier = p.isProjected ? "projected" : "as stated";
       const chip = document.createElement("span");
       chip.className = "hero-chip";
-      chip.innerHTML = `<strong>${p.label}</strong> ${text}`;
+      chip.innerHTML = `<strong>${p.label}</strong> ${text} <span class="hero-chip-tag">(${qualifier})</span>`;
       chips.push(chip);
     });
     els.heroChips.innerHTML = "";
@@ -502,6 +513,66 @@
     `;
     return div;
   }
+
+  // ---------- worker-equivalent projector (generic illustrative extension, no episode cited) ----------
+
+  const workerState = { spend: 5000, price: 1, decline: 10 };
+
+  function formatCount(n) {
+    if (n >= 1e6) return trimNum(n / 1e6) + "M";
+    if (n >= 1e3) return Math.round(n).toLocaleString();
+    return trimNum(n);
+  }
+
+  function renderWorker() {
+    const today = workerState.spend / workerState.price;
+    const next = today * workerState.decline;
+    els.workerToday.textContent = "≈ " + formatCount(today);
+    els.workerNext.textContent = "≈ " + formatCount(next);
+
+    const logToday = Math.log10(Math.max(today, 1));
+    const logNext = Math.log10(Math.max(next, 10));
+    const pctToday = Math.max(4, Math.min(100, (logToday / logNext) * 100));
+    els.workerBarToday.style.width = pctToday + "%";
+    els.workerBarNext.style.width = "100%";
+  }
+
+  function onWorkerEdit() {
+    renderWorker();
+  }
+
+  els.workerSpend.addEventListener("input", () => {
+    workerState.spend = clampNum(els.workerSpend.value, 1, workerState.spend);
+    els.workerSpendSlider.value = Math.log10(Math.max(workerState.spend, 1));
+    onWorkerEdit();
+  });
+  els.workerSpendSlider.addEventListener("input", () => {
+    workerState.spend = Math.pow(10, parseFloat(els.workerSpendSlider.value));
+    els.workerSpend.value = trimNum(workerState.spend);
+    onWorkerEdit();
+  });
+
+  els.workerPrice.addEventListener("input", () => {
+    workerState.price = clampNum(els.workerPrice.value, 0.01, workerState.price);
+    els.workerPriceSlider.value = workerState.price;
+    onWorkerEdit();
+  });
+  els.workerPriceSlider.addEventListener("input", () => {
+    workerState.price = parseFloat(els.workerPriceSlider.value);
+    els.workerPrice.value = trimNum(workerState.price);
+    onWorkerEdit();
+  });
+
+  els.workerDecline.addEventListener("input", () => {
+    workerState.decline = clampNum(els.workerDecline.value, 1.01, workerState.decline);
+    els.workerDeclineSlider.value = workerState.decline;
+    onWorkerEdit();
+  });
+  els.workerDeclineSlider.addEventListener("input", () => {
+    workerState.decline = parseFloat(els.workerDeclineSlider.value);
+    els.workerDecline.value = trimNum(workerState.decline);
+    onWorkerEdit();
+  });
 
   // ---------- shareable URL ----------
 
@@ -539,16 +610,17 @@
   if (els.shareBtn) {
     els.shareBtn.addEventListener("click", async () => {
       updateURL();
+      const original = els.shareBtn.textContent;
       try {
         await navigator.clipboard.writeText(location.href);
+        els.shareBtn.classList.add("is-copied");
+        els.shareBtn.textContent = "✓ Link copied";
       } catch (e) {
-        // clipboard API unavailable; URL is still updated in the address bar
+        els.shareBtn.classList.add("is-error");
+        els.shareBtn.textContent = "⚠ Couldn't copy — link is in the address bar";
       }
-      els.shareBtn.classList.add("is-copied");
-      const original = els.shareBtn.textContent;
-      els.shareBtn.textContent = "✓ Link copied";
       setTimeout(() => {
-        els.shareBtn.classList.remove("is-copied");
+        els.shareBtn.classList.remove("is-copied", "is-error");
         els.shareBtn.textContent = original;
       }, 1800);
     });
@@ -564,6 +636,7 @@
   }
   updateProjectedBadge();
   render();
+  renderWorker();
   updateURL();
   loadPresets().then(() => { render(); renderStrip(); });
 
