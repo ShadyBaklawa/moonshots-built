@@ -153,3 +153,8 @@
 {"at": "2026-11-27T04:31:33+00:00", "label": "build:ep316-long-odds-lab", "est_cost_usd": 0.6699, "turns": 30, "subtype": "success"}
 {"at": "2026-11-27T04:33:56+00:00", "label": "review:ep316-long-odds-lab", "est_cost_usd": 0.2528, "turns": 14, "subtype": "success"}
 {"at": "2026-11-28T23:45:21+00:00", "label": "extract:can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317", "est_cost_usd": 0.6963, "turns": 5, "subtype": "success"}
+{"at": "2026-12-03T07:50:20+00:00", "label": "review:ep288-coffee-cup-horizon", "est_cost_usd": 0.2861, "turns": 13, "subtype": "success"}
+{"at": "2026-12-03T07:55:19+00:00", "label": "upgrade:ep288-coffee-cup-horizon", "est_cost_usd": 1.0155, "turns": 34, "subtype": "success"}
+{"at": "2026-12-03T07:57:01+00:00", "label": "review:ep288-coffee-cup-horizon", "est_cost_usd": 0.2678, "turns": 12, "subtype": "success"}
+{"at": "2026-12-03T07:57:54+00:00", "label": "upgrade:ep288-coffee-cup-horizon:fix1", "est_cost_usd": 0.162, "turns": 18, "subtype": "success"}
+{"at": "2026-12-03T07:59:13+00:00", "label": "review:ep288-coffee-cup-horizon", "est_cost_usd": 0.2531, "turns": 13, "subtype": "success"}
