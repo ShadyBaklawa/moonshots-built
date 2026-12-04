@@ -48,6 +48,10 @@ else
   gh pr create "${args[@]}"
 fi
 
+# CI for the PR: runs triggered by this token's pull_request event wait for approval, so start
+# CI on the branch directly. Its result shows on the PR's head commit.
+gh workflow run ci.yml --ref "$BRANCH" || echo "WARN: could not start CI on $BRANCH"
+
 # 3) Optional hands-off mode: merge when everything passed review, then publish.
 if [ "${AUTO_PUBLISH:-}" = "true" ] && [ "$ALL_READY" = "true" ]; then
   gh pr merge "$BRANCH" --squash --delete-branch

@@ -192,6 +192,16 @@ def cmd_run(args) -> int:
         _write_out("run.json", {"action": "state"})
         raise
     _write_out(f"ideas-{slug}.json", data)
+    if not data.get("ideas") and not data.get("opportunities"):
+        # An empty answer is a refusal or a broken run, not "nothing worth building" (EP 317 on
+        # 2026-11-28 came back empty, its summary saying a safety classifier stopped the draft).
+        # Count it as an error so it is retried (up to MAX_ERRORS) and the run fails loudly.
+        note = f"scout returned no ideas or opportunities: {data.get('episode_summary', '')}"
+        state.update_episode(slug, status="error", attempts=rec.get("attempts", 0) + 1,
+                             note=note[:500])
+        _write_out("run.json", {"action": "state"})
+        print(f"ERROR {slug}: {note}", flush=True)
+        return 1
 
     _, existing = existing_summary()
     to_build, to_upgrade = select(data["ideas"], existing,

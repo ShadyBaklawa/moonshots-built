@@ -1,7 +1,10 @@
 name: CI
 
 on:
-  pull_request:
+  # No pull_request trigger: runs for PRs opened by the pipeline's GITHUB_TOKEN wait for
+  # approval until the PR closes, then show as failed. scripts/ship.sh dispatches this
+  # workflow on the PR branch instead; people's branches are covered by the push trigger.
+  workflow_dispatch:
   push:
     branches-ignore: [main]
 
