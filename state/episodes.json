@@ -1,4 +1,67 @@
 {
+  "can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317": {
+    "title": "Can the GLP-1 Market Outpace the AI Market? Inside the Coming Longevity Boom With David Sinclair | #317",
+    "date": "2026-12-04",
+    "number": 317,
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317",
+    "attempts": 0,
+    "found": "2026-11-28T23:42:53+00:00",
+    "status": "built",
+    "updated": "2026-12-04T14:49:43+00:00",
+    "prototypes": [
+      "ep317-patron-gap-planner",
+      "ep317-escape-velocity-treadmill"
+    ],
+    "briefs": [
+      "ep317-patron-circle-studio",
+      "ep317-claim-calibration-desk"
+    ],
+    "ideas": [
+      {
+        "title": "Escape Velocity Treadmill",
+        "score": 4.4,
+        "timestamp": "00:43:33"
+      },
+      {
+        "title": "Scratched Disc Reboot",
+        "score": 4.0,
+        "timestamp": "00:12:40"
+      },
+      {
+        "title": "Molecule vs Model",
+        "score": 3.95,
+        "timestamp": "00:00:37"
+      },
+      {
+        "title": "Healthy Year Dividend",
+        "score": 3.9,
+        "timestamp": "00:31:31"
+      },
+      {
+        "title": "Per Eye to Per Month",
+        "score": 3.45,
+        "timestamp": "00:40:05"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Patron Circle Studio",
+        "score": 3.65,
+        "timestamp": "01:10:01"
+      },
+      {
+        "title": "Claim Calibration Desk",
+        "score": 3.05,
+        "timestamp": "00:18:04"
+      },
+      {
+        "title": "Outsourced Assay Navigator",
+        "score": 3.0,
+        "timestamp": "01:20:48"
+      }
+    ],
+    "summary": "Peter opens by comparing Eli Lilly's GLP-1 revenue and profit with the AI labs' figures. He then goes deep with David Sinclair on the information theory of aging: the ER100 eye gene therapy trial, the SL100 pill cocktail, using epigenetic resets against cancer and dementia, and how close we are to longevity escape velocity. Much of the episode is about how research gets funded. Sinclair's donor-backed 'Friends of' lab model replaced cut federal grants, slow grant timelines can't keep up with AI, and outsourced experiments and benchmarks are becoming central."
+  },
   "can-ai-hack-everything-inside-cybersecurity-s-covid-moment-ep-318": {
     "title": "Can AI Hack Everything? Inside Cybersecurity’s COVID Moment | EP #318",
     "date": "2026-12-03",
@@ -56,21 +119,6 @@
       }
     ],
     "summary": "The hosts call this cybersecurity's 'COVID moment'. Rumours that an unreleased AI model cracked 2048-bit encryption, Anthropic's claim that it found 18,000 security issues in its own code, and Dario's 'Pace the Frontier' call for 60–90 day pauses between self-improvement cycles all feed a debate about crypto agility, regulation and safety cartels. They also cover the FCC approving a million orbital data-center satellites, claims that Claude quietly degrades AI-research work, a four-page Lean-verified paper deriving quantum mechanics and special relativity from the dot product, and Google's open cell-response model."
-  },
-  "can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317": {
-    "title": "Can the GLP-1 Market Outpace the AI Market? Inside the Coming Longevity Boom With David Sinclair | #317",
-    "date": "2026-11-28",
-    "number": 317,
-    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317",
-    "attempts": 0,
-    "found": "2026-11-28T23:42:53+00:00",
-    "status": "built",
-    "updated": "2026-11-28T23:45:21+00:00",
-    "prototypes": [],
-    "briefs": [],
-    "ideas": [],
-    "opportunities": [],
-    "summary": "No brief was produced for this episode. An earlier draft was stopped by a safety classifier and is not being regenerated."
   },
   "thanksgiving-special-the-moments-that-almost-ended-us-and-why-we-re-grateful-ep-316": {
     "title": "Thanksgiving Special: The Moments That Almost Ended Us (And Why We’re Grateful) | EP #316",
