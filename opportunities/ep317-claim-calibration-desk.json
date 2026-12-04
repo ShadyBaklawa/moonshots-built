@@ -1,0 +1,48 @@
+{
+  "title": "Claim Calibration Desk",
+  "one_liner": "Reviews early-stage biotech talking points and decks, matching every claim to the strength of its evidence.",
+  "timestamp": "00:18:04",
+  "speaker": "David Sinclair",
+  "context": "Sinclair says he isn't allowed to say the therapy works in humans, only that the data are encouraging. Peter notes critics say he overpromises. On air, 'great result' gets corrected to 'encouraging result'.",
+  "customer": "Founders and comms leads at seed to Series A longevity and biotech startups preparing podcasts, decks or press",
+  "problem": "Scientist-founders regularly overstate early results in public, which risks credibility with investors and trouble with regulators. They need a fast editorial check before going on air, not a large PR firm.",
+  "revenue_model": "About $750 per deck or talk-track review, or about $2,000 a month retainer (estimate). This is an editorial service, not legal advice.",
+  "why_now": "The episode describes longevity drawing heavy attention and money from AI labs and investors while early human data are still thin, which raises the cost of overclaiming.",
+  "first_steps": [
+    "Draft an evidence-strength ladder (cell, mouse, primate, phase 1 safety, efficacy) and wording allowed at each step",
+    "Rewrite three public biotech press releases as a free sample",
+    "Pitch to 15 longevity founders who recently did podcast appearances"
+  ],
+  "cost_to_start": "About 1–2 weeks and near-zero money",
+  "competition": "Life-science PR agencies and regulatory counsel cover parts of this at higher prices",
+  "risks": "Can easily slide into regulatory or legal advice, so the scope must stay editorial. Founders may not want to be toned down. Hard to show ROI.",
+  "money": 2,
+  "ease": 4,
+  "speed": 4,
+  "evidence": 3,
+  "tool": {
+    "title": "Evidence Ladder Checker",
+    "one_liner": "Paste a talk track and see each claim tagged by the evidence stage it implies, with toned-down alternatives.",
+    "demo": "A founder pastes a script or press paragraph and picks the actual evidence stage of their program. The page highlights phrases that imply a stronger stage (for example 'cures', 'works in humans'), explains the gap, and suggests calibrated wording. An optional pasted AI key gives deeper rewrites, and example mode uses a built-in rule list.",
+    "data_plan": "The customer's pasted text, plus a bundled rule list of overclaim phrases and evidence stages. Optional rewrites use the visitor's own AI key.",
+    "feasibility": 4,
+    "acceptance": [
+      "Pasting text containing 'cures Alzheimer's' with the stage set to 'mouse' highlights that phrase in red and shows a suggested rewrite",
+      "Changing the evidence stage to 'phase 1 safety' changes which phrases are flagged",
+      "With no API key, example mode runs the rule-based check on a sample paragraph and labels the output as an example",
+      "A visible note says the tool is editorial guidance, not legal or regulatory advice"
+    ]
+  },
+  "figures": [],
+  "score": 3.05,
+  "slug": "ep317-claim-calibration-desk",
+  "episode": {
+    "slug": "can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317",
+    "title": "Can the GLP-1 Market Outpace the AI Market? Inside the Coming Longevity Boom With David Sinclair | #317",
+    "number": 317,
+    "date": "2026-12-04",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317"
+  },
+  "tool_slug": null,
+  "created": "2026-12-04T14:49:43+00:00"
+}

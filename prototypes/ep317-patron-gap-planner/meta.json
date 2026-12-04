@@ -1,0 +1,37 @@
+{
+  "slug": "ep317-patron-gap-planner",
+  "kind": "tool",
+  "title": "Patron Gap Planner",
+  "one_liner": "Enter a lab's funding gap and gift tiers to get donors needed per tier, a pipeline and an update calendar.",
+  "headline": "Plug in your lab's funding gap and gift tiers to get the donor count, prospect list size and a copyable 12-month donor-update calendar.",
+  "episode": {
+    "slug": "can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317",
+    "title": "Can the GLP-1 Market Outpace the AI Market? Inside the Coming Longevity Boom With David Sinclair | #317",
+    "number": 317,
+    "date": "2026-12-04",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317"
+  },
+  "timestamp": "01:10:01",
+  "idea_score": 3.65,
+  "version": 1,
+  "status": "ready",
+  "scores": {
+    "works": 9,
+    "fidelity": 9,
+    "wow": 7,
+    "ux": 8,
+    "code": 8,
+    "honesty": 9
+  },
+  "overall": 8.35,
+  "created": "2026-12-04T14:41:02+00:00",
+  "updated": "2026-12-04T14:41:02+00:00",
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-04T14:41:02+00:00",
+      "overall": 8.35,
+      "summary": "This is a tightly scoped, honest, and genuinely useful planning tool: every output number is a transparent, inspectable calculation from the PI's own inputs, the podcast anecdote is clearly fenced off and even flags its own internal contradiction (25 vs 30 headcount), and the acceptance criteria all check out against the code and screenshots. It's a single-session calculator rather than something with a reason to return daily, but for the stated job — walk into a conversation with a development office or co-PI with real numbers — it does exactly what it promises, cleanly, on mobile and desktop, with zero dependencies or external calls."
+    }
+  ]
+}

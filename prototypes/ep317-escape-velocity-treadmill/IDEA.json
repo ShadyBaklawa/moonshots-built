@@ -1,0 +1,45 @@
+{
+  "title": "Escape Velocity Treadmill",
+  "one_liner": "Slide how many months of life science adds per year and watch a person outrun or get caught by aging.",
+  "timestamp": "00:43:33",
+  "speaker": "David Sinclair / Alex Wissner-Gross",
+  "context": "Today we gain about three months of life expectancy per year, and escape velocity needs twelve. Sinclair suggests we might already be past it without knowing. Alex proposes 'spiky' escape velocity for some subgroups.",
+  "demo": "A visitor sets their starting age and a 'months gained per year' slider (3 by default) with an optional acceleration rate. A runner on a treadmill shows age against remaining life expectancy year by year, and the chart shows the crossing year or the end. A 'spiky' toggle runs three cohorts with different gain rates side by side.",
+  "data_plan": "The 3-month and 12-month thresholds are from the episode. Baseline life expectancy and the acceleration curve are user-set simulated assumptions, labelled as such.",
+  "feasibility": 5,
+  "wow": 4,
+  "fidelity": 5,
+  "novelty": 3,
+  "related_existing": null,
+  "risks": "Could be read as a personal lifespan prediction. Needs a clear 'toy model, not a forecast or medical advice' label.",
+  "figures": [
+    {
+      "value": "three months",
+      "meaning": "current life expectancy gained per calendar year, as said on the show",
+      "timestamp": "00:43:33",
+      "said": "I think it might be three months extra life",
+      "verified": true
+    },
+    {
+      "value": "12 months",
+      "meaning": "gain per year needed for escape velocity",
+      "timestamp": "00:43:33",
+      "said": "so we need to get to 12 months",
+      "verified": true
+    }
+  ],
+  "acceptance": [
+    "Moving the months-per-year slider from 3 to 12 changes the chart from a 'caught' end to an escape point where the lines cross",
+    "Adding acceleration shows the calendar year when the gain passes 12 months per year",
+    "The spiky toggle draws three cohort lines with separate outcomes",
+    "A visible label says the model is a toy simulation, not a personal forecast"
+  ],
+  "score": 4.4,
+  "episode": {
+    "slug": "can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317",
+    "title": "Can the GLP-1 Market Outpace the AI Market? Inside the Coming Longevity Boom With David Sinclair | #317",
+    "number": 317,
+    "date": "2026-12-04",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317"
+  }
+}

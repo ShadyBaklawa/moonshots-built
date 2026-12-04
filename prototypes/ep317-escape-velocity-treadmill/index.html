@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escape Velocity Treadmill</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="toy-banner">
+  🧪 <strong>Toy simulation</strong> — a playful model of a podcast idea, not a personal forecast or medical advice.
+</div>
+
+<header class="page-header">
+  <h1>Escape Velocity Treadmill</h1>
+  <p class="subtitle">Can medicine add life faster than time takes it away? Slide the gain rate and watch the race.</p>
+</header>
+
+<main>
+
+  <section class="controls" aria-label="Simulation controls">
+    <div class="control-row">
+      <label for="startAge">Starting age</label>
+      <input type="range" id="startAge" min="1" max="90" value="40" step="1">
+      <output id="startAgeVal">40</output>
+    </div>
+
+    <div class="control-row" id="gainRow">
+      <label for="gainSlider">Months of life expectancy gained per year</label>
+      <input type="range" id="gainSlider" min="1" max="15" value="3" step="0.5">
+      <output id="gainVal">3.0</output>
+    </div>
+
+    <div class="control-row checkbox-row">
+      <label class="switch-label">
+        <input type="checkbox" id="accelToggle">
+        Accelerating gains
+      </label>
+      <span class="hint">science keeps speeding up, not staying flat</span>
+    </div>
+
+    <div class="control-row" id="accelRow" hidden>
+      <label for="accelSlider">Acceleration (extra months/year, each year)</label>
+      <input type="range" id="accelSlider" min="0.05" max="1.5" value="0.3" step="0.05">
+      <output id="accelVal">0.30</output>
+    </div>
+
+    <div class="control-row checkbox-row">
+      <label class="switch-label">
+        <input type="checkbox" id="spikyToggle">
+        Spiky escape velocity (3 cohorts)
+      </label>
+      <span class="hint">as Alex Wissner-Gross proposed: some subgroups get there first</span>
+    </div>
+
+    <div class="control-row buttons-row">
+      <button id="playBtn" type="button">▶ Play</button>
+      <button id="resetBtn" type="button">⟲ Reset</button>
+    </div>
+  </section>
+
+  <section class="stage" aria-label="Treadmill race">
+    <svg id="track" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="trackTitle">
+      <title id="trackTitle">Runner racing aging on a treadmill</title>
+    </svg>
+    <p class="readout" id="readout">Press play to run the simulation.</p>
+  </section>
+
+  <section class="chart-wrap" aria-label="Gain rate chart">
+    <svg id="chart" viewBox="0 0 800 340" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="chartTitle">
+      <title id="chartTitle">Months of life expectancy gained per year, over time</title>
+    </svg>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="facts" aria-label="Episode figures">
+    <p><strong>As stated on the show</strong> (00:43:33, David Sinclair / Alex Wissner-Gross): today we gain roughly
+      <strong>3 months</strong> of life expectancy per calendar year; "escape velocity" needs reaching
+      <strong>12 months</strong> gained per year — a year of science per year of aging.</p>
+    <p class="assumption">Everything else here — starting life expectancy, acceleration rates, and the three cohort
+      profiles — is a simulated, illustrative assumption for this toy model, not a measured figure.</p>
+  </section>
+
+</main>
+
+<footer class="page-footer">
+  <p>Inspired by Moonshots <a href="https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317" target="_blank" rel="noopener">#317, "Can the GLP-1 Market Outpace the AI Market?"</a>, around 00:43:33.
+  Fan-made prototype, not affiliated with the show.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
