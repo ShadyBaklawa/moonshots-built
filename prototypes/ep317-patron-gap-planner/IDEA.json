@@ -1,0 +1,87 @@
+{
+  "title": "Patron Gap Planner",
+  "one_liner": "Enter a lab's funding gap and gift tiers to get donors needed per tier, a pipeline and an update calendar.",
+  "timestamp": "01:10:01",
+  "speaker": "David Sinclair / Peter Diamandis",
+  "context": "Sinclair's federal funding was cut to zero. Peter pledged 50K on the podcast, about 50 donors joined, and the lab now runs on a donor circle that gets WhatsApp updates, lab tours and yearly meetups. Salim called it a template for all research.",
+  "demo": "A PI enters their annual budget gap, headcount at risk and three to four gift tiers, plus their own guesses for how many prospects convert. The page shows how many donors each tier needs, how many prospects to contact, and how many months of staff each tier pays for. It also produces a 12-month donor-engagement calendar (updates, lab tour, annual meetup) that can be exported as text.",
+  "data_plan": "Entirely the customer's own inputs. Default example values are clearly labelled as examples. The episode's anecdote (50K to a million dollar gifts, about 50 donors) is shown as one cited case study.",
+  "feasibility": 5,
+  "risks": "Gifts usually have to go through the university, which can block or slow outside setups. Most labs lack a famous PI or a podcast-sized audience. Donor fatigue. The lab's 30 versus 25 staff counts in the episode don't quite match, so treat its numbers as anecdotal.",
+  "figures": [
+    {
+      "value": "$3–4 million to zero",
+      "meaning": "Sinclair's annual lab budget before and after the federal cut",
+      "timestamp": "01:10:51",
+      "said": "So I went from my $3, $4 million budget a year to zero.",
+      "verified": true
+    },
+    {
+      "value": "50K",
+      "meaning": "Peter's pledge made during the earlier podcast",
+      "timestamp": "01:12:57",
+      "said": "I'll contribute 50K to support your lab",
+      "verified": true
+    },
+    {
+      "value": "50",
+      "meaning": "approximate number of people who joined the donor circle",
+      "timestamp": "01:12:57",
+      "said": "We had like 50 people reach out",
+      "verified": true
+    },
+    {
+      "value": "50K to a million dollars",
+      "meaning": "range of donation sizes in the circle",
+      "timestamp": "01:12:57",
+      "said": "donations ranging from 50K to a million dollars",
+      "verified": true
+    },
+    {
+      "value": "five instead of 25",
+      "meaning": "lab headcount without versus with the donor circle",
+      "timestamp": "01:14:36",
+      "said": "I'd have maybe five people instead of 25",
+      "verified": true
+    },
+    {
+      "value": "30 people",
+      "meaning": "lab headcount Sinclair gave earlier in the episode (conflicts with 25)",
+      "timestamp": "01:09:28",
+      "said": "my little lab with 30 people runs on a few million bucks a year",
+      "verified": true
+    },
+    {
+      "value": "two years",
+      "meaning": "typical wait for grant money for an experiment",
+      "timestamp": "01:11:27",
+      "said": "instead of waiting two years to get the money",
+      "verified": true
+    }
+  ],
+  "acceptance": [
+    "Entering a $1,000,000 gap with tiers of $50K, $100K and $250K shows a donor count per tier that adds up to at least the gap",
+    "Changing the conversion-rate field updates the number of prospects to contact for each tier right away",
+    "A 12-month calendar with at least one touchpoint per month appears and can be copied as plain text",
+    "The episode case study is labelled as an anecdote from the podcast, and default inputs are labelled 'example'",
+    "At 375px width, the inputs and the results table stack in one column with no horizontal scrolling"
+  ],
+  "related_existing": null,
+  "score": 3.65,
+  "kind": "tool",
+  "opportunity": {
+    "title": "Patron Circle Studio",
+    "one_liner": "Sets up and runs a donor 'friends of the lab' circle for academic labs hit by grant cuts.",
+    "customer": "Principal investigators at US research universities whose NIH/NSF grants were cut or delayed, and the small foundations or alumni groups that back them",
+    "problem": "PIs lose staff when grants are cut or late, and they have no time or skill to build and keep a group of private patrons. University development offices put most of their effort into large institutional gifts.",
+    "revenue_model": "Setup fee of about $6,000–$12,000 per lab, then about $1,500 a month for donor updates, event logistics and the donor CRM (estimate)",
+    "why_now": "According to the episode, federal funding can be cut overnight and grants take years to arrive. One lab replaced its lost budget within weeks through a donor circle, which shows the model works."
+  },
+  "episode": {
+    "slug": "can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317",
+    "title": "Can the GLP-1 Market Outpace the AI Market? Inside the Coming Longevity Boom With David Sinclair | #317",
+    "number": 317,
+    "date": "2026-12-04",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "ep317-escape-velocity-treadmill",
+  "kind": "demo",
+  "title": "Escape Velocity Treadmill",
+  "one_liner": "Slide how many months of life science adds per year and watch a person outrun or get caught by aging.",
+  "headline": "Slide how fast medicine adds life and watch a runner either outrun aging or get caught by it on an animated treadmill.",
+  "episode": {
+    "slug": "can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317",
+    "title": "Can the GLP-1 Market Outpace the AI Market? Inside the Coming Longevity Boom With David Sinclair | #317",
+    "number": 317,
+    "date": "2026-12-04",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317"
+  },
+  "timestamp": "00:43:33",
+  "idea_score": 4.4,
+  "version": 1,
+  "status": "ready",
+  "scores": {
+    "works": 9,
+    "fidelity": 9,
+    "wow": 7,
+    "ux": 8,
+    "code": 8,
+    "honesty": 9
+  },
+  "overall": 8.35,
+  "created": "2026-12-04T14:49:43+00:00",
+  "updated": "2026-12-04T14:49:43+00:00",
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-04T14:49:43+00:00",
+      "overall": 8.35,
+      "summary": "A tight, well-built embodiment of the \"longevity escape velocity\" idea: the two verified podcast figures (3 and 12 months/year) are used correctly and consistently, every other number (baseline life expectancy, acceleration rates, cohort profiles) is clearly and repeatedly labeled as illustrative, and the toy-simulation banner plus footer credit are present. All four acceptance criteria hold up against the code and screenshots, the smoke test is clean, and the vanilla JS/SVG implementation is dependency-free, readable, and mobile-friendly."
+    }
+  ]
+}

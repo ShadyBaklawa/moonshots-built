@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patron Gap Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <p class="kicker">Patron Gap Planner</p>
+    <h1>Turn a funding cut into a donor circle, on paper, in five minutes.</h1>
+    <p class="sub">For principal investigators whose grant was cut or delayed: enter your gap, your gift
+      tiers and your own guess at how many prospects say yes, and get the donor count, prospect list
+      size and 12-month update calendar you'd actually use to ask.</p>
+  </header>
+
+  <main class="ledger">
+
+    <section class="card inputs" aria-labelledby="inputs-h">
+      <h2 id="inputs-h">1. Your numbers</h2>
+
+      <div class="field">
+        <label for="gap">Annual funding gap <span class="tag">example</span></label>
+        <div class="inputrow">
+          <span class="prefix">$</span>
+          <input type="number" id="gap" min="0" step="1000" value="500000" inputmode="numeric">
+        </div>
+        <p class="hint">The grant money you lost or won't see this year.</p>
+      </div>
+
+      <div class="field">
+        <label for="headcount">Headcount at risk <span class="tag">example</span></label>
+        <input type="number" id="headcount" min="0" step="1" value="5" inputmode="numeric">
+        <p class="hint">People on the team the gap would force you to let go.</p>
+      </div>
+
+      <div class="field">
+        <label for="labname">Lab or PI name <span class="tag">optional</span></label>
+        <input type="text" id="labname" value="Example Lab" maxlength="60">
+      </div>
+
+      <h3 class="tiers-h">Gift tiers <span class="tag">example amounts</span></h3>
+      <p class="hint">Edit the amounts. Leave tier 4 at 0 to use three tiers.</p>
+      <div class="tiers" id="tiers">
+        <div class="tier-row" data-tier="1">
+          <label for="t1">Tier 1 &middot; Friend</label>
+          <div class="inputrow"><span class="prefix">$</span><input type="number" id="t1" min="0" step="1000" value="25000"></div>
+        </div>
+        <div class="tier-row" data-tier="2">
+          <label for="t2">Tier 2 &middot; Partner</label>
+          <div class="inputrow"><span class="prefix">$</span><input type="number" id="t2" min="0" step="1000" value="75000"></div>
+        </div>
+        <div class="tier-row" data-tier="3">
+          <label for="t3">Tier 3 &middot; Patron</label>
+          <div class="inputrow"><span class="prefix">$</span><input type="number" id="t3" min="0" step="1000" value="200000"></div>
+        </div>
+        <div class="tier-row" data-tier="4">
+          <label for="t4">Tier 4 &middot; Benefactor <span class="tag">optional</span></label>
+          <div class="inputrow"><span class="prefix">$</span><input type="number" id="t4" min="0" step="1000" value="0"></div>
+        </div>
+      </div>
+
+      <div class="field conversion">
+        <label for="conversion">Your guess: prospects who become donors <span class="tag">example</span></label>
+        <div class="sliderrow">
+          <input type="range" id="conversion" min="1" max="100" value="15">
+          <output id="conversionOut" for="conversion">15%</output>
+        </div>
+        <p class="hint">A rough conversion rate from "people I ask" to "people who give at that tier".</p>
+      </div>
+    </section>
+
+    <section class="card results" aria-labelledby="results-h">
+      <h2 id="results-h">2. What each tier would take</h2>
+      <p class="hint">Each row is its own what-if: "if I closed the whole gap using only this tier."
+        Donors &times; gift size always covers the gap.</p>
+
+      <div class="table-wrap">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th scope="col">Tier</th>
+              <th scope="col">Gift size</th>
+              <th scope="col">Donors needed</th>
+              <th scope="col">Prospects to contact</th>
+              <th scope="col">Staff&#8209;months per gift</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+      <p class="note" id="noTiersNote" hidden>Enter at least one gift tier above zero to see results.</p>
+    </section>
+
+    <section class="card calendar" aria-labelledby="cal-h">
+      <div class="calendar-head">
+        <h2 id="cal-h">3. Your 12-month donor-engagement calendar</h2>
+        <button type="button" id="copyBtn" class="copybtn">Copy as text</button>
+      </div>
+      <p class="hint">What the episode's circle actually got: WhatsApp updates, a lab tour and a
+        yearly meetup. Spread across a year so no donor goes quiet for long.</p>
+      <ol class="cal-grid" id="calGrid"></ol>
+      <p class="copyFeedback" id="copyFeedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card casestudy" aria-labelledby="case-h">
+      <h2 id="case-h">Anecdote from the podcast <span class="tag tag-anecdote">anecdote, not a benchmark</span></h2>
+      <p>On Moonshots #317, David Sinclair said his lab's budget went
+        <strong>"from my $3, $4 million budget a year to zero"</strong> after a federal funding cut.
+        Peter Diamandis had pledged <strong>"I'll contribute 50K to support your lab"</strong> on an
+        earlier episode; Sinclair said <strong>"we had like 50 people reach out"</strong> after that,
+        with gifts <strong>"ranging from 50K to a million dollars."</strong> He said the circle meant
+        he'd have <strong>"five people instead of"</strong> the roughly 25&ndash;30 he'd otherwise have
+        had to let go &mdash; though he gave two different headcounts in the episode (25 and 30), so
+        treat that number as anecdotal, not a verified figure.</p>
+      <p class="citesrc">Timestamps 01:09&ndash;01:14, episode #317. This is one lab's story, not a
+        guarantee &mdash; most PIs don't have a podcast-sized audience.</p>
+    </section>
+
+  </main>
+
+  <footer class="credits">
+    <p>Inspired by Moonshots #317, around 01:10:01.
+      Fan-made prototype, not affiliated with the show.
+      <a href="https://podscripts.co/podcasts/moonshots-with-peter-diamandis/can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317" target="_blank" rel="noopener">Listen to the episode</a>.
+    </p>
+  </footer>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
