@@ -311,6 +311,26 @@ def test_run_builds_tool_and_demo_and_saves_briefs(sandbox, monkeypatch):
                                                           "ep300-side-gig"]
 
 
+def test_run_fails_loudly_when_scout_returns_nothing(sandbox, monkeypatch):
+    """EP 317: the scout answered with empty lists and the episode was marked built silently."""
+    from types import SimpleNamespace
+    from pipeline import build, cli, config, extract, feed, state
+    ep = feed.parse_episode((FIX / "episode.html").read_text(),
+                            "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/x-ep-300")
+    monkeypatch.setattr(feed, "fetch_episode", lambda url: ep)
+    monkeypatch.setattr(config, "MIN_SEGMENTS", 1)
+    monkeypatch.setattr(extract, "extract_ideas", lambda e: {
+        "episode_summary": "No brief was produced: stopped by a safety classifier.",
+        "ideas": [], "opportunities": []})
+    monkeypatch.setattr(build, "build_prototype", lambda *a: pytest.fail("must not build"))
+    assert cli.cmd_run(SimpleNamespace(episode_url=ep.url, max_ideas=0)) == 1
+    rec = state.load_episodes()["x-ep-300"]
+    assert rec["status"] == "error" and rec["attempts"] == 1
+    assert "safety classifier" in rec["note"]
+    assert json.loads((sandbox / "out" / "run.json").read_text()) == {"action": "state"}
+    assert cli.pending_slugs(state.load_episodes()) == ["x-ep-300"]      # retried next run
+
+
 def test_review_gate(monkeypatch):
     from pipeline import config
     from pipeline.review import overall, passed
