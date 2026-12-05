@@ -1,4 +1,62 @@
 {
+  "ai-vs-encryption-are-we-entering-the-post-encryption-era-w-dave-friedberg-ep-319": {
+    "title": "AI vs. Encryption: Are We Entering the Post-Encryption Era? w/ Dave Friedberg | EP #319",
+    "date": "2026-12-05",
+    "number": 319,
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/ai-vs-encryption-are-we-entering-the-post-encryption-era-w-dave-friedberg-ep-319",
+    "attempts": 0,
+    "found": "2026-12-05T21:54:42+00:00",
+    "status": "built",
+    "updated": "2026-12-05T22:14:08+00:00",
+    "prototypes": [
+      "ep319-vendor-readiness-roll-call",
+      "ep319-fleet-fill-clock"
+    ],
+    "briefs": [
+      "ep319-quantum-roll-call",
+      "ep319-sensitive-lane-setup"
+    ],
+    "ideas": [
+      {
+        "title": "Fleet Fill Clock",
+        "score": 4.2,
+        "timestamp": "00:24:28"
+      },
+      {
+        "title": "Preamble Meter",
+        "score": 3.9,
+        "timestamp": "00:07:57"
+      },
+      {
+        "title": "Fridge Fit",
+        "score": 3.9,
+        "timestamp": "01:25:16"
+      },
+      {
+        "title": "Hardness Cliff",
+        "score": 3.85,
+        "timestamp": "00:46:30"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Quantum Roll Call",
+        "score": 3.65,
+        "timestamp": "00:42:14"
+      },
+      {
+        "title": "Sensitive Lane Setup",
+        "score": 3.0,
+        "timestamp": "01:44:03"
+      },
+      {
+        "title": "End-Use File Desk",
+        "score": 3.0,
+        "timestamp": "00:09:55"
+      }
+    ],
+    "summary": "Peter, Salim, Dave Blundin, Alex Wissner-Gross and Emad Mostaque host Dave Friedberg. The main story is the NSA and White House guidance, backed by the big AI labs, to speed up the move to post-quantum cryptography. It came after Anthropic's papers on AI-found attacks, alongside rumours that RSA and elliptic-curve cryptography (ECC) are also broken, and the panel debates a 'post-encryption' society. Around that they cover Jensen Huang's congressional grilling over where Nvidia chips end up, Elon's Cybercab production numbers, Warren Buffett's death, Bernie Sanders' proposed superintelligence ban, Amazon's open-weight model Ergo, frontier models running on-prem inside customer data centers, and floating data centers."
+  },
   "can-the-glp-1-market-outpace-the-ai-market-inside-the-coming-longevity-boom-with-david-sinclair-317": {
     "title": "Can the GLP-1 Market Outpace the AI Market? Inside the Coming Longevity Boom With David Sinclair | #317",
     "date": "2026-12-04",

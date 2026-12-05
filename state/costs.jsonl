@@ -168,3 +168,10 @@
 {"at": "2026-12-04T14:41:02+00:00", "label": "review:ep317-patron-gap-planner", "est_cost_usd": 0.2263, "turns": 10, "subtype": "success"}
 {"at": "2026-12-04T14:47:54+00:00", "label": "build:ep317-escape-velocity-treadmill", "est_cost_usd": 0.9155, "turns": 30, "subtype": "success"}
 {"at": "2026-12-04T14:49:43+00:00", "label": "review:ep317-escape-velocity-treadmill", "est_cost_usd": 0.2462, "turns": 13, "subtype": "success"}
+{"at": "2026-12-05T21:57:19+00:00", "label": "extract:ai-vs-encryption-are-we-entering-the-post-encryption-era-w-dave-friedberg-ep-319", "est_cost_usd": 0.6775, "turns": 2, "subtype": "success"}
+{"at": "2026-12-05T22:01:55+00:00", "label": "build:ep319-vendor-readiness-roll-call", "est_cost_usd": 0.7012, "turns": 25, "subtype": "success"}
+{"at": "2026-12-05T22:03:48+00:00", "label": "review:ep319-vendor-readiness-roll-call", "est_cost_usd": 0.3281, "turns": 13, "subtype": "success"}
+{"at": "2026-12-05T22:08:07+00:00", "label": "build:ep319-fleet-fill-clock", "est_cost_usd": 0.6345, "turns": 28, "subtype": "success"}
+{"at": "2026-12-05T22:10:04+00:00", "label": "review:ep319-fleet-fill-clock", "est_cost_usd": 0.2751, "turns": 14, "subtype": "success"}
+{"at": "2026-12-05T22:12:02+00:00", "label": "build:ep319-fleet-fill-clock:fix1", "est_cost_usd": 0.4485, "turns": 33, "subtype": "success"}
+{"at": "2026-12-05T22:14:08+00:00", "label": "review:ep319-fleet-fill-clock", "est_cost_usd": 0.3027, "turns": 16, "subtype": "success"}
