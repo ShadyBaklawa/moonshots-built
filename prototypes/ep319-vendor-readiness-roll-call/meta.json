@@ -1,0 +1,37 @@
+{
+  "slug": "ep319-vendor-readiness-roll-call",
+  "kind": "tool",
+  "title": "Vendor Readiness Roll Call",
+  "one_liner": "Turns a pasted vendor list into a ranked post-quantum outreach plan, ready-to-send questionnaires and a tracker.",
+  "headline": "Paste your vendor list and get it ranked by post-quantum exposure, with a ready-to-send questionnaire, a status tracker, and CSV export.",
+  "episode": {
+    "slug": "ai-vs-encryption-are-we-entering-the-post-encryption-era-w-dave-friedberg-ep-319",
+    "title": "AI vs. Encryption: Are We Entering the Post-Encryption Era? w/ Dave Friedberg | EP #319",
+    "number": 319,
+    "date": "2026-12-05",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/ai-vs-encryption-are-we-entering-the-post-encryption-era-w-dave-friedberg-ep-319"
+  },
+  "timestamp": "00:42:14",
+  "idea_score": 3.65,
+  "version": 1,
+  "status": "ready",
+  "scores": {
+    "works": 9,
+    "fidelity": 8,
+    "wow": 7,
+    "ux": 8,
+    "code": 8,
+    "honesty": 9
+  },
+  "overall": 8.15,
+  "created": "2026-12-05T22:03:48+00:00",
+  "updated": "2026-12-05T22:03:48+00:00",
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-05T22:03:48+00:00",
+      "overall": 8.15,
+      "summary": "A clean, genuinely functional tool that does what the opportunity brief describes: parses pasted vendors, ranks them by data-exposure, generates per-vendor questionnaire emails from a fixed rubric, tracks status/last-contacted with CSV export, and offers optional AI grading of a vendor's reply with an honestly labeled example fallback. Code is tidy, escapes HTML, handles clipboard/API failures gracefully, and the mobile card layout and dark terminal aesthetic both hold up well. The only real gap is that nothing persists across reloads, which matters for a tool meant to be used over the weeks it takes vendors to reply — already called out honestly in the README as a v2 item rather than hidden.</parameter>\n</invoke>\n"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "ep319-fleet-fill-clock",
+  "kind": "demo",
+  "title": "Fleet Fill Clock",
+  "one_liner": "Watch robotaxis roll off a line every few seconds and count down to replacing every New York taxi, then America's.",
+  "headline": "Drag the robotaxi production-rate slider and run a simulated calendar race toward replacing New York's taxis, then America's — with an honest footnote on where the podcast's own numbers don't quite add up.",
+  "episode": {
+    "slug": "ai-vs-encryption-are-we-entering-the-post-encryption-era-w-dave-friedberg-ep-319",
+    "title": "AI vs. Encryption: Are We Entering the Post-Encryption Era? w/ Dave Friedberg | EP #319",
+    "number": 319,
+    "date": "2026-12-05",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/ai-vs-encryption-are-we-entering-the-post-encryption-era-w-dave-friedberg-ep-319"
+  },
+  "timestamp": "00:24:28",
+  "idea_score": 4.2,
+  "version": 1,
+  "status": "ready",
+  "scores": {
+    "works": 9,
+    "fidelity": 8,
+    "wow": 6,
+    "ux": 8,
+    "code": 8,
+    "honesty": 9
+  },
+  "overall": 7.95,
+  "created": "2026-12-05T22:14:08+00:00",
+  "updated": "2026-12-05T22:14:08+00:00",
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-05T22:14:08+00:00",
+      "overall": 7.95,
+      "summary": "A tight, self-contained simulation that embodies the episode's numbers faithfully, including an unusually transparent explanation of the podcast's internal 5s/10s-vs-3-million inconsistency, and every figure traces to a verified entry in IDEA.json with illustrative/assumption values clearly labeled. The one defect flagged in a prior review pass (comparison bar mislabeled \"robotaxis\" instead of \"robots\") is already fixed in the current code and changelog. It's solid rather than spectacular — the main upside left on the table is making the centerpiece animation's timing actually mean something instead of being purely decorative.</parameter>\n</invoke>\n"
+    }
+  ]
+}

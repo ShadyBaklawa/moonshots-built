@@ -1,0 +1,45 @@
+{
+  "title": "Vendor Readiness Roll Call",
+  "one_liner": "Turns a pasted vendor list into a ranked post-quantum outreach plan, ready-to-send questionnaires and a tracker.",
+  "timestamp": "00:42:14",
+  "speaker": "Peter Diamandis",
+  "context": "The NSA and the White House cyber office told national security systems to speed up the move to post-quantum cryptography, and the big AI and cloud companies backed it. Alex added that even post-quantum schemes now feel uncertain.",
+  "demo": "The customer pastes vendors with what each one handles (customer data, payments, logins, internal only). The tool ranks vendors by exposure, writes a tailored questionnaire email for each, and builds a status tracker the customer can update and export as CSV. With a pasted AI key it can also grade a pasted vendor reply against the rubric.",
+  "data_plan": "The customer's own vendor list and replies. The rubric is a fixed, bundled question set. Optional reply grading uses an AI key the visitor pastes in, and example mode uses sample vendors and sample replies.",
+  "feasibility": 4,
+  "risks": "Vendors may give vague or boilerplate answers. The bigger compliance platforms may add a post-quantum module. It sits close to the existing Key Rotation Readiness Sprint, so it has to stay focused on the vendor side. If the threat story fades, urgency drops.",
+  "figures": [
+    {
+      "value": "four",
+      "meaning": "number of Anthropic papers on AI-found attacks on next-generation encryption that set off the story",
+      "timestamp": "00:41:43",
+      "said": "Anthropic published four papers showing that AI",
+      "verified": true
+    }
+  ],
+  "acceptance": [
+    "Pasting 10 vendor lines with data types produces a ranked table, with payments and login vendors ranked above internal-only tools",
+    "Each vendor row has a 'copy questionnaire' button that copies an email naming that vendor and listing the rubric questions",
+    "Changing a vendor's status to 'answered: no plan' turns its row red and updates the summary count of vendors not ready",
+    "The export button downloads a CSV with vendor, exposure rank, status and last-contacted columns",
+    "With no API key, example mode grades a bundled sample reply and labels it as an example"
+  ],
+  "related_existing": null,
+  "score": 3.65,
+  "kind": "tool",
+  "opportunity": {
+    "title": "Quantum Roll Call",
+    "one_liner": "Asks every software vendor a mid-size firm uses about their post-quantum encryption plans, then tracks the answers and the gaps.",
+    "customer": "US companies with 50–500 staff that rely on 30–150 SaaS vendors and have to answer customer security questionnaires, such as B2B software, health-tech and payments-adjacent firms",
+    "problem": "Most of their encryption sits inside vendors they don't control. When a customer or auditor asks 'what is your post-quantum plan?', nobody knows which vendors are ready, and chasing them by email is slow and messy.",
+    "revenue_model": "A fixed-fee roll call of about $3,000–6,000 per company, plus about $300 a month for quarterly re-polling and a status page for auditors (estimate)",
+    "why_now": "The government statement and the hyperscalers' backing make post-quantum readiness something customers and boards will ask about now. Rumours that today's RSA and elliptic-curve encryption are vulnerable make leaving it for later harder to defend."
+  },
+  "episode": {
+    "slug": "ai-vs-encryption-are-we-entering-the-post-encryption-era-w-dave-friedberg-ep-319",
+    "title": "AI vs. Encryption: Are We Entering the Post-Encryption Era? w/ Dave Friedberg | EP #319",
+    "number": 319,
+    "date": "2026-12-05",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/ai-vs-encryption-are-we-entering-the-post-encryption-era-w-dave-friedberg-ep-319"
+  }
+}

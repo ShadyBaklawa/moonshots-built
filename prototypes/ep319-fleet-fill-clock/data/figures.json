@@ -1,0 +1,44 @@
+[
+  {
+    "value": "every 10 seconds",
+    "meaning": "stated robotaxi production interval",
+    "timestamp": "00:15:09",
+    "said": "coming off the line every 10 seconds",
+    "speaker": "Emad Mostaque"
+  },
+  {
+    "value": "every five seconds",
+    "meaning": "stated goal production interval",
+    "timestamp": "00:15:09",
+    "said": "with a goal of every five seconds",
+    "speaker": "Emad Mostaque"
+  },
+  {
+    "value": "3 million a year",
+    "meaning": "annual output Emad attributed to that rate",
+    "timestamp": "00:24:28",
+    "said": "would put you at 3 million a year",
+    "speaker": "Emad Mostaque"
+  },
+  {
+    "value": "40,000",
+    "meaning": "robotaxis said to replace every Uber and taxi in New York",
+    "timestamp": "00:24:28",
+    "said": "we discussed that 40,000 cybercabs replaces every",
+    "speaker": "Emad Mostaque"
+  },
+  {
+    "value": "half a million to a million",
+    "meaning": "robotaxis said to replace all US ride-hail and taxis",
+    "timestamp": "00:25:16",
+    "said": "About half a million to a million replaces",
+    "speaker": "Emad Mostaque"
+  },
+  {
+    "value": "20 million",
+    "meaning": "robots Elon said could replace every US manual worker",
+    "timestamp": "00:25:16",
+    "said": "20 million robots replace every single manual worker",
+    "speaker": "Emad Mostaque"
+  }
+]
