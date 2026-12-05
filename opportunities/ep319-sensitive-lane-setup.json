@@ -1,0 +1,78 @@
+{
+  "title": "Sensitive Lane Setup",
+  "one_liner": "Sorts a small firm's AI tasks by data sensitivity and sets up a private open-weight model for the sensitive ones.",
+  "timestamp": "01:44:03",
+  "speaker": "Dave Friedberg",
+  "context": "Friedberg said his company trains in-house models on its own genomic data and sends only the hardest modeling to a frontier lab. Others noted cheap open-weight models and frontier models now running inside customers' own premises.",
+  "customer": "Small firms with confidential client or research data, such as 10–80 person accounting practices, engineering consultancies and seed-stage biotech startups",
+  "problem": "Staff paste client files and proprietary data into whichever cloud chatbot is handy, with no rule about what can go where. Banning AI isn't realistic, and the owners don't know how to set up a private option.",
+  "revenue_model": "About $2,500–5,000 for setup (data-tier policy, a private model on a workstation or private cloud, routing guide), plus about $200–400 a month for upkeep and model upgrades (estimate)",
+  "why_now": "Strong open-weight models are now cheap and permissively licensed, and compact quantized models fit on modest hardware. The panel also stressed that what people say to AI agents is about to become their most sensitive data.",
+  "first_steps": [
+    "Interview five small-firm owners about what staff currently paste into chatbots",
+    "Set up a private open-weight model for one pilot firm and write up a one-page routing policy",
+    "Package it as a fixed-price offer and pitch it to a local accountants' or engineers' association newsletter"
+  ],
+  "cost_to_start": "About 2–3 weeks; $0–2,000 for a test workstation or cloud credits",
+  "competition": "Managed IT providers and AI consultancies offer general AI policies; few offer hands-on private-model setup for very small firms",
+  "risks": "Hosted 'zero data retention' enterprise plans may feel good enough to buyers. Local models may underperform and annoy staff. It overlaps in part with the existing Swap-Safe Governance Kit, so it has to stay focused on routing by data sensitivity and running the local model.",
+  "money": 3,
+  "ease": 3,
+  "speed": 3,
+  "evidence": 3,
+  "tool": {
+    "title": "Lane Sorter",
+    "one_liner": "Paste your AI tasks and data types to get a private, private-cloud or frontier lane for each, with reasons and costs.",
+    "demo": "The customer lists tasks (for example 'summarize client tax returns', 'draft marketing posts') and ticks the data each one touches. Rule-based scoring puts each task in a lane, explains why, and estimates monthly token cost per lane from prices the customer enters. It then outputs a printable one-page routing policy.",
+    "data_plan": "The customer's own task list and prices they enter. Bundled default prices are the Ergo prices quoted in the episode, labeled as such. An optional pasted AI key refines the policy wording, and example mode uses sample tasks.",
+    "feasibility": 4,
+    "acceptance": [
+      "Entering a task that touches 'client financial records' puts it in the private lane with a reason shown next to it",
+      "Entering a task marked 'public info only' puts it in the frontier lane",
+      "Changing the input price per million tokens updates the monthly cost per lane",
+      "The 'print policy' view lists every lane with its tasks and fits a phone screen without horizontal scrolling",
+      "With no API key, example mode fills the policy with sample tasks and labels it as an example"
+    ]
+  },
+  "figures": [
+    {
+      "value": "$1 per million input tokens",
+      "meaning": "Amazon Ergo open-weight model input price",
+      "timestamp": "01:37:10",
+      "said": "priced at $1 per million input tokens",
+      "verified": true
+    },
+    {
+      "value": "$3 per million output tokens",
+      "meaning": "Amazon Ergo open-weight model output price",
+      "timestamp": "01:37:10",
+      "said": "$3 per million output tokens",
+      "verified": true
+    },
+    {
+      "value": "six gigabyte",
+      "meaning": "size Emad gave for a quantized open model said to match early-2026 frontier level",
+      "timestamp": "01:25:16",
+      "said": "it will be a six gigabyte package",
+      "verified": true
+    },
+    {
+      "value": "three quarters",
+      "meaning": "reported share of Claude revenue that comes from customers hosting it in their own cloud accounts",
+      "timestamp": "01:49:24",
+      "said": "something like three quarters of Claude revenue",
+      "verified": true
+    }
+  ],
+  "score": 3.0,
+  "slug": "ep319-sensitive-lane-setup",
+  "episode": {
+    "slug": "ai-vs-encryption-are-we-entering-the-post-encryption-era-w-dave-friedberg-ep-319",
+    "title": "AI vs. Encryption: Are We Entering the Post-Encryption Era? w/ Dave Friedberg | EP #319",
+    "number": 319,
+    "date": "2026-12-05",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/ai-vs-encryption-are-we-entering-the-post-encryption-era-w-dave-friedberg-ep-319"
+  },
+  "tool_slug": null,
+  "created": "2026-12-05T22:14:08+00:00"
+}

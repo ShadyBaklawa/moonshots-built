@@ -1,0 +1,31 @@
+{
+  "rubric": [
+    "Which of your systems (TLS, data-at-rest, APIs) still rely on RSA or elliptic-curve encryption that a cryptographically relevant quantum computer could break?",
+    "Do you have a documented timeline for migrating to NIST-approved post-quantum algorithms (e.g. ML-KEM, ML-DSA)?",
+    "Is your architecture 'crypto-agile' — can you swap encryption algorithms without a major rebuild?",
+    "Have you reviewed how long our data must stay confidential, and whether a 'harvest now, decrypt later' attack could land inside that window?",
+    "Do you encrypt our data at rest and in transit today, and will that encryption be upgraded as part of your post-quantum migration?",
+    "Will you notify us if a cryptographic vulnerability — quantum or otherwise — affects data we've shared with you?"
+  ],
+  "sampleVendors": [
+    { "name": "Stripe-alike Payments Co", "typesRaw": "payments" },
+    { "name": "Okta-alike SSO", "typesRaw": "logins" },
+    { "name": "CloudCRM Suite", "typesRaw": "customer data" },
+    { "name": "HR Benefits Portal", "typesRaw": "customer data, logins" },
+    { "name": "Internal Wiki", "typesRaw": "internal only" },
+    { "name": "Design Asset Library", "typesRaw": "internal only" },
+    { "name": "Email Marketing Tool", "typesRaw": "customer data" },
+    { "name": "VPN Gateway Vendor", "typesRaw": "logins" },
+    { "name": "Invoicing Platform", "typesRaw": "payments, customer data" },
+    { "name": "Internal Standup Bot", "typesRaw": "internal only" }
+  ],
+  "sampleReply": "Thanks for reaching out. We currently use TLS 1.2 with RSA-2048 for data in transit and AES-256 for data at rest. We are aware of NIST's post-quantum standards and our security team is evaluating ML-KEM for a future release, though we don't have a committed migration date yet. Our platform does use a pluggable cipher suite layer, so swapping algorithms shouldn't require a full rebuild. We have not yet done a formal harvest-now-decrypt-later risk review. We will notify customers of material security incidents per our standard breach notification policy.",
+  "sampleGrading": [
+    { "verdict": "partial", "note": "Names RSA-2048 and TLS 1.2 directly — exposure is identified." },
+    { "verdict": "partial", "note": "Evaluating ML-KEM but no committed migration date." },
+    { "verdict": "ready", "note": "Pluggable cipher suite layer suggests real crypto agility." },
+    { "verdict": "no", "note": "No harvest-now-decrypt-later review has been done." },
+    { "verdict": "ready", "note": "Confirms TLS in transit and AES-256 at rest today." },
+    { "verdict": "partial", "note": "Only general breach notification, not quantum-specific." }
+  ]
+}
