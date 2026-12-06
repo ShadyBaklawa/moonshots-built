@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendor Readiness Roll Call</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="manifest-header">
+  <div class="manifest-tag">ROLL CALL // POST-QUANTUM VENDOR AUDIT</div>
+  <h1>Vendor Readiness Roll Call</h1>
+  <p class="lede">
+    For ops and security leads at mid-size companies who answer customer security questionnaires:
+    paste your vendor list and get a ranked outreach plan, a ready-to-send questionnaire for each
+    vendor, and a tracker you can update and export.
+  </p>
+</header>
+
+<main>
+
+  <section class="panel" id="input-panel">
+    <div class="panel-head">
+      <span class="step-num">01</span>
+      <h2>Paste your vendors</h2>
+    </div>
+    <p class="panel-hint">
+      One vendor per line, in the form <code>Vendor name: what they handle</code>. Use
+      <code>payments</code>, <code>logins</code>, <code>customer data</code> or
+      <code>internal only</code> — separate several with commas.
+    </p>
+    <textarea id="vendor-input" rows="8" spellcheck="false"
+      placeholder="Stripe-alike Payments Co: payments
+Okta-alike SSO: logins
+CloudCRM Suite: customer data
+Internal Wiki: internal only"></textarea>
+    <div class="button-row">
+      <button class="btn btn-primary" id="analyze-btn">Rank my vendors</button>
+      <button class="btn btn-ghost" id="example-btn">Load 10 example vendors</button>
+    </div>
+    <p class="privacy-note">Everything you paste here stays in this browser tab. Nothing is uploaded.</p>
+  </section>
+
+  <section class="panel" id="results-panel" hidden>
+    <div class="panel-head">
+      <span class="step-num">02</span>
+      <h2>Outreach roll call</h2>
+    </div>
+
+    <div class="summary-bar" id="summary-bar"></div>
+
+    <div class="table-wrap">
+      <table id="vendor-table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Vendor</th>
+            <th scope="col">Exposure</th>
+            <th scope="col">Status</th>
+            <th scope="col">Last contacted</th>
+            <th scope="col">Questionnaire</th>
+          </tr>
+        </thead>
+        <tbody id="vendor-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="button-row">
+      <button class="btn btn-primary" id="export-btn">Export CSV</button>
+    </div>
+  </section>
+
+  <section class="panel" id="grading-panel">
+    <div class="panel-head">
+      <span class="step-num">03</span>
+      <h2>Grade a vendor's reply</h2>
+    </div>
+    <p class="panel-hint">
+      Paste a vendor's answer to the questionnaire and grade it against the same 6-question
+      rubric. This step needs your own Anthropic API key — it is used only for this request and
+      kept only in this browser.
+    </p>
+
+    <label class="field-label" for="api-key">Anthropic API key (optional)</label>
+    <input type="password" id="api-key" class="text-input" autocomplete="off"
+      placeholder="sk-ant-...">
+
+    <label class="field-label" for="reply-input">Vendor's reply</label>
+    <textarea id="reply-input" rows="6" spellcheck="false"
+      placeholder="Paste the vendor's reply to your questionnaire here..."></textarea>
+
+    <div class="button-row">
+      <button class="btn btn-primary" id="grade-btn">Grade with AI</button>
+      <button class="btn btn-ghost" id="example-grade-btn">Show example grading (no key needed)</button>
+    </div>
+
+    <div id="grading-status" class="grading-status" role="status" aria-live="polite"></div>
+    <div id="grading-result" class="grading-result" hidden></div>
+  </section>
+
+</main>
+
+<footer>
+  Inspired by Moonshots EP #319, "AI vs. Encryption: Are We Entering the Post-Encryption Era?"
+  around 00:42:14. Fan-made prototype, not affiliated with the show.
+  <a href="https://podscripts.co/podcasts/moonshots-with-peter-diamandis/ai-vs-encryption-are-we-entering-the-post-encryption-era-w-dave-friedberg-ep-319" target="_blank" rel="noopener noreferrer">Listen to the episode</a>.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

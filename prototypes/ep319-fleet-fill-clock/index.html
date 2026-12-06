@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fleet Fill Clock — robotaxi production race</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>Fleet Fill Clock</h1>
+    <p class="tagline">Watch robotaxis roll off a line, then count down to replacing every taxi in New York — then in America.</p>
+  </header>
+
+  <section class="line-stage" aria-label="Assembly line animation">
+    <div class="line-track" id="lineTrack">
+      <div class="factory-door" aria-hidden="true"></div>
+      <div class="cars" id="carsLayer" aria-hidden="true"></div>
+    </div>
+    <p class="line-caption">Pace shown here is illustrative — cars drop at a comfortable visual rhythm, not literally once every <span id="intervalEcho">10</span>s. Real counting uses the math below.</p>
+  </section>
+
+  <section class="panel controls" aria-label="Controls">
+    <div class="control-row">
+      <label for="intervalSlider">Seconds per robotaxi off the line: <strong id="intervalLabel">10s</strong></label>
+      <input type="range" id="intervalSlider" min="5" max="10" step="1" value="10">
+      <div class="range-ends"><span>5s (goal)</span><span>10s (stated rate)</span></div>
+    </div>
+
+    <div class="control-row toggle-row">
+      <span class="control-label">Plant schedule:</span>
+      <div class="toggle-group" role="group" aria-label="Plant schedule">
+        <button type="button" class="toggle-btn active" id="btn247" data-mode="247">24/7 nonstop</button>
+        <button type="button" class="toggle-btn" id="btnRealistic" data-mode="realistic">Realistic shifts</button>
+      </div>
+    </div>
+
+    <div class="control-row" id="uptimeRow">
+      <label for="uptimeSlider">Plant uptime <em>(assumption)</em>: <strong id="uptimeLabel">100%</strong></label>
+      <input type="range" id="uptimeSlider" min="10" max="100" step="5" value="100" disabled>
+    </div>
+
+    <div class="control-row">
+      <label for="speedSlider">Simulated clock speed: <strong id="speedLabel">3 sim-days / real-second</strong></label>
+      <input type="range" id="speedSlider" min="0.5" max="50" step="0.5" value="3">
+    </div>
+
+    <div class="control-row play-row">
+      <button type="button" id="playBtn" class="primary-btn">▶ Run clock</button>
+      <button type="button" id="resetBtn" class="ghost-btn">⟲ Reset</button>
+      <div class="sim-date">Simulated date: <strong id="simDate">—</strong></div>
+    </div>
+  </section>
+
+  <section class="panel readout" aria-label="Annual output">
+    <div class="big-number">
+      <span id="carsPerYear">0</span>
+      <span class="unit">robotaxis / year</span>
+    </div>
+    <p class="readout-sub" id="rateExplain"></p>
+  </section>
+
+  <section class="panel milestones" aria-label="Milestones">
+    <h2>Fleet fill race</h2>
+    <div class="bar-list" id="barList"></div>
+  </section>
+
+  <section class="panel note" aria-label="Methodology note">
+    <h2>Why the numbers don't quite agree</h2>
+    <p>On the podcast (<time>00:15:09</time>) Emad Mostaque said robotaxis were "coming off the line every 10 seconds, with a goal of every five seconds." Later (<time>00:24:28</time>) he said that pace "would put you at 3 million a year." Those two statements only agree at the <strong>10-second</strong> end: nonstop production every 10 seconds is about <strong>3.15 million</strong> cars a year, matching the "3 million" figure. Nonstop every <strong>5 seconds</strong> would be about <strong>6.3 million</strong> a year — roughly double, not the same 3 million. This page uses the actual math for whatever interval you pick, so halving the interval doubles the output here, even though the podcast quoted one output figure for both rates.</p>
+    <p class="caveat">Every number below is a stated target or a simple calculation from it, not a measurement of real robotaxi production. "As stated on the podcast" figures are listed in the citations at the bottom.</p>
+  </section>
+
+  <section class="panel citations" aria-label="Source figures">
+    <h2>Figures used, as stated on the podcast</h2>
+    <ul id="citeList"></ul>
+  </section>
+
+  <footer class="site-footer">
+    Inspired by Moonshots EP #319, around 00:24:28. Fan-made prototype, not affiliated with the show.
+    <a href="https://podscripts.co/podcasts/moonshots-with-peter-diamandis/ai-vs-encryption-are-we-entering-the-post-encryption-era-w-dave-friedberg-ep-319" target="_blank" rel="noopener">Episode source</a>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
