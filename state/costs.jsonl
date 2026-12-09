@@ -175,3 +175,8 @@
 {"at": "2026-12-05T22:10:04+00:00", "label": "review:ep319-fleet-fill-clock", "est_cost_usd": 0.2751, "turns": 14, "subtype": "success"}
 {"at": "2026-12-05T22:12:02+00:00", "label": "build:ep319-fleet-fill-clock:fix1", "est_cost_usd": 0.4485, "turns": 33, "subtype": "success"}
 {"at": "2026-12-05T22:14:08+00:00", "label": "review:ep319-fleet-fill-clock", "est_cost_usd": 0.3027, "turns": 16, "subtype": "success"}
+{"at": "2026-12-09T21:09:43+00:00", "label": "extract:why-elon-musk-s-tesla-spacex-merger-collapsed-and-when-it-comes-back-ep-320", "est_cost_usd": 0.6677, "turns": 2, "subtype": "success"}
+{"at": "2026-12-09T21:25:58+00:00", "label": "build:ep320-clause-collision-checker", "est_cost_usd": 0.9903, "turns": 1, "subtype": "success"}
+{"at": "2026-12-09T21:28:13+00:00", "label": "review:ep320-clause-collision-checker", "est_cost_usd": 0.3561, "turns": 13, "subtype": "success"}
+{"at": "2026-12-09T21:35:36+00:00", "label": "build:ep320-century-squeeze", "est_cost_usd": 1.0645, "turns": 45, "subtype": "success"}
+{"at": "2026-12-09T21:37:08+00:00", "label": "review:ep320-century-squeeze", "est_cost_usd": 0.2835, "turns": 19, "subtype": "success"}

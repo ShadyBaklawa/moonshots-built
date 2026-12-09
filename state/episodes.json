@@ -1,4 +1,67 @@
 {
+  "why-elon-musk-s-tesla-spacex-merger-collapsed-and-when-it-comes-back-ep-320": {
+    "title": "Why Elon Musk's Tesla–SpaceX Merger Collapsed (and When It Comes Back) | EP#320",
+    "date": "2026-12-09",
+    "number": 320,
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/why-elon-musk-s-tesla-spacex-merger-collapsed-and-when-it-comes-back-ep-320",
+    "attempts": 0,
+    "found": "2026-12-09T21:06:46+00:00",
+    "status": "built",
+    "updated": "2026-12-09T21:37:08+00:00",
+    "prototypes": [
+      "ep320-clause-collision-checker",
+      "ep320-century-squeeze"
+    ],
+    "briefs": [
+      "ep320-rulebook-lint",
+      "ep320-agent-black-box-review"
+    ],
+    "ideas": [
+      {
+        "title": "Century Squeeze",
+        "score": 4.2,
+        "timestamp": "00:12:22"
+      },
+      {
+        "title": "Poker Face Index",
+        "score": 4.05,
+        "timestamp": "00:42:42"
+      },
+      {
+        "title": "Quasimoon Claw",
+        "score": 4.0,
+        "timestamp": "01:37:55"
+      },
+      {
+        "title": "Thousand-Dollar Gauntlet",
+        "score": 3.9,
+        "timestamp": "01:15:39"
+      },
+      {
+        "title": "Statute Debugger Arcade",
+        "score": 3.55,
+        "timestamp": "01:24:11"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Rulebook Lint",
+        "score": 3.65,
+        "timestamp": "01:23:34"
+      },
+      {
+        "title": "Agent Black Box Review",
+        "score": 3.65,
+        "timestamp": "00:41:54"
+      },
+      {
+        "title": "Assistant Shelf Report",
+        "score": 3.4,
+        "timestamp": "00:37:47"
+      }
+    ],
+    "summary": "The hosts argue the called-off Tesla–SpaceX merger is mostly about Elon Musk's voting control and predict it comes back in early 2027. They then trade 2030s predictions, look at OpenAI's revenue squeeze and ad push, and discuss alignment evals where models increasingly know they're being tested. The rest covers a wave of AI-driven cyberattacks, a new US permitting law, a 'make me a million' benchmark where frontier models lost money, a project that ran US federal law through a proof checker and flagged 65,000 faults, China's asteroid sample grab, and the Roman telescope's first images."
+  },
   "ai-vs-encryption-are-we-entering-the-post-encryption-era-w-dave-friedberg-ep-319": {
     "title": "AI vs. Encryption: Are We Entering the Post-Encryption Era? w/ Dave Friedberg | EP #319",
     "date": "2026-12-05",
