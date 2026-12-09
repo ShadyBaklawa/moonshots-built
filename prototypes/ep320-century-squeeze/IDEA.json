@@ -1,0 +1,66 @@
+{
+  "title": "Century Squeeze",
+  "one_liner": "Watch a century of progress, Model T to Starship, compress into ten, three, then one year, and see society lag behind.",
+  "timestamp": "00:12:22",
+  "speaker": "Peter Diamandis / Salim Ismail",
+  "context": "Peter cites Kurzweil's claim that 2025–2035 will match 1925–2025, and says that could shrink to three years by 2027 and one year by 2029. Salim counters that society takes about 19 years to absorb each breakthrough.",
+  "demo": "A timeline of a century of inventions plays on a scrubber. The visitor picks a compression (10 years, 3 years, 1 year) and the same milestones bunch together on a calendar. A second 'absorption' track, set by a lag slider (default 19 years), shows how far behind society falls, with a gap counter.",
+  "data_plan": "Compression windows and the 19-year lag come from the episode. The milestone list is a small hand-picked set of well-known inventions, labelled illustrative.",
+  "feasibility": 5,
+  "wow": 4,
+  "fidelity": 4,
+  "novelty": 3,
+  "related_existing": null,
+  "risks": "Milestone spacing is illustrative. The predictions are speculation by the hosts and should be labelled that way.",
+  "figures": [
+    {
+      "value": "2025 and 2035",
+      "meaning": "decade predicted to match the previous century of progress",
+      "timestamp": "00:12:22",
+      "said": "So going between 2025 and 2035",
+      "verified": true
+    },
+    {
+      "value": "1925 and 2025",
+      "meaning": "the century being compared",
+      "timestamp": "00:12:22",
+      "said": "as we saw between 1925 and 2025",
+      "verified": true
+    },
+    {
+      "value": "three years",
+      "meaning": "predicted time for a century of progress starting 2027",
+      "timestamp": "00:13:02",
+      "said": "we may go a century worth in three years",
+      "verified": true
+    },
+    {
+      "value": "a single year",
+      "meaning": "predicted time for a century of progress by 2029",
+      "timestamp": "00:13:02",
+      "said": "we could do a century worth in a single year",
+      "verified": true
+    },
+    {
+      "value": "19 years",
+      "meaning": "time to fully absorb a breakthrough into society",
+      "timestamp": "00:15:29",
+      "said": "it takes about 19 years to fully metabolize",
+      "verified": true
+    }
+  ],
+  "acceptance": [
+    "Choosing 10-, 3- or 1-year compression visibly squeezes the milestone markers into that window on the calendar",
+    "Moving the lag slider shifts the absorption track and updates the 'unabsorbed breakthroughs' counter",
+    "Predictions are labelled as hosts' forecasts and the milestone list as illustrative",
+    "The timeline scrolls horizontally inside its frame on a 375px-wide screen without breaking the page"
+  ],
+  "score": 4.2,
+  "episode": {
+    "slug": "why-elon-musk-s-tesla-spacex-merger-collapsed-and-when-it-comes-back-ep-320",
+    "title": "Why Elon Musk's Tesla–SpaceX Merger Collapsed (and When It Comes Back) | EP#320",
+    "number": 320,
+    "date": "2026-12-09",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/why-elon-musk-s-tesla-spacex-merger-collapsed-and-when-it-comes-back-ep-320"
+  }
+}

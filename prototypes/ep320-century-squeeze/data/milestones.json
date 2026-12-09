@@ -1,0 +1,21 @@
+{
+  "note": "Illustrative hand-picked list of well-known 20th/21st-century inventions, not from the podcast. Spacing is for demonstration only.",
+  "span": { "start": 1925, "end": 2025 },
+  "milestones": [
+    { "year": 1925, "label": "Television demonstrated", "icon": "📺" },
+    { "year": 1928, "label": "Penicillin discovered", "icon": "💊" },
+    { "year": 1935, "label": "Radar developed", "icon": "📡" },
+    { "year": 1942, "label": "First nuclear chain reaction", "icon": "☢️" },
+    { "year": 1947, "label": "Transistor invented", "icon": "🔌" },
+    { "year": 1957, "label": "Sputnik opens the Space Age", "icon": "🛰️" },
+    { "year": 1969, "label": "Apollo 11 Moon landing", "icon": "🌕" },
+    { "year": 1973, "label": "First handheld mobile call", "icon": "📞" },
+    { "year": 1981, "label": "IBM PC launches personal computing", "icon": "💻" },
+    { "year": 1989, "label": "World Wide Web invented", "icon": "🌐" },
+    { "year": 1997, "label": "Deep Blue beats a world chess champion", "icon": "♞️" },
+    { "year": 2007, "label": "iPhone launches the smartphone era", "icon": "📱" },
+    { "year": 2012, "label": "CRISPR gene editing demonstrated", "icon": "🧬" },
+    { "year": 2022, "label": "Generative AI goes mainstream", "icon": "🤖" },
+    { "year": 2025, "label": "Starship orbital test flight", "icon": "🚀" }
+  ]
+}

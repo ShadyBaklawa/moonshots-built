@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clause Collision Checker — Rulebook Lint</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="paperclip" aria-hidden="true"></div>
+<header class="site-header">
+  <h1>Clause Collision Checker</h1>
+  <p class="subtitle">For compliance and ops leads with a sprawling handbook or SOP: paste it below and get a line-by-line
+    list of broken cross-references, conflicting deadlines and impossible date ranges — a fix list you could hand
+    straight to legal.</p>
+</header>
+
+<main class="layout">
+  <section class="input-pane" aria-labelledby="input-heading">
+    <h2 id="input-heading">Your document</h2>
+    <div class="toolbar">
+      <button type="button" id="loadExample" class="btn">Load example document</button>
+      <button type="button" id="clearBtn" class="btn btn-ghost">Clear</button>
+    </div>
+    <textarea id="docInput" spellcheck="false"
+      placeholder="Paste your policy manual, handbook or SOP here. Use headings like 'Section 1. Purpose' so the checker can match cross-references such as 'see Section 9'."></textarea>
+    <div class="toolbar toolbar-run">
+      <button type="button" id="runCheck" class="btn btn-primary">Run check</button>
+      <span id="runStatus" class="run-status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="findings-pane" aria-labelledby="findings-heading">
+    <div class="findings-head">
+      <h2 id="findings-heading">Findings <span id="findingCount" class="count-badge">0</span></h2>
+      <button type="button" id="exportCsv" class="btn btn-ghost" disabled>Export CSV</button>
+    </div>
+    <ul class="legend" aria-hidden="true">
+      <li><span class="dot dot-ref"></span>Missing target</li>
+      <li><span class="dot dot-deadline"></span>Deadline conflict</li>
+      <li><span class="dot dot-date"></span>Impossible date range</li>
+    </ul>
+    <div id="findingsList" class="findings-list">
+      <p class="empty-state">No findings yet. Load the example document or paste your own text, then click
+        "Run check".</p>
+    </div>
+
+    <div class="ai-panel">
+      <h3>AI contradiction pass <span class="optional-tag">optional</span></h3>
+      <p class="ai-copy">The checks above are rule-based pattern matching. This optional pass asks an AI model to
+        read the document for subtler, wording-based contradictions the rules above can't catch — for example two
+        sections that define the same term differently.</p>
+      <label for="apiKey" class="field-label">Your own Anthropic API key (used only in your browser, never
+        stored or sent anywhere else)</label>
+      <div class="ai-key-row">
+        <input type="password" id="apiKey" autocomplete="off"
+          placeholder="sk-ant-... (leave blank to see example findings)">
+        <button type="button" id="runAi" class="btn">Run AI pass</button>
+      </div>
+      <div id="aiResults" class="ai-results"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Inspired by Moonshots EP#320, "Why Elon Musk's Tesla–SpaceX Merger Collapsed (and When It Comes Back)",
+    around 01:23:34. Fan-made prototype, not affiliated with the show.
+    <a href="https://podscripts.co/podcasts/moonshots-with-peter-diamandis/why-elon-musk-s-tesla-spacex-merger-collapsed-and-when-it-comes-back-ep-320" target="_blank" rel="noopener">Listen to the episode</a>.
+  </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

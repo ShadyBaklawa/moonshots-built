@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Century Squeeze — Moonshots, Built</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<header class="page-header">
+  <h1>Century Squeeze</h1>
+  <p class="one-liner">Watch a century of invention&mdash;Model&nbsp;T era to Starship&mdash;get crammed into ten years, then three, then one. Society can't keep up.</p>
+  <p class="forecast-badge">🔮 Hosts' forecast, not a measured fact — Peter Diamandis &amp; Salim Ismail, Moonshots EP#320 (00:12:22)</p>
+</header>
+
+<main>
+  <section class="controls" aria-label="Controls">
+    <div class="control-group">
+      <span class="control-label">Compress a century into</span>
+      <div class="pill-group" role="group" aria-label="Compression window">
+        <button type="button" class="pill" data-window="10" aria-pressed="true">10 years<small>2025–2035</small></button>
+        <button type="button" class="pill" data-window="3" aria-pressed="false">3 years<small>2027–2030</small></button>
+        <button type="button" class="pill" data-window="1" aria-pressed="false">1 year<small>2028–2029</small></button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label" for="lag-slider">Society's absorption lag <span id="lag-value">19</span> years</label>
+      <input type="range" id="lag-slider" min="1" max="30" step="1" value="19">
+      <p class="hint">Default 19 years is Salim Ismail's estimate of how long it takes to fully metabolize a breakthrough.</p>
+    </div>
+
+    <div class="control-group playhead-group">
+      <span class="control-label">Scrub time: <span id="playhead-value">—</span></span>
+      <input type="range" id="playhead-slider" min="0" max="1" step="0.001" value="1">
+      <button type="button" id="play-btn" class="play-btn">▶ Play from the start</button>
+    </div>
+  </section>
+
+  <section class="gap-panel" aria-live="polite">
+    <div class="gap-number" id="gap-count">0</div>
+    <div class="gap-label">unabsorbed breakthroughs at this moment</div>
+    <div class="gap-sub" id="gap-sub"></div>
+  </section>
+
+  <section class="timeline-wrap" aria-label="Compressed timeline">
+    <div class="timeline-frame" id="timeline-frame">
+      <div class="timeline-inner" id="timeline-inner">
+        <div class="axis" id="axis"></div>
+        <div class="track milestone-track" id="milestone-track">
+          <div class="track-title">Breakthroughs occur <small>(compressed calendar)</small></div>
+        </div>
+        <div class="track absorption-track" id="absorption-track">
+          <div class="track-title">Society absorbs them <small>(fixed real-world pace)</small></div>
+        </div>
+        <div class="playhead-line" id="playhead-line"></div>
+      </div>
+    </div>
+    <p class="scroll-hint">← scroll to see the full timeline on narrow screens →</p>
+  </section>
+
+  <section class="legend">
+    <span><i class="dot occurred"></i> Breakthrough happens</span>
+    <span><i class="dot pending"></i> Still being absorbed</span>
+    <span><i class="dot absorbed"></i> Fully absorbed by society</span>
+  </section>
+
+  <section class="milestone-key" aria-label="Milestone key">
+    <h2>Milestone key <small>(illustrative list, see disclaimer below)</small></h2>
+    <ol id="milestone-key-list" class="key-list"></ol>
+  </section>
+
+  <p class="disclaimer">
+    The milestone list above is an <strong>illustrative</strong> hand-picked set of well-known
+    inventions for demonstration only &mdash; it is not spoken content from the episode.
+    The compression windows (10/3/1 year) and the 19-year absorption lag are forecasts and
+    estimates stated by the hosts, not measured outcomes.
+  </p>
+</main>
+
+<footer class="page-footer">
+  Inspired by <a href="https://podscripts.co/podcasts/moonshots-with-peter-diamandis/why-elon-musk-s-tesla-spacex-merger-collapsed-and-when-it-comes-back-ep-320" target="_blank" rel="noopener">Moonshots EP#320</a>,
+  around 00:12:22. Fan-made prototype, not affiliated with the show.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
