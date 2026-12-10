@@ -1,0 +1,37 @@
+{
+  "slug": "ep320-clause-collision-checker",
+  "kind": "tool",
+  "title": "Clause Collision Checker",
+  "one_liner": "Paste a policy document and see broken section references, conflicting deadlines and impossible date ranges, flagged line by line.",
+  "headline": "Paste a handbook or SOP and get a line-linked list of broken section references, conflicting deadlines and impossible date ranges, exportable as a CSV fix list.",
+  "episode": {
+    "slug": "why-elon-musk-s-tesla-spacex-merger-collapsed-and-when-it-comes-back-ep-320",
+    "title": "Why Elon Musk's Tesla–SpaceX Merger Collapsed (and When It Comes Back) | EP#320",
+    "number": 320,
+    "date": "2026-12-09",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/why-elon-musk-s-tesla-spacex-merger-collapsed-and-when-it-comes-back-ep-320"
+  },
+  "timestamp": "01:23:34",
+  "idea_score": 3.65,
+  "version": 1,
+  "status": "ready",
+  "scores": {
+    "works": 9,
+    "fidelity": 9,
+    "wow": 7,
+    "ux": 8,
+    "code": 8,
+    "honesty": 9
+  },
+  "overall": 8.35,
+  "created": "2026-12-09T21:28:13+00:00",
+  "updated": "2026-12-09T21:28:13+00:00",
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-09T21:28:13+00:00",
+      "overall": 8.35,
+      "summary": "A genuinely working, self-contained rule-based checker: the three checks (dangling cross-references, deadline conflicts, impossible date ranges) run entirely client-side against real pasted text, correctly reproduce both signature faults from the episode's bundled example, and export a proper CSV. The optional AI pass is honest about running on the user's own key vs. showing clearly labelled illustrative findings, podcast figures in the README match verified entries exactly, and mobile/dark-mode/accessibility basics are covered. Its real-world usefulness is capped by a fairly narrow built-in vocabulary of duration units and policy subjects, which a customer's actual handbook may not match.</parameter>\n</invoke>\n"
+    }
+  ]
+}

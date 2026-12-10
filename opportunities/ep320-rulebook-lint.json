@@ -1,0 +1,78 @@
+{
+  "title": "Rulebook Lint",
+  "one_liner": "Finds contradictions, impossible dates and broken cross-references in a company's policy manuals, SOPs and handbooks, then delivers a fix list.",
+  "timestamp": "01:23:34",
+  "speaker": "Peter Diamandis",
+  "context": "A legal AI firm turned US federal law into checkable code, tested its cross-references and flagged tens of thousands of faults, including a rule that sets two different withdrawal periods and a date range that can't exist.",
+  "customer": "Mid-size companies (200–2,000 staff) with sprawling policy manuals: compliance or ops leads at franchisors, healthcare groups, manufacturers and HOA management firms in the US",
+  "problem": "Over the years, policy manuals and SOPs pile up sections that point to deleted clauses, give different deadlines for the same thing, or contain impossible dates. Staff follow whichever version they find, and auditors catch the conflicts.",
+  "revenue_model": "Fixed-fee audit, about $2,500–$6,000 per manual set, plus about $300 a month to re-check every revision (estimate)",
+  "why_now": "The episode shows machine checking of a huge rule corpus is now practical and turns up real faults at scale. Large language models can now read plain English well enough that formal translation isn't needed, a point Alex made himself.",
+  "first_steps": [
+    "Run the tool on three public employee handbooks or municipal codes and write up the faults it finds",
+    "Send the write-ups to 20 compliance or ops leads with an offer of a free 10-page sample audit",
+    "Price a full audit for the first two who reply, then turn the findings into a case study"
+  ],
+  "cost_to_start": "About 1–2 weeks and under $200 for the tool, AI usage and a landing page (estimate)",
+  "competition": "Contract-review and policy-management software exists, but consistency audits of internal rulebooks are mostly done by hand by consultants or not at all",
+  "risks": "Buyers may treat it as a nice-to-have. It must stay an editorial consistency check and never interpret the law, or it drifts into legal advice. False positives could erode trust.",
+  "money": 3,
+  "ease": 4,
+  "speed": 4,
+  "evidence": 4,
+  "tool": {
+    "title": "Clause Collision Checker",
+    "one_liner": "Paste a policy document and see broken section references, conflicting deadlines and impossible date ranges, flagged line by line.",
+    "demo": "The customer pastes a handbook or SOP with numbered sections. The page parses section numbers and lists every 'see Section X' reference that points to a missing section. It finds pairs of sentences that give different time limits for the same subject (e.g. 5 days vs 24 hours), flags date ranges whose end comes before their start, and exports the findings as a CSV fix list.",
+    "data_plan": "Only the customer's pasted text, parsed in the browser with rule-based checks. A bundled example document copies the episode's examples (the 5-day vs 24-hour conflict, the 1982/1963 date range) and is labelled as a demo. An optional pasted AI key adds a semantic contradiction pass; without a key, example mode shows sample AI findings, labelled as examples.",
+    "feasibility": 4,
+    "acceptance": [
+      "Loading the example document lists at least one dangling cross-reference, the 5-days vs 24-hours conflict and the 1982/1963 impossible range, each linked to its line",
+      "Pasting text that contains 'see Section 9' with no Section 9 adds a 'missing target' finding for that line",
+      "Clicking Export downloads a CSV with columns for finding type, section, line text and suggested fix",
+      "With no API key, the AI-pass panel shows clearly labelled example findings instead of an error",
+      "On a 375px-wide screen the findings list stacks under the input with no horizontal scrolling"
+    ]
+  },
+  "figures": [
+    {
+      "value": "300,000",
+      "meaning": "sections of US federal law and regulations translated into code",
+      "timestamp": "01:23:34",
+      "said": "about 300,000 sections and 2.6 million subdivisions",
+      "verified": true
+    },
+    {
+      "value": "1.2 million",
+      "meaning": "cross-references tested",
+      "timestamp": "01:23:34",
+      "said": "they tested more than 1.2 million cross-references",
+      "verified": true
+    },
+    {
+      "value": "65,000",
+      "meaning": "faults flagged by the check",
+      "timestamp": "01:24:11",
+      "said": "The result was 65,000 flagged faults.",
+      "verified": true
+    },
+    {
+      "value": "24 hours",
+      "meaning": "conflicting slaughter withdrawal period in the next sentence of the pig antibiotic rule",
+      "timestamp": "01:24:11",
+      "said": "The very next sentence, it says not within 24 hours.",
+      "verified": true
+    }
+  ],
+  "score": 3.65,
+  "slug": "ep320-rulebook-lint",
+  "episode": {
+    "slug": "why-elon-musk-s-tesla-spacex-merger-collapsed-and-when-it-comes-back-ep-320",
+    "title": "Why Elon Musk's Tesla–SpaceX Merger Collapsed (and When It Comes Back) | EP#320",
+    "number": 320,
+    "date": "2026-12-09",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/why-elon-musk-s-tesla-spacex-merger-collapsed-and-when-it-comes-back-ep-320"
+  },
+  "tool_slug": "ep320-clause-collision-checker",
+  "created": "2026-12-09T21:37:08+00:00"
+}
