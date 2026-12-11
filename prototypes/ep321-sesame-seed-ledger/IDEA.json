@@ -1,0 +1,81 @@
+{
+  "title": "Sesame Seed Ledger",
+  "one_liner": "Type how many AI queries you run and see their water and energy beside a burger, a shower and TV time.",
+  "timestamp": "00:40:11",
+  "speaker": "Peter Diamandis",
+  "context": "Peter compares one query's water to a sesame seed and its energy to 15 seconds of TV, and says a hamburger takes about 1.2 billion times more water. Dave loves the '30 million queries per shower' framing.",
+  "demo": "The visitor sets a daily query count with a slider. Animated jars fill with sesame seeds and a TV timer ticks up. A side-by-side scale shows how many years of queries equal one hamburger or one shower, and a toggle flips to the 'value per energy' view, where users enter a task the AI replaced.",
+  "data_plan": "A bundled dataset of figures stated on the podcast (per-query energy and water, the hamburger figure, the shower framing). Seed volume and shower volume are labelled as editable assumptions.",
+  "feasibility": 5,
+  "wow": 4,
+  "fidelity": 5,
+  "novelty": 3,
+  "related_existing": null,
+  "risks": "The figures come from one lab's self-reported report as described on air. Onsite water excludes water used to generate the electricity, a point Salim raised, so the page must say this. The golf-course comparison has no clear base and should be shown only as a quote.",
+  "figures": [
+    {
+      "value": "0.33 watt hours",
+      "meaning": "average energy per query",
+      "timestamp": "00:39:48",
+      "said": "query used only 0.33 watt hours of electricity",
+      "verified": true
+    },
+    {
+      "value": "0.002 milliliters",
+      "meaning": "average onsite water per query",
+      "timestamp": "00:39:48",
+      "said": "0.002 milliliters of onsite water",
+      "verified": true
+    },
+    {
+      "value": "15 seconds",
+      "meaning": "TV-watching equivalent per query",
+      "timestamp": "00:40:11",
+      "said": "every query used about 15 seconds of TV watching",
+      "verified": true
+    },
+    {
+      "value": "2,400 liters",
+      "meaning": "water to produce one average McDonald's hamburger",
+      "timestamp": "00:40:11",
+      "said": "2,400 liters of water to manufacture that",
+      "verified": true
+    },
+    {
+      "value": "1.2 billion",
+      "meaning": "times more water in a hamburger than in a query",
+      "timestamp": "00:40:11",
+      "said": "1.2 billion times more water than a query",
+      "verified": true
+    },
+    {
+      "value": "30 million",
+      "meaning": "queries per shower of water",
+      "timestamp": "00:42:16",
+      "said": "30 million queries per shower",
+      "verified": true
+    },
+    {
+      "value": "50 times",
+      "meaning": "golf course water use relative to data centers, per Salim",
+      "timestamp": "00:40:48",
+      "said": "golf courses use about 50 times the amount of water",
+      "verified": true
+    }
+  ],
+  "acceptance": [
+    "Moving the daily-queries slider updates the seed jar, the TV timer and the 'years of queries per hamburger' number together.",
+    "The hamburger comparison shows the 1.2 billion ratio, and it matches 2,400 L divided by 0.002 mL.",
+    "A visible note says the water figure is onsite only and excludes water used to generate the electricity.",
+    "Each figure has a source tooltip that cites the episode timestamp.",
+    "At phone width the jars and comparison cards stack in one column."
+  ],
+  "score": 4.4,
+  "episode": {
+    "slug": "the-year-of-dario-amodei-time-s-person-of-the-year-and-the-race-to-superintelligence-ep-321",
+    "title": "The Year of Dario Amodei: TIME's Person of the Year and the Race to Superintelligence | EP#321",
+    "number": 321,
+    "date": "2026-12-11",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/the-year-of-dario-amodei-time-s-person-of-the-year-and-the-race-to-superintelligence-ep-321"
+  }
+}
