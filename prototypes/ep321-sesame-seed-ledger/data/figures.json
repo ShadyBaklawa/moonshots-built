@@ -1,0 +1,65 @@
+[
+  {
+    "id": "energy",
+    "value": "0.33 watt hours",
+    "meaning": "average energy per query",
+    "timestamp": "00:39:48",
+    "said": "query used only 0.33 watt hours of electricity",
+    "speaker": "Peter Diamandis",
+    "verified": true
+  },
+  {
+    "id": "water",
+    "value": "0.002 milliliters",
+    "meaning": "average onsite water per query",
+    "timestamp": "00:39:48",
+    "said": "0.002 milliliters of onsite water",
+    "speaker": "Peter Diamandis",
+    "verified": true
+  },
+  {
+    "id": "tv",
+    "value": "15 seconds",
+    "meaning": "TV-watching equivalent per query",
+    "timestamp": "00:40:11",
+    "said": "every query used about 15 seconds of TV watching",
+    "speaker": "Peter Diamandis",
+    "verified": true
+  },
+  {
+    "id": "hamburger",
+    "value": "2,400 liters",
+    "meaning": "water to produce one average McDonald's hamburger",
+    "timestamp": "00:40:11",
+    "said": "2,400 liters of water to manufacture that",
+    "speaker": "Peter Diamandis",
+    "verified": true
+  },
+  {
+    "id": "ratio",
+    "value": "1.2 billion",
+    "meaning": "times more water in a hamburger than in a query",
+    "timestamp": "00:40:11",
+    "said": "1.2 billion times more water than a query",
+    "speaker": "Peter Diamandis",
+    "verified": true
+  },
+  {
+    "id": "shower",
+    "value": "30 million",
+    "meaning": "queries per shower of water",
+    "timestamp": "00:42:16",
+    "said": "30 million queries per shower",
+    "speaker": "Peter Diamandis",
+    "verified": true
+  },
+  {
+    "id": "golf",
+    "value": "50 times",
+    "meaning": "golf course water use relative to data centers",
+    "timestamp": "00:40:48",
+    "said": "golf courses use about 50 times the amount of water",
+    "speaker": "Salim",
+    "verified": true
+  }
+]

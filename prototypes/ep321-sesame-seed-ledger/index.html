@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesame Seed Ledger — one AI query, by the numbers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <h1>🫙 The Sesame Seed Ledger</h1>
+      <p class="tagline">Type how many AI queries you run a day, and watch their water and energy stack up next to a sesame seed, a TV, a shower and a hamburger.</p>
+    </header>
+
+    <section class="onsite-note" role="note">
+      <strong>Onsite water only.</strong> The water figure below is water used directly at the data center. It does <em>not</em> include the water used upstream to generate the electricity that powered the query — a distinction raised during the episode.
+      <button class="info-btn" data-tip="water">ⓘ source</button>
+    </section>
+
+    <p class="first-tip" id="firstTip">
+      <span><strong>Tip:</strong> every ⓘ button quotes exactly what was said on the podcast, with a timestamp.</span>
+      <button type="button" class="tip-dismiss" id="tipDismiss" aria-label="Dismiss tip">✕</button>
+    </p>
+
+    <section class="centerpiece">
+      <div class="slider-row">
+        <label for="queries">AI queries you run per day</label>
+        <input type="range" id="queries" min="1" max="2000" step="1" value="100">
+        <div class="query-readout"><span id="queryValue">100</span> queries / day</div>
+      </div>
+
+      <div class="displays">
+        <div class="display-card jar-card">
+          <h2>Today's water <button class="info-btn" data-tip="water">ⓘ</button></h2>
+          <div class="jar">
+            <div class="overflow-label" id="seedOverflow"></div>
+            <div class="jar-glass">
+              <div class="seeds" id="seedField" aria-hidden="true"></div>
+            </div>
+            <div class="jar-lid"></div>
+          </div>
+          <p class="display-readout"><span id="waterValue">0.2</span> mL of onsite water ≈ <span id="seedCount">100</span> sesame seeds</p>
+          <p class="assumption">Seed size is an <strong>editable assumption</strong>, not a podcast figure.
+            <label class="inline-input">1 seed = <input type="number" id="seedVolume" min="0.0005" max="0.01" step="0.0005" value="0.002"> mL</label>
+          </p>
+        </div>
+
+        <div class="display-card tv-card">
+          <h2>Today's energy <button class="info-btn" data-tip="energy">ⓘ</button></h2>
+          <div class="tv">
+            <div class="tv-screen">
+              <span class="tv-time" id="tvTime">00:25:00</span>
+              <span class="tv-static" aria-hidden="true"></span>
+            </div>
+            <div class="tv-stand"></div>
+          </div>
+          <p class="display-readout"><span id="energyValue">33</span> watt hours ≈ <span id="tvReadout">25 min</span> of TV <button class="info-btn" data-tip="tv">ⓘ</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-toggle">
+      <button class="toggle-btn active" id="btnResource" type="button">Compare to the real world</button>
+      <button class="toggle-btn" id="btnValue" type="button">Value per energy</button>
+    </section>
+
+    <section class="view resource-view" id="resourceView">
+      <div class="cards">
+        <article class="card">
+          <h3>🍔 Hamburger math</h3>
+          <p>One average hamburger takes <strong>2,400 liters</strong> of water to produce <button class="info-btn" data-tip="hamburger">ⓘ</button> — about <strong>1.2 billion times</strong> more water than a single AI query <button class="info-btn" data-tip="ratio">ⓘ</button>.</p>
+          <p class="checksum">2,400 L ÷ 0.002 mL = <span id="ratioCheck"></span> — matches the figure stated on the podcast.</p>
+          <p class="derived">At your rate, it would take <strong id="hamburgerYears">—</strong> of daily queries to use as much water as one hamburger.</p>
+        </article>
+
+        <article class="card">
+          <h3>🚿 Shower math</h3>
+          <p>As stated on the podcast: about <strong>30 million queries</strong> use as much water as one shower <button class="info-btn" data-tip="shower">ⓘ</button>.</p>
+          <p class="derived">Using an editable shower-size assumption of
+            <label class="inline-input"><input type="number" id="showerVolume" min="20" max="150" step="5" value="65"> L</label>,
+            it would take <strong id="showerYears">—</strong> of daily queries to match one shower.</p>
+        </article>
+
+        <article class="card quote-card">
+          <h3>⛳ A side note, not a comparison</h3>
+          <p>Salim pointed out on the episode: <em>"golf courses use about 50 times the amount of water"</em> that data centers do <button class="info-btn" data-tip="golf">ⓘ</button>. There's no clear baseline given for this, so it's shown here only as a quote.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="view value-view hidden" id="valueView">
+      <div class="cards">
+        <article class="card value-card">
+          <h3>💡 What did AI just do for you?</h3>
+          <label class="task-label" for="taskInput">A task you handed to AI today:</label>
+          <input type="text" id="taskInput" placeholder="e.g. drafted a reply email" maxlength="60">
+          <p class="derived" id="valueSentence">
+            Running <strong id="valueQueries">100</strong> queries today
+            (<span id="valueTaskEcho">on whatever you typed above</span>) used
+            <strong id="valueEnergy">33</strong> watt hours — about <strong id="valueTv">25 min</strong> of TV <button class="info-btn" data-tip="tv">ⓘ</button>,
+            for whatever that task was worth to you.
+          </p>
+          <p class="assumption illustrative-note">Illustrative framing only — the energy and TV figures are real (see tooltip), but "value" here is whatever you decide the task was worth; no dollar or time figure is implied.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Inspired by Moonshots EP#321, "The Year of Dario Amodei: TIME's Person of the Year and the Race to Superintelligence," around 00:40:11. Fan-made prototype, not affiliated with the show.
+      <a href="https://podscripts.co/podcasts/moonshots-with-peter-diamandis/the-year-of-dario-amodei-time-s-person-of-the-year-and-the-race-to-superintelligence-ep-321" target="_blank" rel="noopener">Listen to the episode</a>.</p>
+    </footer>
+  </div>
+
+  <div class="tooltip-popover" id="tooltipPopover" role="tooltip" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
