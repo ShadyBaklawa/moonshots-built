@@ -1,4 +1,57 @@
 {
+  "the-year-of-dario-amodei-time-s-person-of-the-year-and-the-race-to-superintelligence-ep-321": {
+    "title": "The Year of Dario Amodei: TIME's Person of the Year and the Race to Superintelligence | EP#321",
+    "date": "2026-12-11",
+    "number": 321,
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/the-year-of-dario-amodei-time-s-person-of-the-year-and-the-race-to-superintelligence-ep-321",
+    "attempts": 0,
+    "found": "2026-12-11T23:35:44+00:00",
+    "status": "built",
+    "updated": "2026-12-11T23:57:37+00:00",
+    "prototypes": [
+      "ep321-query-footprint-statement-builder",
+      "ep321-sesame-seed-ledger"
+    ],
+    "briefs": [
+      "ep321-footprint-answer-desk",
+      "ep321-dormant-data-dig"
+    ],
+    "ideas": [
+      {
+        "title": "Sesame Seed Ledger",
+        "score": 4.4,
+        "timestamp": "00:40:11"
+      },
+      {
+        "title": "Slow Mover Blink",
+        "score": 4.0,
+        "timestamp": "00:46:30"
+      },
+      {
+        "title": "Tokens vs Dollars",
+        "score": 3.75,
+        "timestamp": "00:10:23"
+      },
+      {
+        "title": "Upload Ladder",
+        "score": 3.35,
+        "timestamp": "00:34:12"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Footprint Answer Desk",
+        "score": 3.4,
+        "timestamp": "00:39:48"
+      },
+      {
+        "title": "Dormant Data Dig",
+        "score": 3.25,
+        "timestamp": "00:50:08"
+      }
+    ],
+    "summary": "The hosts react to Dario Amodei being named TIME's 2026 Person of the Year. They argue over his safety stance on open-weight models, the idea of merging or nationalizing AI labs, and Mustafa Suleyman's call for containment. Other topics: cheap Chinese open-weight models now carry most OpenRouter tokens while US closed models still take most of the money, the CIA sharing intelligence with AI labs, Meta's brain foundation model, OpenAI's per-query energy and water figures, and a PhD student who used Claude to find a new dwarf planet candidate in public telescope archives. The episode closes on the idea that unexplored legacy data is a once-only window for discovery."
+  },
   "why-elon-musk-s-tesla-spacex-merger-collapsed-and-when-it-comes-back-ep-320": {
     "title": "Why Elon Musk's Tesla–SpaceX Merger Collapsed (and When It Comes Back) | EP#320",
     "date": "2026-12-09",
