@@ -1,0 +1,37 @@
+{
+  "slug": "ep322-voice-command-sheet-builder",
+  "kind": "tool",
+  "title": "Voice Command Sheet Builder",
+  "one_liner": "Turns a list of your apps and daily tasks into a printable, ranked voice-command sheet and a setup checklist.",
+  "headline": "Pick your apps, list your daily tasks, and get a printable, one-page-per-app voice-command sheet with safety confirmations for every destructive action.",
+  "episode": {
+    "slug": "openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322",
+    "title": "OpenAI's GPT-6.3 Astra: The Model That Works for a Full Day at 1/10th the Cost | EP #322",
+    "number": 322,
+    "date": "2026-12-16",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322"
+  },
+  "timestamp": "00:47:36",
+  "idea_score": 3.65,
+  "version": 1,
+  "status": "ready",
+  "scores": {
+    "works": 9,
+    "fidelity": 9,
+    "wow": 8,
+    "ux": 8,
+    "code": 8,
+    "honesty": 9
+  },
+  "overall": 8.55,
+  "created": "2026-12-16T06:10:55+00:00",
+  "updated": "2026-12-16T06:10:55+00:00",
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-16T06:10:55+00:00",
+      "overall": 8.55,
+      "summary": "This is a genuinely useful execution of the opportunity: real per-app phrase/result pairs, mandatory confirmation phrases on every destructive command, a mobility-aware checklist and practice order, honest Example/Personalized labeling, a browser-only optional AI key, and print CSS that actually strips chrome and paginates per app. Code is clean vanilla JS with no dependencies, already escapes user/AI text (changelog shows a prior XSS was caught and fixed), and degrades gracefully with no apps selected or a failing AI call. Only minor polish items remain (print-page mode badge, aria-live on generation, broader app coverage)."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keystroke Eavesdrop Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<main class="wrap">
+
+  <header class="head">
+    <div class="rec-row">
+      <span class="rec-dot" aria-hidden="true"></span>
+      <span class="rec-label">EAVESDROP LAB</span>
+    </div>
+    <h1>Keystroke Eavesdrop Lab</h1>
+    <p class="tag">Type a secret word. The page guesses it from the <em>rhythm</em> of your keystrokes alone.</p>
+  </header>
+
+  <div class="notice" role="note">
+    <strong>What this actually is:</strong> a timing‑only toy that runs entirely in your browser. Nothing you type
+    or say is sent anywhere. It is <em>not</em> a reproduction of the sound‑based AI described on the show
+    (Moonshots EP #322) &mdash; it only measures how long is between your keystrokes.
+  </div>
+
+  <section class="panel" id="panel-train" aria-labelledby="h-train">
+    <h2 id="h-train"><span class="step">1</span> Learn your rhythm</h2>
+    <p class="hint">Type this sentence exactly, at your normal pace, so the lab can learn how fast you move between letters:</p>
+    <p class="sentence" id="trainSentence">the quick brown fox jumps over the lazy dog</p>
+    <input id="trainInput" class="type-box" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Start typing the sentence above…" aria-describedby="trainSentence">
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" id="trainProgress"></div></div>
+      <span class="status" id="trainStatus">0%</span>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-guess" aria-labelledby="h-guess" aria-disabled="true">
+    <h2 id="h-guess"><span class="step">2</span> Type a secret word</h2>
+    <p class="hint">Pick any one word below (don't tell the page which) and type it into the box.</p>
+    <button type="button" id="revealListBtn" class="ghost-btn">Show the 20 possible words</button>
+    <ul class="word-list" id="wordList" hidden></ul>
+
+    <input id="guessInput" class="type-box" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Finish training first…" disabled>
+    <p class="guess-error" id="guessError" hidden role="alert">Type a full word (at least 2 letters) before guessing.</p>
+    <div class="btn-row">
+      <button type="button" id="guessBtn" class="primary-btn" disabled>Guess my word</button>
+      <button type="button" id="resetGuessBtn" class="ghost-btn" disabled>Clear &amp; retype</button>
+    </div>
+    <p class="hint" style="margin:12px 0 0">Words that are the same length as each other are the hardest to tell
+      apart here: the model is really doing two jobs at once &mdash; using the <em>number</em> of keystrokes to narrow
+      candidates down to one length, then using the <em>per-letter timing</em> within that length to pick among
+      same-length words. The second job is much noisier than the first.</p>
+
+    <div class="results" id="results" hidden>
+      <div class="results-head">
+        <h3>Top guesses, ranked by timing match</h3>
+        <button type="button" id="revealTypedBtn" class="ghost-btn small">Reveal what I actually typed</button>
+      </div>
+      <ol class="guess-list" id="guessList"></ol>
+      <p class="reveal-answer" id="revealAnswer" hidden></p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-mic" aria-labelledby="h-mic">
+    <h2 id="h-mic"><span class="step">3</span> Microphone mode <span class="optional">(optional)</span></h2>
+    <p class="hint">Turns on your mic and watches for loud sound spikes &mdash; like key clicks &mdash; using a simple
+      volume threshold. It does <em>not</em> identify letters from sound; that part of the show's claim is unverified
+      and not reproduced here.</p>
+    <button type="button" id="micBtn" class="primary-btn">Enable microphone mode</button>
+    <div class="mic-live" id="micLive" hidden>
+      <canvas id="waveCanvas" height="140"></canvas>
+      <div class="mic-stats">
+        <span>Detected clicks: <strong id="clickCount">0</strong></span>
+        <span id="micState" class="mic-state">listening…</span>
+      </div>
+      <button type="button" id="micStopBtn" class="ghost-btn small" style="margin-top:10px">Turn off microphone</button>
+    </div>
+    <p class="mic-error" id="micError" hidden></p>
+  </section>
+
+  <footer class="foot">
+    <p>Inspired by Moonshots EP #322, around 00:49:13. Fan-made prototype, not affiliated with the show.
+      <a href="https://podscripts.co/podcasts/moonshots-with-peter-diamandis/openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322" target="_blank" rel="noopener">Episode source</a>
+    </p>
+  </footer>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

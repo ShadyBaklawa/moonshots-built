@@ -1,0 +1,49 @@
+{
+  "title": "Fleet Recall Sentry",
+  "one_liner": "Monthly recall monitoring for small trade businesses' vans, trucks and equipment, with plain-language action notices for each vehicle.",
+  "timestamp": "01:58:29",
+  "speaker": "Dave Blundin",
+  "context": "A listener says ChatGPT already knows their car and appliances and caught a safety recall, and asks when AI will run the whole household. Dave says the intelligence to do it is here now, and the robots will lag behind.",
+  "customer": "US plumbing, HVAC, landscaping and electrical contractors running 5–50 vehicles without a fleet manager",
+  "problem": "Small fleet owners rarely check open safety recalls on every van. An unrepaired recall means breakdown, liability and downtime risk, and nobody owns the job of checking every month.",
+  "revenue_model": "Subscription of about $3 per vehicle per month with a $49 minimum, or about $299 a year for a 15-van fleet (estimate)",
+  "why_now": "The episode says assistants can now keep a running memory of the vehicles and appliances you own and catch recalls on their own. That makes a cheap, automated monitoring-plus-human-follow-up service practical for a single operator.",
+  "first_steps": [
+    "Run the free tool on the vehicle lists of 3 local contractors you know and show them any open recalls",
+    "Write a one-page monthly 'fleet health notice' template with recall, dealer and booking steps",
+    "Offer a 3-month paid pilot at a flat $49 a month to 10 contractors found through local trade associations"
+  ],
+  "cost_to_start": "About 1–2 weeks and under $200 (static tool, email templates, a spreadsheet CRM)",
+  "competition": "Free government recall lookups, dealer notices, and recall features in big fleet-telematics platforms aimed at larger fleets",
+  "risks": "Recall lookups are free, so the value must come from automation and follow-up. Owners may ignore notices. Coverage is limited to what public recall data contains.",
+  "money": 2,
+  "ease": 5,
+  "speed": 4,
+  "evidence": 3,
+  "tool": {
+    "title": "Van Recall Roll",
+    "one_liner": "Paste your fleet's make, model and year list and see every open safety recall in one ranked table.",
+    "demo": "The owner pastes lines such as '2021 Ford Transit' for each vehicle. The page queries the NHTSA recalls API for each one and shows a table of recall campaigns per vehicle with component, summary and remedy. Vehicles with recalls are flagged in red and sorted by the number of campaigns, and the table exports to CSV for the shop.",
+    "data_plan": "The customer's own vehicle list, plus NHTSA's keyless public recalls API (api.nhtsa.gov/recalls/recallsByVehicle). A bundled sample response powers example mode when offline or if the API is blocked.",
+    "feasibility": 4,
+    "acceptance": [
+      "Pasting three lines such as '2020 Ford Transit' returns a row per vehicle with recall count, components and remedy text",
+      "Vehicles with one or more recalls are highlighted and sorted to the top",
+      "If the API call fails, the page says so and offers a labeled sample-data example instead of showing empty results",
+      "Export CSV downloads a file with one row per vehicle per recall campaign",
+      "At 375px width the results table scrolls horizontally or collapses into cards"
+    ]
+  },
+  "figures": [],
+  "score": 3.2,
+  "slug": "ep322-fleet-recall-sentry",
+  "episode": {
+    "slug": "openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322",
+    "title": "OpenAI's GPT-6.3 Astra: The Model That Works for a Full Day at 1/10th the Cost | EP #322",
+    "number": 322,
+    "date": "2026-12-16",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322"
+  },
+  "tool_slug": null,
+  "created": "2026-12-16T06:30:37+00:00"
+}

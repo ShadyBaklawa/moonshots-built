@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Command Sheet Builder — Moonshots, Built</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-chrome">
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🎙️</span>
+      <div>
+        <h1>Voice Command Sheet Builder</h1>
+        <p class="tagline">For anyone setting up hands-free, voice-driven computer control. Pick your apps, describe your day, and print a sheet to practice from.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" id="step-apps">
+      <h2><span class="step-num">1</span> Which apps do you use?</h2>
+      <p class="hint">Pick every app you want a command sheet for.</p>
+      <div id="app-grid" class="app-grid" role="group" aria-label="Choose your apps"></div>
+    </section>
+
+    <section class="panel" id="step-tasks">
+      <h2><span class="step-num">2</span> What do you do in a normal day?</h2>
+      <p class="hint">List your tasks, one per line. Example: "cut clip at timestamp", "sum a column", "send a status email".</p>
+      <textarea id="tasks-input" rows="4" placeholder="cut a clip at a timestamp&#10;sum a column of numbers&#10;reply to email and send it&#10;schedule a meeting"></textarea>
+    </section>
+
+    <section class="panel" id="step-limits">
+      <h2><span class="step-num">3</span> Any mobility limits we should plan around?</h2>
+      <p class="hint">This changes the practice order and checklist below — tick any that apply, or none.</p>
+      <div id="limit-grid" class="limit-grid" role="group" aria-label="Mobility limits"></div>
+    </section>
+
+    <section class="panel" id="step-ai">
+      <h2><span class="step-num">4</span> Optional: personalize with your own AI key</h2>
+      <p class="hint">
+        Paste an Anthropic API key to have the phrases reworded around your exact wording. It is only ever
+        kept in this browser tab — not sent anywhere but directly to Anthropic's API — and is never required.
+        Without a key, you get a clearly labeled <strong>example</strong> sheet built from a bundled template library.
+      </p>
+      <input id="api-key" type="password" autocomplete="off" placeholder="sk-ant-... (optional)">
+      <p class="key-status" id="key-status"></p>
+    </section>
+
+    <div class="generate-row">
+      <button id="generate-btn" class="primary-btn">Generate my command sheet</button>
+    </div>
+
+    <section id="output" class="output" hidden>
+      <div class="output-header">
+        <div>
+          <h2>Your command sheet</h2>
+          <span id="mode-badge" class="mode-badge"></span>
+        </div>
+        <button id="print-btn" class="secondary-btn">🖨️ Print</button>
+      </div>
+
+      <div class="print-root" id="print-root">
+        <section class="sheet-page intro-page" id="intro-page">
+          <h3>Mic &amp; environment checklist</h3>
+          <ul id="checklist" class="checklist"></ul>
+          <h3>Practice-first order</h3>
+          <ol id="practice-order" class="practice-order"></ol>
+        </section>
+
+        <div id="app-sheets"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Inspired by Moonshots episode 322, around 00:47:36, where the hosts watch someone with
+      little hand use edit video in Premiere purely by voice.
+      <a href="https://podscripts.co/podcasts/moonshots-with-peter-diamandis/openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322" target="_blank" rel="noopener">Listen to the episode</a>.
+      Fan-made prototype, not affiliated with the show.
+    </p>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

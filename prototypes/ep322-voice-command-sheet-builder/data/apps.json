@@ -1,0 +1,150 @@
+[
+  {
+    "id": "premiere",
+    "name": "Premiere Pro",
+    "icon": "🎬",
+    "commands": [
+      { "phrase": "Select the razor tool", "result": "Switches to the razor (cut) tool", "tags": ["cut", "edit"] },
+      { "phrase": "Cut the clip at the playhead", "result": "Splits the selected clip at the current timestamp", "tags": ["cut", "clip", "timestamp"] },
+      { "phrase": "Play from the beginning", "result": "Starts playback from the start of the timeline", "tags": ["play"] },
+      { "phrase": "Zoom in on the timeline", "result": "Increases the timeline zoom level", "tags": ["zoom"] },
+      { "phrase": "Add a cross dissolve transition", "result": "Inserts a cross dissolve between the two selected clips", "tags": ["transition"] },
+      { "phrase": "Mute track two", "result": "Mutes audio track 2", "tags": ["mute", "audio"] },
+      { "phrase": "Undo that", "result": "Reverts the last action", "tags": ["undo"] },
+      { "phrase": "Export the sequence", "result": "Opens the export and render settings dialog", "tags": ["export"] },
+      { "phrase": "Delete the selected clip", "result": "Removes the clip from the timeline", "destructive": true, "confirm": "Yes, delete it", "tags": ["delete", "clip"] },
+      { "phrase": "Save and overwrite the project file", "result": "Saves the project, replacing the existing file on disk", "destructive": true, "confirm": "Yes, overwrite it", "tags": ["save", "overwrite"] }
+    ]
+  },
+  {
+    "id": "excel",
+    "name": "Excel",
+    "icon": "📊",
+    "commands": [
+      { "phrase": "Select cell A1", "result": "Moves the active cell to A1", "tags": ["select", "cell"] },
+      { "phrase": "Sum this column", "result": "Inserts a SUM formula for the selected column in the cell below", "tags": ["sum", "column", "formula"] },
+      { "phrase": "Bold the selected cells", "result": "Applies bold formatting to the selection", "tags": ["bold", "format"] },
+      { "phrase": "Create a chart from this data", "result": "Inserts a chart based on the selected range", "tags": ["chart"] },
+      { "phrase": "Sort this column ascending", "result": "Sorts the selected column from smallest to largest", "tags": ["sort", "column"] },
+      { "phrase": "Freeze the top row", "result": "Keeps row 1 visible while the rest of the sheet scrolls", "tags": ["freeze", "row"] },
+      { "phrase": "Go to the next sheet", "result": "Switches to the next worksheet tab", "tags": ["sheet", "tab"] },
+      { "phrase": "Undo that", "result": "Reverts the last change", "tags": ["undo"] },
+      { "phrase": "Delete this row", "result": "Removes the selected row from the sheet", "destructive": true, "confirm": "Yes, delete the row", "tags": ["delete", "row"] },
+      { "phrase": "Save and overwrite the workbook", "result": "Saves the workbook, replacing the existing file on disk", "destructive": true, "confirm": "Yes, overwrite it", "tags": ["save", "overwrite"] }
+    ]
+  },
+  {
+    "id": "gmail",
+    "name": "Gmail",
+    "icon": "✉️",
+    "commands": [
+      { "phrase": "Compose a new email", "result": "Opens a new, empty message window", "tags": ["compose", "new"] },
+      { "phrase": "Add Jordan as the recipient", "result": "Fills the To field with the named contact", "tags": ["recipient", "to"] },
+      { "phrase": "Set the subject to weekly update", "result": "Fills in the subject line", "tags": ["subject"] },
+      { "phrase": "Start dictating the message", "result": "Begins dictation into the message body", "tags": ["dictate", "body"] },
+      { "phrase": "Attach a file", "result": "Opens the file picker to attach a document", "tags": ["attach"] },
+      { "phrase": "Reply to this email", "result": "Opens the reply composer for the open thread", "tags": ["reply"] },
+      { "phrase": "Archive this email", "result": "Removes the email from the inbox and archives it", "tags": ["archive"] },
+      { "phrase": "Search for invoices", "result": "Filters the inbox to matching results", "tags": ["search"] },
+      { "phrase": "Send the email", "result": "Sends the message immediately; it cannot be recalled", "destructive": true, "confirm": "Yes, send it", "tags": ["send"] },
+      { "phrase": "Delete this email", "result": "Moves the email to trash", "destructive": true, "confirm": "Yes, delete it", "tags": ["delete"] }
+    ]
+  },
+  {
+    "id": "word",
+    "name": "Word",
+    "icon": "📄",
+    "commands": [
+      { "phrase": "Start dictation", "result": "Begins typing by voice at the cursor", "tags": ["dictate", "type"] },
+      { "phrase": "New paragraph", "result": "Starts a new paragraph on the next line", "tags": ["paragraph"] },
+      { "phrase": "Bold that", "result": "Applies bold formatting to the selected text", "tags": ["bold"] },
+      { "phrase": "Select the last sentence", "result": "Highlights the most recently dictated sentence", "tags": ["select"] },
+      { "phrase": "Go to the end of the document", "result": "Moves the cursor to the end of the file", "tags": ["navigate"] },
+      { "phrase": "Insert a bulleted list", "result": "Starts a bulleted list at the cursor", "tags": ["list"] },
+      { "phrase": "Find and replace draft with final", "result": "Opens find and replace with the terms filled in", "tags": ["find", "replace"] },
+      { "phrase": "Undo that", "result": "Reverts the last change", "tags": ["undo"] },
+      { "phrase": "Delete that paragraph", "result": "Removes the selected paragraph", "destructive": true, "confirm": "Yes, delete it", "tags": ["delete"] },
+      { "phrase": "Save and overwrite the document", "result": "Saves the document, replacing the existing file on disk", "destructive": true, "confirm": "Yes, overwrite it", "tags": ["save", "overwrite"] }
+    ]
+  },
+  {
+    "id": "outlook",
+    "name": "Outlook",
+    "icon": "📅",
+    "commands": [
+      { "phrase": "Open my calendar", "result": "Switches to the calendar view", "tags": ["calendar"] },
+      { "phrase": "Schedule a meeting for 3pm Thursday", "result": "Opens a new meeting invite with that time filled in", "tags": ["schedule", "meeting"] },
+      { "phrase": "Accept this meeting invite", "result": "Marks the selected invite as accepted", "tags": ["accept"] },
+      { "phrase": "Flag this email for follow-up", "result": "Adds a follow-up flag to the open email", "tags": ["flag"] },
+      { "phrase": "Move this email to the clients folder", "result": "Moves the email into the named folder", "tags": ["move", "folder"] },
+      { "phrase": "Reply all", "result": "Opens a reply composer addressed to all recipients", "tags": ["reply"] },
+      { "phrase": "Mark as unread", "result": "Marks the selected email unread", "tags": ["mark"] },
+      { "phrase": "Send the email", "result": "Sends the message immediately; it cannot be recalled", "destructive": true, "confirm": "Yes, send it", "tags": ["send"] },
+      { "phrase": "Delete this email", "result": "Moves the email to deleted items", "destructive": true, "confirm": "Yes, delete it", "tags": ["delete"] }
+    ]
+  },
+  {
+    "id": "slack",
+    "name": "Slack",
+    "icon": "💬",
+    "commands": [
+      { "phrase": "Open the channel general", "result": "Switches to the named channel", "tags": ["channel", "open"] },
+      { "phrase": "Start a new message", "result": "Begins dictating a new message in the current channel", "tags": ["dictate", "message"] },
+      { "phrase": "Mention Alex", "result": "Inserts an @mention for the named person", "tags": ["mention"] },
+      { "phrase": "React with a thumbs up", "result": "Adds a thumbs-up emoji reaction to the selected message", "tags": ["react", "emoji"] },
+      { "phrase": "Mark all as read", "result": "Clears all unread badges", "tags": ["read"] },
+      { "phrase": "Search for budget", "result": "Filters messages to matching results", "tags": ["search"] },
+      { "phrase": "Start a huddle", "result": "Starts an audio huddle in the current channel", "tags": ["huddle"] },
+      { "phrase": "Send the message", "result": "Posts the message to the channel immediately", "destructive": true, "confirm": "Yes, send it", "tags": ["send"] },
+      { "phrase": "Delete the message", "result": "Removes the selected message for everyone", "destructive": true, "confirm": "Yes, delete it", "tags": ["delete"] }
+    ]
+  },
+  {
+    "id": "zoom",
+    "name": "Zoom",
+    "icon": "🎥",
+    "commands": [
+      { "phrase": "Join the meeting", "result": "Joins the scheduled meeting", "tags": ["join"] },
+      { "phrase": "Mute my microphone", "result": "Mutes your microphone for everyone else", "tags": ["mute"] },
+      { "phrase": "Turn on my camera", "result": "Enables your video camera", "tags": ["camera"] },
+      { "phrase": "Raise my hand", "result": "Shows the raise-hand reaction to the host", "tags": ["hand"] },
+      { "phrase": "Start screen share", "result": "Begins sharing your screen with the meeting", "tags": ["share"] },
+      { "phrase": "Open the chat panel", "result": "Opens the in-meeting chat panel", "tags": ["chat"] },
+      { "phrase": "Start recording", "result": "Begins recording the meeting", "tags": ["record"] },
+      { "phrase": "Leave the meeting", "result": "Disconnects you from the meeting", "tags": ["leave"] },
+      { "phrase": "End the meeting for everyone", "result": "Immediately ends the meeting and disconnects all participants", "destructive": true, "confirm": "Yes, end it for everyone", "tags": ["end"] }
+    ]
+  },
+  {
+    "id": "chrome",
+    "name": "Chrome / Browser",
+    "icon": "🌐",
+    "commands": [
+      { "phrase": "Open a new tab", "result": "Opens a blank new tab", "tags": ["tab", "new"] },
+      { "phrase": "Go to google.com", "result": "Navigates the current tab to that address", "tags": ["navigate", "go"] },
+      { "phrase": "Search for nearby pharmacies", "result": "Runs the search and shows results", "tags": ["search"] },
+      { "phrase": "Scroll down", "result": "Scrolls the page down", "tags": ["scroll"] },
+      { "phrase": "Go back", "result": "Returns to the previous page", "tags": ["back"] },
+      { "phrase": "Find checkout on this page", "result": "Opens find-on-page and jumps to the first match", "tags": ["find"] },
+      { "phrase": "Bookmark this page", "result": "Saves the current page to bookmarks", "tags": ["bookmark"] },
+      { "phrase": "Close this tab", "result": "Closes the current tab, losing any unsaved form data in it", "destructive": true, "confirm": "Yes, close it", "tags": ["close"] },
+      { "phrase": "Clear my browsing history", "result": "Permanently deletes browsing history for the chosen time range", "destructive": true, "confirm": "Yes, clear it", "tags": ["clear", "history"] }
+    ]
+  },
+  {
+    "id": "powerpoint",
+    "name": "PowerPoint",
+    "icon": "📽️",
+    "commands": [
+      { "phrase": "New slide", "result": "Inserts a new slide after the current one", "tags": ["slide", "new"] },
+      { "phrase": "Add a title text box", "result": "Inserts a title placeholder on the slide", "tags": ["title", "text"] },
+      { "phrase": "Start dictating into the text box", "result": "Begins typing by voice into the selected text box", "tags": ["dictate"] },
+      { "phrase": "Change the layout to title and content", "result": "Applies that slide layout", "tags": ["layout"] },
+      { "phrase": "Start the slideshow", "result": "Begins presenting from the current slide", "tags": ["present", "slideshow"] },
+      { "phrase": "Go to the next slide", "result": "Advances to the next slide", "tags": ["next"] },
+      { "phrase": "Add a bullet point", "result": "Inserts a new bullet in the selected text box", "tags": ["bullet"] },
+      { "phrase": "Delete this slide", "result": "Removes the current slide from the deck", "destructive": true, "confirm": "Yes, delete it", "tags": ["delete"] },
+      { "phrase": "Save and overwrite the presentation", "result": "Saves the file, replacing the existing version on disk", "destructive": true, "confirm": "Yes, overwrite it", "tags": ["save", "overwrite"] }
+    ]
+  }
+]

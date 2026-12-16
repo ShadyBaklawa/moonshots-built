@@ -1,0 +1,37 @@
+{
+  "slug": "ep322-keystroke-eavesdrop-lab",
+  "kind": "demo",
+  "title": "Keystroke Eavesdrop Lab",
+  "one_liner": "Type a secret word and watch the page guess it from your keystroke timing alone.",
+  "headline": "Train the page on a sentence you type, then type a secret word from a hidden list of 20 and watch it rank its top five guesses using nothing but your keystroke rhythm.",
+  "episode": {
+    "slug": "openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322",
+    "title": "OpenAI's GPT-6.3 Astra: The Model That Works for a Full Day at 1/10th the Cost | EP #322",
+    "number": 322,
+    "date": "2026-12-16",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322"
+  },
+  "timestamp": "00:49:13",
+  "idea_score": 4.3,
+  "version": 1,
+  "status": "ready",
+  "scores": {
+    "works": 9,
+    "fidelity": 8,
+    "wow": 7,
+    "ux": 8,
+    "code": 8,
+    "honesty": 9
+  },
+  "overall": 8.15,
+  "created": "2026-12-16T06:30:37+00:00",
+  "updated": "2026-12-16T06:30:37+00:00",
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-16T06:30:37+00:00",
+      "overall": 8.15,
+      "summary": "A well-executed, honest timing toy that matches the episode idea closely: real per-letter timing capture, a transparent (and correctly labeled as heuristic) ranking model, and a genuine mic waveform/click-detector, all running locally with clear framing that this isn't the sound-based AI from the show. All five acceptance criteria pass and mobile/accessibility basics are solid; remaining issues are polish items, not blockers."
+    }
+  ]
+}

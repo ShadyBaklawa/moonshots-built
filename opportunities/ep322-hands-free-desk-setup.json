@@ -1,0 +1,57 @@
+{
+  "title": "Hands-Free Desk Setup",
+  "one_liner": "Sets up and tunes voice-driven AI computer control for professionals with limited hand mobility, including custom command sheets for their apps.",
+  "timestamp": "00:47:36",
+  "speaker": "Peter Diamandis",
+  "context": "After the Skydive launch, the hosts show a man with little hand use editing video in Premiere purely by voice. Peter calls it a godsend for disabled people, and Alex says it moved him to tears.",
+  "customer": "US knowledge workers and creatives with motor impairments (RSI, ALS, spinal injury, arthritis), plus the employers and vocational-rehab programs that pay for workplace accommodations",
+  "problem": "New AI computer-use tools are powerful but generic. A person with limited mobility needs someone to install them, tune the microphone and wake words, map their particular apps, and train them until the tool works reliably every day.",
+  "revenue_model": "Fixed-fee setup of about $750–$1,500 per person, plus an optional $79 a month for tune-ups as models change (estimate). Employer accommodation packages could run about $2,000 per seat (estimate).",
+  "why_now": "OpenAI's Skydive can now see the screen and click, type and navigate in any app from voice or typed instructions. OpenAI says it is more than five times faster than its earlier computer-use systems, fast enough for real work such as video editing.",
+  "first_steps": [
+    "Record a 3-minute screen video of you completing a common task in one app (e.g. Excel or Premiere) by voice only, and post it in two disability and RSI communities",
+    "Offer three free setups to people who reply, and log each command that fails and each workaround",
+    "Email five vocational-rehab counselors or workplace-accommodation consultants with the video and a one-page fixed-price offer"
+  ],
+  "cost_to_start": "About 2–3 weeks and under $500 (assistant subscriptions, a good USB microphone for testing, simple landing page)",
+  "competition": "Traditional dictation and voice-control software, occupational therapists and assistive-tech specialists. There are few dedicated setup services for the new AI computer-use assistants.",
+  "risks": "The platforms may build in good enough onboarding themselves. Reliability problems could hurt trust with a vulnerable clientele. Employer and rehab buying cycles are slow. The work must not drift into medical or therapy claims.",
+  "money": 3,
+  "ease": 4,
+  "speed": 4,
+  "evidence": 4,
+  "tool": {
+    "title": "Voice Command Sheet Builder",
+    "one_liner": "Turns a list of your apps and daily tasks into a printable, ranked voice-command sheet and a setup checklist.",
+    "demo": "The visitor picks their apps (e.g. Premiere, Excel, Gmail), lists their daily tasks and ticks their mobility limits (no mouse, limited typing, fatigue after an hour). The page produces a per-app command sheet with exact phrases to say, a fallback for each risky action (confirm before delete or send), a mic and environment checklist, and a 'practice first' order. Everything prints to one page per app.",
+    "data_plan": "The customer's own input, plus a bundled template library of common app actions written by the builder. An optional pasted AI key rephrases commands. Example mode uses pre-built templates and is labeled as an example.",
+    "feasibility": 4,
+    "acceptance": [
+      "Selecting Premiere and Excel and entering 'cut clip at timestamp' and 'sum a column' produces a command sheet with at least 5 spoken phrases per app, each with an expected result",
+      "Every destructive command (delete, send, overwrite) on the sheet is shown with a confirmation phrase",
+      "With no API key, example mode fills every section and shows an 'Example' label",
+      "The Print button produces one page per app, with no navigation chrome, in print preview",
+      "At 375px width the selectors and the command sheet stack into one readable column"
+    ]
+  },
+  "figures": [
+    {
+      "value": "5x",
+      "meaning": "OpenAI's claimed speed-up of Skydive over its previous computer-use systems on benchmark tasks",
+      "timestamp": "00:43:15",
+      "said": "completes benchmark tasks over five times faster",
+      "verified": true
+    }
+  ],
+  "score": 3.65,
+  "slug": "ep322-hands-free-desk-setup",
+  "episode": {
+    "slug": "openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322",
+    "title": "OpenAI's GPT-6.3 Astra: The Model That Works for a Full Day at 1/10th the Cost | EP #322",
+    "number": 322,
+    "date": "2026-12-16",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322"
+  },
+  "tool_slug": "ep322-voice-command-sheet-builder",
+  "created": "2026-12-16T06:30:37+00:00"
+}
