@@ -187,3 +187,12 @@
 {"at": "2026-12-11T23:50:50+00:00", "label": "review:ep321-sesame-seed-ledger", "est_cost_usd": 0.2297, "turns": 14, "subtype": "success"}
 {"at": "2026-12-11T23:54:43+00:00", "label": "build:ep321-sesame-seed-ledger:fix1", "est_cost_usd": 0.6937, "turns": 38, "subtype": "success"}
 {"at": "2026-12-11T23:57:37+00:00", "label": "review:ep321-sesame-seed-ledger", "est_cost_usd": 0.3381, "turns": 16, "subtype": "success"}
+{"at": "2026-12-16T06:00:49+00:00", "label": "extract:openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322", "est_cost_usd": 0.6746, "turns": 2, "subtype": "success"}
+{"at": "2026-12-16T06:06:13+00:00", "label": "build:ep322-voice-command-sheet-builder", "est_cost_usd": 0.7405, "turns": 33, "subtype": "success"}
+{"at": "2026-12-16T06:08:08+00:00", "label": "review:ep322-voice-command-sheet-builder", "est_cost_usd": 0.3086, "turns": 13, "subtype": "success"}
+{"at": "2026-12-16T06:09:03+00:00", "label": "build:ep322-voice-command-sheet-builder:fix1", "est_cost_usd": 0.2254, "turns": 15, "subtype": "success"}
+{"at": "2026-12-16T06:10:55+00:00", "label": "review:ep322-voice-command-sheet-builder", "est_cost_usd": 0.2378, "turns": 12, "subtype": "success"}
+{"at": "2026-12-16T06:25:25+00:00", "label": "build:ep322-keystroke-eavesdrop-lab", "est_cost_usd": 0.6911, "turns": 1, "subtype": "success"}
+{"at": "2026-12-16T06:27:31+00:00", "label": "review:ep322-keystroke-eavesdrop-lab", "est_cost_usd": 0.2746, "turns": 13, "subtype": "success"}
+{"at": "2026-12-16T06:28:46+00:00", "label": "build:ep322-keystroke-eavesdrop-lab:fix1", "est_cost_usd": 0.3429, "turns": 24, "subtype": "success"}
+{"at": "2026-12-16T06:30:37+00:00", "label": "review:ep322-keystroke-eavesdrop-lab", "est_cost_usd": 0.2261, "turns": 13, "subtype": "success"}

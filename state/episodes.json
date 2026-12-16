@@ -1,4 +1,62 @@
 {
+  "openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322": {
+    "title": "OpenAI's GPT-6.3 Astra: The Model That Works for a Full Day at 1/10th the Cost | EP #322",
+    "date": "2026-12-16",
+    "number": 322,
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322",
+    "attempts": 0,
+    "found": "2026-12-16T05:58:07+00:00",
+    "status": "built",
+    "updated": "2026-12-16T06:30:37+00:00",
+    "prototypes": [
+      "ep322-voice-command-sheet-builder",
+      "ep322-keystroke-eavesdrop-lab"
+    ],
+    "briefs": [
+      "ep322-hands-free-desk-setup",
+      "ep322-fleet-recall-sentry"
+    ],
+    "ideas": [
+      {
+        "title": "Wait or Go",
+        "score": 4.55,
+        "timestamp": "01:10:08"
+      },
+      {
+        "title": "Keystroke Eavesdrop Lab",
+        "score": 4.3,
+        "timestamp": "00:49:13"
+      },
+      {
+        "title": "Robot Payroll Swap",
+        "score": 4.2,
+        "timestamp": "01:34:49"
+      },
+      {
+        "title": "Night Shift Orchestra",
+        "score": 3.85,
+        "timestamp": "00:32:14"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Hands-Free Desk Setup",
+        "score": 3.65,
+        "timestamp": "00:47:36"
+      },
+      {
+        "title": "Fleet Recall Sentry",
+        "score": 3.2,
+        "timestamp": "01:58:29"
+      },
+      {
+        "title": "Earshot Room Review",
+        "score": 3.15,
+        "timestamp": "00:49:13"
+      }
+    ],
+    "summary": "The hosts take apart OpenAI's GPT-6.3 Astra. They say it is priced at roughly 1/11th of the top rival, can work on one problem for hours at a time, and understands motion and sound. Alongside it they cover Skydive, a voice-driven computer-use assistant, which they see as ending software switching costs and as a breakthrough for disabled users. The rest of the episode covers GPT-5's retirement, Terence Tao's 'cognitive Copernican revolution', clearance and physical-security trouble at frontier labs, NVIDIA renting systems instead of selling them, J.D. Vance's warning about wages, and a robots-replace-labor thought experiment built on Qatar."
+  },
   "the-year-of-dario-amodei-time-s-person-of-the-year-and-the-race-to-superintelligence-ep-321": {
     "title": "The Year of Dario Amodei: TIME's Person of the Year and the Race to Superintelligence | EP#321",
     "date": "2026-12-11",
