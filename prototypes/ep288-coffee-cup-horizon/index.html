@@ -97,6 +97,7 @@
           <span class="readout-sub" id="yearlyCrossSub" aria-live="polite"></span>
         </div>
       </div>
+      <p class="chart-caption">📈 Log-scale y-axis: equal steps up the chart mean 10× the cost, not equal dollar amounts — that's why the curve looks like it slows down as it falls.</p>
       <div class="chart-wrap">
         <svg id="chart" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="chartTitle">
           <title id="chartTitle">Log-scale chart of cost falling toward the price of a cup of coffee and a year of daily coffees over time</title>
@@ -133,26 +134,26 @@
           <label for="workerSpend">Daily AI spend <span class="label-hint">(illustrative)</span></label>
           <div class="field-row">
             <span class="unit">$</span>
-            <input type="number" id="workerSpend" min="1" step="any" value="5000">
+            <input type="number" id="workerSpend" min="1" step="any" value="8200">
           </div>
-          <input type="range" id="workerSpendSlider" min="1" max="6" step="0.01" value="3.69897" aria-label="Daily AI spend slider">
+          <input type="range" id="workerSpendSlider" min="1" max="6" step="0.01" value="3.91381" aria-label="Daily AI spend slider">
         </div>
         <div class="field">
           <label for="workerPrice">Price per worker-day equivalent <span class="label-hint">(illustrative)</span></label>
           <div class="field-row">
             <span class="unit">$</span>
-            <input type="number" id="workerPrice" min="0.01" step="0.01" value="1">
+            <input type="number" id="workerPrice" min="0.01" step="0.01" value="2.5">
           </div>
-          <input type="range" id="workerPriceSlider" min="0.1" max="5" step="0.01" value="1" aria-label="Price per worker-day equivalent slider">
+          <input type="range" id="workerPriceSlider" min="0.1" max="5" step="0.01" value="2.5" aria-label="Price per worker-day equivalent slider">
         </div>
         <div class="field">
           <label for="workerDecline">Yearly cost decline <span class="label-hint">(illustrative — cost per worker-day equivalent divides by this much a year)</span></label>
           <div class="field-row">
             <span class="unit">÷</span>
-            <input type="number" id="workerDecline" min="1.01" step="0.1" value="10">
+            <input type="number" id="workerDecline" min="1.01" step="0.1" value="6">
             <span class="unit">/yr</span>
           </div>
-          <input type="range" id="workerDeclineSlider" min="1.01" max="50" step="0.01" value="10" aria-label="Yearly cost decline slider for worker equivalents">
+          <input type="range" id="workerDeclineSlider" min="1.01" max="50" step="0.01" value="6" aria-label="Yearly cost decline slider for worker equivalents">
         </div>
       </div>
       <div class="worker-output">
@@ -161,7 +162,7 @@
           <span class="worker-stat-value" id="workerToday" aria-live="polite">—</span>
           <span class="worker-stat-sub">worker-day equivalents</span>
         </div>
-        <div class="worker-bars" aria-hidden="true">
+        <div class="worker-bars">
           <div class="worker-bar-row">
             <span class="worker-bar-tag">today</span>
             <div class="worker-bar-track"><div class="worker-bar worker-bar-today" id="workerBarToday"></div></div>
@@ -170,6 +171,7 @@
             <span class="worker-bar-tag">+1 yr</span>
             <div class="worker-bar-track"><div class="worker-bar worker-bar-next" id="workerBarNext"></div></div>
           </div>
+          <p class="worker-bar-scale" id="workerBarScale"></p>
         </div>
         <div class="worker-stat">
           <span class="worker-stat-label">In one year, roughly</span>
