@@ -196,3 +196,8 @@
 {"at": "2026-12-16T06:27:31+00:00", "label": "review:ep322-keystroke-eavesdrop-lab", "est_cost_usd": 0.2746, "turns": 13, "subtype": "success"}
 {"at": "2026-12-16T06:28:46+00:00", "label": "build:ep322-keystroke-eavesdrop-lab:fix1", "est_cost_usd": 0.3429, "turns": 24, "subtype": "success"}
 {"at": "2026-12-16T06:30:37+00:00", "label": "review:ep322-keystroke-eavesdrop-lab", "est_cost_usd": 0.2261, "turns": 13, "subtype": "success"}
+{"at": "2026-12-16T17:26:53+00:00", "label": "review:ep288-coffee-cup-horizon", "est_cost_usd": 0.3646, "turns": 14, "subtype": "success"}
+{"at": "2026-12-16T17:33:08+00:00", "label": "upgrade:ep288-coffee-cup-horizon", "est_cost_usd": 1.4891, "turns": 59, "subtype": "success"}
+{"at": "2026-12-16T17:34:43+00:00", "label": "review:ep288-coffee-cup-horizon", "est_cost_usd": 0.285, "turns": 12, "subtype": "success"}
+{"at": "2026-12-16T17:37:13+00:00", "label": "upgrade:ep288-coffee-cup-horizon:fix1", "est_cost_usd": 0.5808, "turns": 39, "subtype": "success"}
+{"at": "2026-12-16T17:38:25+00:00", "label": "review:ep288-coffee-cup-horizon", "est_cost_usd": 0.2593, "turns": 13, "subtype": "success"}
