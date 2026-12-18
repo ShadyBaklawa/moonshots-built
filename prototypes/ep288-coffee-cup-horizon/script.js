@@ -56,6 +56,7 @@
     workerNext: document.getElementById("workerNext"),
     workerBarToday: document.getElementById("workerBarToday"),
     workerBarNext: document.getElementById("workerBarNext"),
+    workerBarScale: document.getElementById("workerBarScale"),
   };
 
   const layers = {
@@ -70,7 +71,12 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let presets = [];
+  const FALLBACK_PRESETS = [
+    { id: "brown", label: "Noam Brown's claim", source: "as stated on the podcast", startCost: 300000, endCost: 20, years: 2, note: "$300K → $20 in 2 years (illustrative instantiation)." },
+    { id: "mathresult", label: "This week's math result", source: "illustrative, projected", startCost: 3000000, years: null, note: "$3M, projected on Brown's curve.", isProjected: true },
+  ];
+
+  let presets = FALLBACK_PRESETS;
   let brownFactor = Math.sqrt(300000 / 20);
 
   const state = {
@@ -133,17 +139,14 @@
   async function loadPresets() {
     try {
       const res = await fetch("data/presets.json");
-      presets = await res.json();
+      const data = await res.json();
+      presets = data;
       const brown = presets.find((p) => p.id === "brown");
       if (brown) brownFactor = Math.pow(brown.startCost / brown.endCost, 1 / brown.years);
+      renderStrip();
     } catch (e) {
-      // bundled fallback already set via defaults above
-      presets = [
-        { id: "brown", label: "Noam Brown's claim", source: "as stated on the podcast", startCost: 300000, endCost: 20, years: 2, note: "$300K → $20 in 2 years (illustrative instantiation)." },
-        { id: "mathresult", label: "This week's math result", source: "illustrative, projected", startCost: 3000000, years: null, note: "$3M, projected on Brown's curve.", isProjected: true },
-      ];
+      // bundled fallback (FALLBACK_PRESETS) is already in use — nothing to do
     }
-    renderStrip();
   }
 
   function getPreset(id) {
@@ -516,7 +519,7 @@
 
   // ---------- worker-equivalent projector (generic illustrative extension, no episode cited) ----------
 
-  const workerState = { spend: 5000, price: 1, decline: 10 };
+  const workerState = { spend: 8200, price: 2.5, decline: 6 };
 
   function formatCount(n) {
     if (n >= 1e6) return trimNum(n / 1e6) + "M";
@@ -530,11 +533,11 @@
     els.workerToday.textContent = "≈ " + formatCount(today);
     els.workerNext.textContent = "≈ " + formatCount(next);
 
-    const logToday = Math.log10(Math.max(today, 1));
-    const logNext = Math.log10(Math.max(next, 10));
-    const pctToday = Math.max(4, Math.min(100, (logToday / logNext) * 100));
+    // Linear bar widths (today:next ratio), floored so the smaller bar stays visible.
+    const pctToday = Math.max(3, Math.min(100, (today / next) * 100));
     els.workerBarToday.style.width = pctToday + "%";
     els.workerBarNext.style.width = "100%";
+    els.workerBarScale.textContent = `Bars are linear and show the ${trimNum(workerState.decline)}× ratio directly — "today" is floored at a minimum visible width when the gap is large; read the exact counts above for the real numbers.`;
   }
 
   function onWorkerEdit() {
@@ -636,9 +639,10 @@
   }
   updateProjectedBadge();
   render();
+  renderStrip();
   renderWorker();
   updateURL();
-  loadPresets().then(() => { render(); renderStrip(); });
+  loadPresets();
 
   window.addEventListener("resize", render);
 })();

@@ -406,6 +406,14 @@ input[type="range"]:focus-visible { outline: 2px solid var(--amber-bright); }
 
 .readout-secondary .readout-sub { color: var(--sky); opacity: 0.85; }
 
+.chart-caption {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--cream-dim);
+  opacity: 0.85;
+}
+
 .chart-wrap { width: 100%; }
 
 #chart { width: 100%; height: auto; display: block; }
@@ -614,6 +622,14 @@ input[type="range"]:focus-visible { outline: 2px solid var(--amber-bright); }
 
 .worker-bar-today { background: var(--amber-bright); }
 .worker-bar-next { background: var(--sky); }
+
+.worker-bar-scale {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--cream-dim);
+  opacity: 0.8;
+}
 
 /* ---------- Footer ---------- */
 

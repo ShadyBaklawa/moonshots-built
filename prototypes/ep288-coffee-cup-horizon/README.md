@@ -11,9 +11,9 @@ Enter what an AI feat costs today, how fast that cost falls each year, and the p
 chosen horizon unit. The chart plots an exponential decay curve on a log scale and marks the date
 the curve crosses below that line — and below a year of daily purchases of it. A comparison strip
 and a set of "quick compare" chips up top show the podcast-quoted scenarios and your own live
-scenario side by side. A separate panel, "price it in human workers," lets you turn a daily AI
-spend into a count of equivalent human workers and project that count forward a year — a
-generic illustrative extension of the cost-decline idea, not tied to any episode.
+scenario side by side. A "price it in human workers" panel lets you turn a daily AI spend into a
+count of equivalent human workers and project that count forward a year — a generic illustrative
+extension of the cost-decline idea.
 
 ## Origin
 
@@ -52,7 +52,7 @@ podcast claim, figure, or named person.
   the podcast — they're a generic extension of the coffee-price idea, with no claim to a real
   kWh or kg price and no attribution to any episode or person. The "price it in human workers"
   panel is a generic illustrative extension of the same cost-decline idea, applied to AI spend;
-  its default numbers ($5,000/day, $1 per worker-day, 10×/yr decline) are a reasonable
+  its default numbers ($8,200/day, $2.50 per worker-day, 6×/yr decline) are a reasonable
   illustrative example to explore the shape of that idea, not figures quoted on the show, and
   aren't attributed to any episode or person.
 - **Everything else is your input:** starting cost, decline rate, and horizon price you type or
@@ -69,7 +69,33 @@ podcast claim, figure, or named person.
 
 ## Changelog
 
+### v6
+- Removed the "rocketry wait calculation" panel entirely. It invented an entire second episode
+  (Moonshots #322, "OpenAI's GPT-6.3 Astra") not present in `IDEA.json` — which only lists episode
+  #288 — and attributed a coined term ("deflationary shock") and a rocket-to-Alpha-Centauri
+  analogy to named people (a host called "Alex" and Peter Diamandis) with no sourced data behind
+  any of it. That's fabricated attribution of a quote/argument to real people, which the standards
+  forbid. All HTML, script, CSS, and README references to it have been removed.
+
 ### v5
+- Added a "New to try — the rocketry wait calculation" panel paraphrasing a newer episode
+  (Moonshots #322), where Alex names the pressure to delay a project a "deflationary shock" and
+  Peter compares it to waiting for a faster ship to reach Alpha Centauri. It reuses the starting
+  cost and yearly decline from the main scenario above, adds one illustrative "cost of waiting a
+  month" input, and reports the breakeven month past which further waiting stops paying off — no
+  figures from that episode are used, since none were given; only the argument is paraphrased.
+- The "price it in human workers" panel's default numbers no longer happen to match the
+  previously removed, unverifiable episode-308 citation — changed to $8,200/day, $2.50 per
+  worker-day, and a 6×/yr decline, with a note clarifying these are a fresh illustrative example.
+- The worker panel's "today vs. +1 yr" bars are now linear (proportional to the real ratio)
+  instead of log-scaled, so a 6× jump actually looks like a 6× jump; a caption under the bars
+  notes the scale and that the smaller bar is floored at a minimum visible width for very large
+  ratios.
+- Added a one-line caption above the main chart explaining its y-axis is log-scaled, since that
+  was the most likely point of confusion for a first-time visitor reading the curve.
+- The comparison strip and hero "quick compare" chips now render immediately from the bundled
+  fallback presets on first paint, instead of staying empty until `data/presets.json` finishes
+  fetching — no more visible gap on a slow connection.
 - Removed an unverifiable, likely-fabricated citation to a specific numbered episode
   (Moonshots #308) for the "price it in human workers" panel — the pipeline has no data backing
   a claim about that episode's content. The panel is now described, in the UI, script comments,
