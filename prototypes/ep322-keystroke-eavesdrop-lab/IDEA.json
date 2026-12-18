@@ -1,0 +1,31 @@
+{
+  "title": "Keystroke Eavesdrop Lab",
+  "one_liner": "Type a secret word and watch the page guess it from your keystroke timing alone.",
+  "timestamp": "00:49:13",
+  "speaker": "Imad Mostaque",
+  "context": "Imad says Astra can listen to someone typing, or writing with a pencil, and tell what they wrote. Earlier it located tennis players on a court from sound alone, and the hosts conclude privacy is cooked.",
+  "demo": "The visitor first types a training sentence so the page learns their rhythm. They then type one word from a hidden list of 20. The page shows its top guesses with confidence bars based on inter-key timing only, and an optional microphone mode draws a live waveform with a mark at each detected keystroke. All processing stays in the browser.",
+  "data_plan": "User typing timings and optional local microphone audio processed in the browser, never sent anywhere. Uses a bundled word list. Clearly labeled as a timing-only toy, not the model described.",
+  "feasibility": 4,
+  "wow": 5,
+  "fidelity": 4,
+  "novelty": 4,
+  "related_existing": null,
+  "risks": "It must not be presented as a working password cracker or as a reproduction of the model's claimed ability, which is unverified. It must state that no audio leaves the device.",
+  "figures": [],
+  "acceptance": [
+    "After the training sentence, typing a word from the list shows a ranked top-5 guess list with confidence bars",
+    "Microphone mode, once permission is granted, draws a waveform with a marker for each detected key click",
+    "A visible notice says all processing is local and that this is a timing toy, not the AI described on the show",
+    "The page works without microphone permission, using timing only",
+    "At 375px width the typing box, guesses and waveform stack vertically"
+  ],
+  "score": 4.3,
+  "episode": {
+    "slug": "openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322",
+    "title": "OpenAI's GPT-6.3 Astra: The Model That Works for a Full Day at 1/10th the Cost | EP #322",
+    "number": 322,
+    "date": "2026-12-16",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322"
+  }
+}
