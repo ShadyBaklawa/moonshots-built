@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Query Footprint Statement Builder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-inner">
+        <h1>Query Footprint Statement</h1>
+        <p class="subtitle">For sustainability and procurement-response leads: list your AI tools and monthly query
+          counts to get energy and water totals, everyday comparisons, and a disclosure paragraph you can paste into
+          a questionnaire or report.</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel input-panel" aria-labelledby="tools-heading">
+        <div class="panel-head">
+          <h2 id="tools-heading">1. Your AI tools</h2>
+          <button type="button" id="add-tool" class="btn btn-ghost">+ Add tool</button>
+        </div>
+        <p class="hint">Example rows are filled in so you can see it work &mdash; replace the names and query counts
+          with your own before sharing the statement.</p>
+
+        <div id="tools-table-wrap" class="tools-table-wrap">
+          <div class="tools-head" role="presentation">
+            <span>Tool</span>
+            <span>Queries / month</span>
+            <span></span>
+          </div>
+          <div id="tools-list" class="tools-list"></div>
+        </div>
+        <button type="button" id="clear-example" class="btn btn-text">Clear example data</button>
+
+        <div class="panel-head assumptions-head">
+          <h2>2. Assumptions</h2>
+        </div>
+        <p class="hint">Defaults come from OpenAI's per-query report as described on Moonshots episode&nbsp;321.
+          Override any of them with your own source &mdash; totals and the disclosure below update immediately.</p>
+
+        <div class="assumptions-grid">
+          <label class="assumption">
+            <span class="a-label">Energy per query (Wh)</span>
+            <input type="number" id="energy-per-query" value="0.33" min="0" step="0.001">
+            <span class="a-source">Default 0.33 Wh &mdash; OpenAI report, as cited on the podcast</span>
+          </label>
+          <label class="assumption">
+            <span class="a-label">Water per query (mL)</span>
+            <input type="number" id="water-per-query" value="0.002" min="0" step="0.0001">
+            <span class="a-source">Default 0.002 mL &mdash; OpenAI report, as cited on the podcast</span>
+          </label>
+          <label class="assumption">
+            <span class="a-label">TV-watching equivalent (seconds / query)</span>
+            <input type="number" id="tv-seconds" value="15" min="0" step="1">
+            <span class="a-source">Default 15 s &mdash; illustrative comparison used on the podcast</span>
+          </label>
+          <label class="assumption">
+            <span class="a-label">Queries per shower's worth of water</span>
+            <input type="number" id="queries-per-shower" value="30000000" min="1" step="1000">
+            <span class="a-source">Default 30,000,000 &mdash; illustrative comparison used on the podcast</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel statement-panel" aria-labelledby="statement-heading">
+        <div class="panel-head">
+          <h2 id="statement-heading">Statement</h2>
+          <div class="statement-actions">
+            <button type="button" id="copy-disclosure" class="btn btn-primary">Copy disclosure</button>
+            <button type="button" id="print-statement" class="btn btn-ghost">Print</button>
+          </div>
+        </div>
+
+        <div id="statement" class="statement">
+          <div class="statement-letterhead">
+            <div class="statement-title">AI Query Footprint Statement</div>
+            <div class="statement-date" id="statement-date"></div>
+          </div>
+
+          <table class="statement-table">
+            <thead>
+              <tr>
+                <th>Tool</th>
+                <th>Queries / mo</th>
+                <th>Wh / mo</th>
+                <th>mL water / mo</th>
+              </tr>
+            </thead>
+            <tbody id="statement-rows"></tbody>
+            <tfoot>
+              <tr class="totals-row">
+                <td>Total</td>
+                <td id="total-queries">&mdash;</td>
+                <td id="total-wh">&mdash;</td>
+                <td id="total-ml">&mdash;</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div class="totals-cards">
+            <div class="totals-card">
+              <span class="tc-label">Monthly electricity</span>
+              <span class="tc-value" id="monthly-energy">&mdash;</span>
+            </div>
+            <div class="totals-card">
+              <span class="tc-label">Yearly electricity</span>
+              <span class="tc-value" id="yearly-energy">&mdash;</span>
+            </div>
+            <div class="totals-card">
+              <span class="tc-label">Monthly water</span>
+              <span class="tc-value" id="monthly-water">&mdash;</span>
+            </div>
+            <div class="totals-card">
+              <span class="tc-label">Yearly water</span>
+              <span class="tc-value" id="yearly-water">&mdash;</span>
+            </div>
+          </div>
+
+          <div class="comparisons">
+            <h3>In everyday terms <span class="tag">illustrative comparisons</span></h3>
+            <ul>
+              <li><strong id="cmp-tv">&mdash;</strong> of TV watching, at the same electricity &mdash; using the energy
+                assumption above.</li>
+              <li><strong id="cmp-shower">&mdash;</strong> &mdash; using the water comparison assumption above.</li>
+            </ul>
+          </div>
+
+          <div class="disclosure-block">
+            <h3>Disclosure paragraph</h3>
+            <p id="disclosure-text" class="disclosure-text"></p>
+          </div>
+
+          <div class="assumptions-footnote">
+            <h4>Assumptions &amp; sources</h4>
+            <ul id="footnote-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      Inspired by Moonshots episode 321, "The Year of Dario Amodei," around 00:39:48. Fan-made prototype, not
+      affiliated with the show.
+      <a href="https://podscripts.co/podcasts/moonshots-with-peter-diamandis/the-year-of-dario-amodei-time-s-person-of-the-year-and-the-race-to-superintelligence-ep-321" target="_blank" rel="noopener">Episode source</a>
+    </footer>
+  </div>
+
+  <template id="tool-row-template">
+    <div class="tool-row">
+      <input type="text" class="tool-name" placeholder="Tool name">
+      <input type="number" class="tool-queries" placeholder="0" min="0" step="1">
+      <button type="button" class="btn btn-remove" aria-label="Remove tool">&times;</button>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

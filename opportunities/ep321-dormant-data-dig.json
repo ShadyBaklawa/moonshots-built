@@ -1,0 +1,57 @@
+{
+  "title": "Dormant Data Dig",
+  "one_liner": "AI-assisted analysis of a company's or lab's archived data for patterns, anomalies and findings nobody looked for.",
+  "timestamp": "00:50:08",
+  "speaker": "Salim Ismail / Dave Blundin",
+  "context": "After the AI-found dwarf planet, Salim says decades of past experiments hold missed patterns AI can now trawl. Dave adds that corporate databases are largely unexplored and suddenly cracked open, a window that comes only once.",
+  "customer": "Operations and quality heads at mid-size manufacturers, labs and logistics firms with years of archived sensor, QA, test or transaction data (estimate: 50–1,000 staff).",
+  "problem": "Firms keep years of data they collected for one purpose and never revisit it, so defect drivers, cost leaks and odd correlations stay hidden. They lack the analyst time to explore without a specific question.",
+  "revenue_model": "Fixed-fee 'dig' of about $4,000–$10,000 per dataset with a findings report, plus an optional retainer for follow-ups (estimate).",
+  "why_now": "The episode's example: one person with one prompt and public archives found a dwarf planet candidate in five hours. AI agents can now write and test their own analysis code on old data cheaply.",
+  "first_steps": [
+    "Run the browser-based scan on two public archived datasets and write up any surprising findings as sample reports.",
+    "Message 15 quality or ops managers at regional manufacturers and offer a free 'first look' at one exported CSV.",
+    "Write a data-handling one-pager covering local processing, an NDA and deletion after the engagement."
+  ],
+  "cost_to_start": "About 2–3 weeks and under $500 for AI tooling and sample reports (estimate).",
+  "competition": "Data science consultancies and BI vendors; general analytics tools have AI features but are not sold as exploratory 'second looks'.",
+  "risks": "Findings may be spurious correlations, so each one needs validation and caveats. Clients may be reluctant to share data. Value is uneven, since some digs find nothing actionable.",
+  "money": 3,
+  "ease": 3,
+  "speed": 3,
+  "evidence": 4,
+  "tool": {
+    "title": "Second Look Scanner",
+    "one_liner": "Drop a CSV to get an in-browser ranked list of anomalies, strong correlations, drifts and gaps worth investigating.",
+    "demo": "The customer drops a CSV export, which never leaves the browser. The page profiles every column, ranks the strongest correlations, flags outlier rows and time-based drifts, and lists missing-data gaps, each with a small chart. A 'findings brief' summarises the top items as hypotheses to check, not conclusions.",
+    "data_plan": "The customer's own CSV, processed locally. A bundled sample dataset is clearly labelled as synthetic for the example mode. An optional AI summary needs a key the visitor pastes in; without one, a rules-based summary is used.",
+    "feasibility": 4,
+    "acceptance": [
+      "Loading the bundled synthetic sample shows at least the top 5 ranked correlations with r values and a scatter chart for each.",
+      "Uploading a user CSV with a date column produces a drift chart and a list of flagged outlier rows with row numbers.",
+      "The findings brief labels each item as a hypothesis, and the example mode is labelled synthetic.",
+      "With no API key, the brief is still produced from rules and is labelled as such.",
+      "On a phone, the findings list and charts stack vertically and stay readable."
+    ]
+  },
+  "figures": [
+    {
+      "value": "five hours",
+      "meaning": "time Claude took to find the dwarf planet candidate in public data, per the student",
+      "timestamp": "00:46:30",
+      "said": "in just five hours, Claude found",
+      "verified": true
+    }
+  ],
+  "score": 3.25,
+  "slug": "ep321-dormant-data-dig",
+  "episode": {
+    "slug": "the-year-of-dario-amodei-time-s-person-of-the-year-and-the-race-to-superintelligence-ep-321",
+    "title": "The Year of Dario Amodei: TIME's Person of the Year and the Race to Superintelligence | EP#321",
+    "number": 321,
+    "date": "2026-12-11",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/the-year-of-dario-amodei-time-s-person-of-the-year-and-the-race-to-superintelligence-ep-321"
+  },
+  "tool_slug": null,
+  "created": "2026-12-11T23:57:37+00:00"
+}

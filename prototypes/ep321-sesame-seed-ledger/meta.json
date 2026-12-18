@@ -1,0 +1,37 @@
+{
+  "slug": "ep321-sesame-seed-ledger",
+  "kind": "demo",
+  "title": "Sesame Seed Ledger",
+  "one_liner": "Type how many AI queries you run and see their water and energy beside a burger, a shower and TV time.",
+  "headline": "Drag a slider to watch your daily AI queries fill a jar with sesame seeds and tick up a retro TV timer, then see how many years of that habit it takes to match one hamburger or one shower.",
+  "episode": {
+    "slug": "the-year-of-dario-amodei-time-s-person-of-the-year-and-the-race-to-superintelligence-ep-321",
+    "title": "The Year of Dario Amodei: TIME's Person of the Year and the Race to Superintelligence | EP#321",
+    "number": 321,
+    "date": "2026-12-11",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/the-year-of-dario-amodei-time-s-person-of-the-year-and-the-race-to-superintelligence-ep-321"
+  },
+  "timestamp": "00:40:11",
+  "idea_score": 4.4,
+  "version": 1,
+  "status": "ready",
+  "scores": {
+    "works": 9,
+    "fidelity": 9,
+    "wow": 7,
+    "ux": 7,
+    "code": 8,
+    "honesty": 9
+  },
+  "overall": 8.2,
+  "created": "2026-12-11T23:57:37+00:00",
+  "updated": "2026-12-11T23:57:37+00:00",
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-11T23:57:37+00:00",
+      "overall": 8.2,
+      "summary": "A tight, self-contained single-file build that embodies the episode's sesame-seed/TV/hamburger/shower framing closely, cites every figure with an episode timestamp, correctly flags the onsite-water caveat and the unbaselined golf quote, and shows its own arithmetic (the 1.2-billion ratio) rather than just asserting it. The only real issue is a small internal inconsistency between the quoted '30 million queries per shower' and the tool's own default shower-size assumption, which is minor and already clearly labeled as editable rather than presented as fact."
+    }
+  ]
+}

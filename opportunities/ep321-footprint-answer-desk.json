@@ -1,0 +1,78 @@
+{
+  "title": "Footprint Answer Desk",
+  "one_liner": "Writes the AI energy and water section of a company's sustainability reports and customer questionnaires, with a calculator behind each figure.",
+  "timestamp": "00:39:48",
+  "speaker": "Peter Diamandis",
+  "context": "Peter presents OpenAI's report on per-query electricity and water, says the numbers need to reach people who fear data centers, and compares them to a hamburger and a shower. Salim argues the better measure is value created per unit of energy.",
+  "customer": "Sustainability and procurement-response leads at mid-size B2B software and services firms (about 100–2,000 staff) that get customer sustainability questionnaires or need to report on AI use.",
+  "problem": "Enterprise buyers and sustainability frameworks now ask suppliers to explain their AI resource use, and most firms have no method, no numbers and no plain-language wording. Staff either guess or leave the section blank, and either can cost a deal.",
+  "revenue_model": "Fixed-fee first statement at about $1,500–$3,000, then about $300 a month to refresh it quarterly and answer new questionnaires (estimate).",
+  "why_now": "Labs are starting to publish official per-query energy and water figures, which gives firms a citable basis. Local opposition to data centers keeps the topic in front of buyers.",
+  "first_steps": [
+    "Build the free calculator page that turns monthly AI query counts into energy, water and everyday comparisons, and cite the lab report as the source.",
+    "Collect 10 real sustainability or vendor-questionnaire questions about AI and write model answers to them.",
+    "Offer three sustainability leads in your network a free one-page AI footprint statement in exchange for feedback and a testimonial."
+  ],
+  "cost_to_start": "About 1–2 weeks and under $200 for a domain and the hosted static tool (estimate).",
+  "competition": "General carbon-accounting platforms and ESG consultancies; few that focus narrowly on AI usage statements for small firms.",
+  "risks": "Per-query figures differ by lab and model and may be disputed or revised. Each statement must give its assumptions and sources rather than claim precision. Demand depends on how strictly buyers enforce questionnaires, and big carbon platforms may add the feature.",
+  "money": 3,
+  "ease": 4,
+  "speed": 4,
+  "evidence": 3,
+  "tool": {
+    "title": "Query Footprint Statement Builder",
+    "one_liner": "Enter monthly AI usage per tool to get energy, water, everyday comparisons and a ready-to-paste disclosure paragraph.",
+    "demo": "The customer lists each AI tool with its monthly query count, and can override the per-query energy and water defaults with their own sources. The page shows monthly and yearly watt-hours and millilitres, comparisons such as showers and TV minutes, and a short disclosure paragraph that names its assumptions. Everything can be copied or printed as a one-page statement.",
+    "data_plan": "The customer's own usage counts. Default per-query energy and water figures come from the episode, citing the lab report as described there, and every default can be edited. Comparison benchmarks such as shower volume are labelled as editable assumptions.",
+    "feasibility": 5,
+    "acceptance": [
+      "Entering 3 tools with query counts updates the total watt-hours and millilitres, per tool and overall.",
+      "Changing the per-query energy default from 0.33 to another value changes every total and the disclosure paragraph right away.",
+      "The disclosure paragraph lists the assumptions and sources it used, and a 'Copy' button puts it on the clipboard.",
+      "Print view shows a one-page statement with a table, the comparisons and an assumptions footnote.",
+      "At phone width the input table stacks into cards with no horizontal scrolling."
+    ]
+  },
+  "figures": [
+    {
+      "value": "0.33 watt hours",
+      "meaning": "average electricity per ChatGPT or Codex query as of July 2026, per OpenAI's report as described",
+      "timestamp": "00:39:48",
+      "said": "query used only 0.33 watt hours of electricity",
+      "verified": true
+    },
+    {
+      "value": "0.002 milliliters",
+      "meaning": "average onsite water per query, per OpenAI's report as described",
+      "timestamp": "00:39:48",
+      "said": "0.002 milliliters of onsite water",
+      "verified": true
+    },
+    {
+      "value": "15 seconds",
+      "meaning": "TV-watching equivalent of one query's energy",
+      "timestamp": "00:40:11",
+      "said": "every query used about 15 seconds of TV watching",
+      "verified": true
+    },
+    {
+      "value": "30 million",
+      "meaning": "queries per shower's worth of water, Dave's framing",
+      "timestamp": "00:42:16",
+      "said": "30 million queries per shower",
+      "verified": true
+    }
+  ],
+  "score": 3.4,
+  "slug": "ep321-footprint-answer-desk",
+  "episode": {
+    "slug": "the-year-of-dario-amodei-time-s-person-of-the-year-and-the-race-to-superintelligence-ep-321",
+    "title": "The Year of Dario Amodei: TIME's Person of the Year and the Race to Superintelligence | EP#321",
+    "number": 321,
+    "date": "2026-12-11",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/the-year-of-dario-amodei-time-s-person-of-the-year-and-the-race-to-superintelligence-ep-321"
+  },
+  "tool_slug": "ep321-query-footprint-statement-builder",
+  "created": "2026-12-11T23:57:37+00:00"
+}
