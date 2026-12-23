@@ -1,8 +1,1 @@
-[
-  {
-    "prototype": "ep311-review-queue-avalanche",
-    "reason": "Run a simulated agent army overnight: a master agent wakes on a timer, revives stalled workers and compacts memory. (Dave says that with Astra any agent can act as master: it wakes every 15 minutes, budgets and checks the others, and context compaction no longer lobotomizes it. Alex notes real context windows are still around one to two million tokens.)",
-    "episode": "openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322",
-    "added": "2026-12-16T06:00:49+00:00"
-  }
-]
+[]

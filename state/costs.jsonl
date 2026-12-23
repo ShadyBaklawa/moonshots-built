@@ -201,3 +201,8 @@
 {"at": "2026-12-16T17:34:43+00:00", "label": "review:ep288-coffee-cup-horizon", "est_cost_usd": 0.285, "turns": 12, "subtype": "success"}
 {"at": "2026-12-16T17:37:13+00:00", "label": "upgrade:ep288-coffee-cup-horizon:fix1", "est_cost_usd": 0.5808, "turns": 39, "subtype": "success"}
 {"at": "2026-12-16T17:38:25+00:00", "label": "review:ep288-coffee-cup-horizon", "est_cost_usd": 0.2593, "turns": 13, "subtype": "success"}
+{"at": "2026-12-23T14:02:13+00:00", "label": "review:ep311-review-queue-avalanche", "est_cost_usd": 0.3023, "turns": 13, "subtype": "success"}
+{"at": "2026-12-23T14:07:07+00:00", "label": "upgrade:ep311-review-queue-avalanche", "est_cost_usd": 0.9969, "turns": 44, "subtype": "success"}
+{"at": "2026-12-23T14:08:29+00:00", "label": "review:ep311-review-queue-avalanche", "est_cost_usd": 0.2021, "turns": 9, "subtype": "success"}
+{"at": "2026-12-23T14:11:12+00:00", "label": "upgrade:ep311-review-queue-avalanche:fix1", "est_cost_usd": 0.5711, "turns": 29, "subtype": "success"}
+{"at": "2026-12-23T14:12:09+00:00", "label": "review:ep311-review-queue-avalanche", "est_cost_usd": 0.1723, "turns": 9, "subtype": "success"}
