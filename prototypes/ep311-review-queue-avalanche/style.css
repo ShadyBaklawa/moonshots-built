@@ -98,6 +98,12 @@ body {
 .preset-btn:hover { border-color: var(--accent); }
 .preset-btn:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
 
+.preset-btn.active {
+  border-color: var(--accent-strong);
+  background: rgba(95, 199, 255, 0.18);
+  box-shadow: 0 0 0 1px var(--accent-strong) inset;
+}
+
 .preset-ts {
   color: var(--ice-dim);
   font-size: 0.75rem;
@@ -105,6 +111,19 @@ body {
 
 .preset-reset {
   opacity: 0.8;
+}
+
+.preset-maxout {
+  border-color: var(--danger-dim);
+}
+
+.scenario-indicator {
+  width: 100%;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--accent-strong);
+  font-weight: 600;
+  margin-top: 2px;
 }
 
 .layout {
@@ -192,6 +211,31 @@ body {
   margin-top: -4px;
 }
 
+.control-toggle {
+  background: var(--bg-alt);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 18px;
+}
+
+.control-toggle label {
+  cursor: pointer;
+}
+
+.control-toggle input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.note-inline {
+  border-top: none;
+  padding-top: 8px;
+  margin: 0;
+}
+
 .stage {
   display: flex;
   flex-direction: column;
@@ -205,6 +249,25 @@ body {
   border: 1px solid var(--panel-border);
   display: block;
   touch-action: none;
+}
+
+.canvas-caption {
+  margin-top: 8px;
+  text-align: center;
+  border-top: none;
+  padding-top: 0;
+}
+
+.master-agent-status {
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: rgba(95, 199, 255, 0.12);
+  border: 1px solid var(--accent);
+  color: var(--accent-strong);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .banner {
@@ -273,6 +336,11 @@ body {
   margin-bottom: 6px;
 }
 
+.gauge-track-wrap {
+  position: relative;
+  margin-top: 20px;
+}
+
 .gauge-track {
   position: relative;
   height: 20px;
@@ -297,6 +365,17 @@ body {
   width: 2px;
   background: var(--danger);
   left: 20%;
+}
+
+.gauge-threshold-label {
+  position: absolute;
+  top: -18px;
+  left: 20%;
+  transform: translateX(-50%);
+  font-size: 0.68rem;
+  color: var(--danger-dim);
+  white-space: nowrap;
+  font-weight: 600;
 }
 
 .gauge-readout {

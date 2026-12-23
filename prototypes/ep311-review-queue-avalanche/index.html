@@ -21,7 +21,11 @@
     <button class="preset-btn" id="preset-emad" type="button">
       Emad: 10,000 tok/s × 100,000 instances <span class="preset-ts">(01:04:23)</span>
     </button>
+    <button class="preset-btn preset-maxout" id="preset-maxout" type="button">
+      ⚡ Max it out
+    </button>
     <button class="preset-btn preset-reset" id="preset-reset" type="button">Reset</button>
+    <span class="scenario-indicator" id="scenario-indicator" aria-live="polite">Scenario: default</span>
   </section>
 
   <main class="layout">
@@ -56,7 +60,10 @@
       </div>
 
       <div class="control">
-        <label for="reviewers">Human reviewers on duty</label>
+        <label for="reviewers">
+          Human reviewers on duty
+          <span class="tag tag-illustrative">user-set</span>
+        </label>
         <input type="range" id="reviewers" min="1" max="50" step="1" value="10" />
         <output id="reviewers-out">10</output>
       </div>
@@ -79,6 +86,21 @@
         <output id="threshold-out">20%</output>
       </div>
 
+      <div class="control control-toggle">
+        <label for="master-agent">
+          <input type="checkbox" id="master-agent" />
+          What if a master agent helped?
+          <span class="tag tag-illustrative">hypothetical</span>
+        </label>
+        <p class="note note-inline">
+          A pure "what if": toggle this on to imagine a master AI agent that periodically sweeps
+          in and clears part of the backlog on its own, separate from the human-reviewed share
+          below. This is not from the episode or any other source — there's no claim, quote, or
+          figure behind it, just a hypothetical mitigation to play with. The wake timing and
+          sweep size are made up for the demo.
+        </p>
+      </div>
+
       <p class="note">
         Assumes ~50,000 tokens produce one reviewable pull request
         <span class="tag tag-illustrative">illustrative</span>. Only the three episode figures
@@ -96,6 +118,10 @@
     <section class="panel stage" aria-label="Simulation">
       <h2>Review queue</h2>
       <canvas id="avalanche" aria-label="Animated pile of pull requests waiting for human review"></canvas>
+      <p class="note note-inline canvas-caption">
+        Animation pace is log-scaled for watchability, not a literal blocks-per-second count.
+      </p>
+      <div id="master-agent-status" class="master-agent-status" hidden aria-live="polite"></div>
       <div id="closed-loop-banner" class="banner" hidden role="status" aria-live="polite">
         ⚠ Closed loop by default — human review can no longer keep pace
       </div>
@@ -115,9 +141,17 @@
 
       <div class="gauge-wrap">
         <div class="gauge-label">Human-reviewed share</div>
-        <div class="gauge-track">
-          <div class="gauge-fill" id="gauge-fill"></div>
-          <div class="gauge-threshold" id="gauge-threshold-marker"></div>
+        <div class="gauge-track-wrap">
+          <span class="gauge-threshold-label" id="gauge-threshold-label" aria-hidden="true">20% threshold</span>
+          <div class="gauge-track">
+            <div class="gauge-fill" id="gauge-fill"></div>
+            <div
+              class="gauge-threshold"
+              id="gauge-threshold-marker"
+              role="img"
+              aria-label="20% threshold"
+            ></div>
+          </div>
         </div>
         <div class="gauge-readout" id="gauge-readout">100%</div>
       </div>

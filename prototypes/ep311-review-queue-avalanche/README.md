@@ -22,33 +22,71 @@ feel the gap between those two positions by turning the dials yourself.
   capacity.
 - Watch the canvas: pull-request blocks fall faster and pile higher as AI output grows, and
   spill into neighboring stacks (an "avalanche") when a column fills up.
-- Watch the **human-reviewed share** gauge and the red threshold marker on it. When the share
-  drops below your chosen **threshold** slider, a "Closed loop by default" banner appears and
-  the blocks turn red.
+- Watch the **human-reviewed share** gauge and the red threshold marker on it (now labelled with
+  the exact percentage). When the share drops below your chosen **threshold** slider, a "Closed
+  loop by default" banner appears and the blocks turn red.
 - Use the preset buttons to jump straight to **Demis's** scenario (3–5x productivity, loop still
   open) or **Emad's** scenario (10,000 tokens/sec × 100,000 instances, loop closed almost
-  instantly). **Reset** returns to the baseline.
+  instantly). **Reset** returns to the baseline. A **"Scenario: …"** indicator above the buttons
+  always shows which one (if any) is currently loaded, and the active button is highlighted.
+- Hit **⚡ Max it out** to auto-ramp the productivity multiplier, instances, and tokens/sec to
+  their maximum over a few seconds and watch the avalanche bury the queue and the banner flip,
+  hands-free.
+- Toggle **"What if a master agent helped?"** to layer a separate, purely hypothetical mitigation
+  on top: a master AI agent periodically sweeps in and clears part of the backlog on its own,
+  independent of the human-reviewed share above. This isn't from the episode or anywhere else —
+  it's just a dial to play with an idea.
 
 ## Real vs. simulated
 - **Real, from the episode** (see the "episode:" tags and preset buttons): the 3–5x productivity
   range Demis cited, and the 10,000 tokens/second and 100,000 model instances Emad cited.
 - **Labelled assumption**: human review speed (PRs reviewed per reviewer per hour) is a made-up,
   editable number — the episode gives no figure for human review throughput.
-- **Labelled illustrative**: the conversion of "~50,000 tokens of model output ≈ one reviewable
-  pull request" used to turn token throughput into a PR count, and the closed-loop percentage
-  threshold itself, which you can move.
+- **Labelled illustrative**: the number of human reviewers on duty (a dial you set yourself), the
+  conversion of "~50,000 tokens of model output ≈ one reviewable pull request" used to turn token
+  throughput into a PR count, the closed-loop percentage threshold itself (which you can move).
 - Everything else (the falling-block animation's pacing, bin layout, avalanche visuals) is a
   stylised illustration, not a measurement — it's scaled logarithmically so the demo stays
-  watchable even at 100,000+ instances, not a literal one-block-per-PR count.
+  watchable even at 100,000+ instances, not a literal one-block-per-PR count (a caption under the
+  canvas says as much).
+- **"What if a master agent helped?" toggle**: a pure hypothetical, invented for this prototype —
+  not a claim, quote, or figure from the episode or any other source. It dramatizes the idea of a
+  periodic sweep that clears part of the backlog, but its wake timing and clear-fraction are made
+  up for the demo, and it deliberately does not change the honest human-reviewed-share math above.
 
 ## v2 ideas
 - Let a second gauge show a rolling "review debt" (PRs skipped entirely vs. just delayed).
-- Add an AI-reviewer slider so users can explore automated review as a mitigation, with its own
-  labelled accuracy assumption.
+- Give the "master agent" toggle its own accuracy slider (e.g. what fraction of its triage is
+  actually correct), so it becomes a genuine trade-off rather than a pure relief valve.
 - Swap the log-scaled animation for a literal per-second counter so power users can audit the
   exact math driving the visuals.
 
 ## Changelog
+### v3
+- Rewrote the "master agent" toggle as a plainly-labelled hypothetical (no claimed source
+  episode, no named people, no token-count figure) — it was previously attributed to an invented
+  "later episode" and named speakers who never said those things.
+- Made the default scenario busier (10 model instances instead of 1) so the canvas shows visible
+  queue activity in the first few seconds instead of two blocks drifting down an empty pile.
+- Added a caption under the canvas noting the animation pace is log-scaled for watchability, not
+  a literal blocks-per-second count.
+- Rounded the human-reviewed-share readout to a whole percent below 1% instead of showing
+  false-precision decimals like "0.02%".
+- "⚡ Max it out" now also ramps the productivity multiplier slider, not just instances and
+  tokens/sec.
+
+### v2
+- Added a "⚡ Max it out" button that auto-ramps instances and tokens/sec to their maximum over a
+  few seconds, so the avalanche and banner-flip moment is dramatic without manual slider dragging.
+- Added a "Scenario: …" indicator and active-button highlighting so it's always clear which
+  preset (if any) is currently loaded, versus a manually-adjusted "custom" state.
+- Gave the gauge's threshold marker a visible, always-current text readout (and an `aria-label`)
+  instead of a bare 2px div with no text alternative.
+- Tagged the "human reviewers on duty" slider as `illustrative` (user-set), matching the other
+  dials that already carried a tag.
+- Added a "master agent" toggle: a clearly-illustrative, separate mitigation layered on the
+  queue, where a master agent wakes periodically to clear part of the backlog.
+
 ### v1.1
 - Fixed the on-page note to say ~50,000 tokens per PR (matching the actual `TOKENS_PER_PR`
   constant and this README, instead of a stale ~3,000 figure).
