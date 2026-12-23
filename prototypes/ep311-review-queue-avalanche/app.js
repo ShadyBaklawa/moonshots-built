@@ -26,14 +26,19 @@
     banner: document.getElementById("closed-loop-banner"),
     presetDemis: document.getElementById("preset-demis"),
     presetEmad: document.getElementById("preset-emad"),
+    presetMaxout: document.getElementById("preset-maxout"),
     presetReset: document.getElementById("preset-reset"),
+    scenarioIndicator: document.getElementById("scenario-indicator"),
+    gaugeThresholdLabel: document.getElementById("gauge-threshold-label"),
+    masterAgent: document.getElementById("master-agent"),
+    masterAgentStatus: document.getElementById("master-agent-status"),
     canvas: document.getElementById("avalanche"),
     stage: document.querySelector(".stage"),
   };
 
   const DEFAULTS = {
     multiplier: 1,
-    instancesExp: 0, // instances = 10^exp
+    instancesExp: 1, // instances = 10^exp (10 instances, busier than the original 1-instance default)
     tokens: 200,
     reviewers: 10,
     reviewSpeed: 4,
@@ -81,6 +86,13 @@
     updateStats();
   }
 
+  const presetButtons = [els.presetDemis, els.presetEmad, els.presetReset];
+
+  function setScenario(label, activeBtn) {
+    els.scenarioIndicator.textContent = `Scenario: ${label}`;
+    presetButtons.forEach((btn) => btn.classList.toggle("active", btn === activeBtn));
+  }
+
   function updateReadouts() {
     els.multiplierOut.textContent = `${parseFloat(els.multiplier.value).toFixed(1)}x`;
     els.instancesOut.textContent = fmtInt.format(instancesFromExp(parseFloat(els.instances.value)));
@@ -104,7 +116,10 @@
     els.statCapacity.textContent = formatRate(capacityRate);
     els.gaugeFill.style.width = `${Math.max(0, Math.min(100, share))}%`;
     els.gaugeThresholdMarker.style.left = `${s.threshold}%`;
-    els.gaugeReadout.textContent = `${share >= 1 ? share.toFixed(1) : share.toFixed(2)}%`;
+    els.gaugeThresholdMarker.setAttribute("aria-label", `${s.threshold}% threshold`);
+    els.gaugeThresholdLabel.style.left = `${s.threshold}%`;
+    els.gaugeThresholdLabel.textContent = `${s.threshold}% threshold`;
+    els.gaugeReadout.textContent = `${share >= 1 ? share.toFixed(1) : Math.round(share)}%`;
 
     const closed = share < s.threshold;
     els.gaugeFill.style.background = closed
@@ -115,14 +130,72 @@
 
   [els.multiplier, els.instances, els.tokens, els.reviewers, els.reviewSpeed, els.threshold].forEach((el) => {
     el.addEventListener("input", () => {
+      stopMaxout();
+      setScenario("custom", null);
       updateReadouts();
       updateStats();
     });
   });
 
-  els.presetDemis.addEventListener("click", () => applyState(PRESETS.demis));
-  els.presetEmad.addEventListener("click", () => applyState(PRESETS.emad));
-  els.presetReset.addEventListener("click", () => applyState(DEFAULTS));
+  els.presetDemis.addEventListener("click", () => {
+    stopMaxout();
+    applyState(PRESETS.demis);
+    setScenario("Demis", els.presetDemis);
+  });
+  els.presetEmad.addEventListener("click", () => {
+    stopMaxout();
+    applyState(PRESETS.emad);
+    setScenario("Emad", els.presetEmad);
+  });
+  els.presetReset.addEventListener("click", () => {
+    stopMaxout();
+    applyState(DEFAULTS);
+    setScenario("default", els.presetReset);
+  });
+
+  // ---- "Max it out" auto-ramp ----
+  let maxoutTimer = null;
+
+  function stopMaxout() {
+    if (maxoutTimer) {
+      clearInterval(maxoutTimer);
+      maxoutTimer = null;
+      els.presetMaxout.classList.remove("active");
+    }
+  }
+
+  els.presetMaxout.addEventListener("click", () => {
+    if (maxoutTimer) {
+      stopMaxout();
+      return;
+    }
+    presetButtons.forEach((btn) => btn.classList.remove("active"));
+    els.presetMaxout.classList.add("active");
+    els.scenarioIndicator.textContent = "Scenario: max it out (ramping…)";
+
+    const startMultiplier = parseFloat(els.multiplier.value);
+    const startInstancesExp = parseFloat(els.instances.value);
+    const startTokens = parseFloat(els.tokens.value);
+    const targetMultiplier = parseFloat(els.multiplier.max);
+    const targetInstancesExp = parseFloat(els.instances.max);
+    const targetTokens = parseFloat(els.tokens.max);
+    const durationMs = 3500;
+    const startTime = performance.now();
+
+    maxoutTimer = setInterval(() => {
+      const t = Math.min(1, (performance.now() - startTime) / durationMs);
+      const eased = 1 - Math.pow(1 - t, 3);
+      els.multiplier.value = startMultiplier + (targetMultiplier - startMultiplier) * eased;
+      els.instances.value = startInstancesExp + (targetInstancesExp - startInstancesExp) * eased;
+      els.tokens.value = startTokens + (targetTokens - startTokens) * eased;
+      updateReadouts();
+      updateStats();
+      if (t >= 1) {
+        stopMaxout();
+        els.scenarioIndicator.textContent = "Scenario: max it out";
+      }
+    }, 50);
+  });
 
   applyState(DEFAULTS);
 
@@ -211,6 +284,47 @@
     }
   }
 
+  // ---- Master-agent triage: a pure hypothetical, not tied to the honest human-review math ----
+  // Pacing and clear-fraction are made up for the demo, not a figure from any episode.
+  const MASTER_AGENT_SWEEP_INTERVAL_MS = 6000;
+  const MASTER_AGENT_SWEEP_FRACTION = 0.35;
+  const MASTER_AGENT_SWEEPING_MS = 1300;
+  let nextSweepAt = 0;
+  let sweepingUntil = 0;
+
+  function masterAgentSweep() {
+    sweepingUntil = performance.now() + MASTER_AGENT_SWEEPING_MS;
+    for (let i = 0; i < bins; i++) {
+      if (stackHeights[i] <= 0) continue;
+      stackHeights[i] = Math.max(0, stackHeights[i] - Math.ceil(stackHeights[i] * MASTER_AGENT_SWEEP_FRACTION));
+      flashBins.add(i);
+    }
+    setTimeout(() => {
+      for (let i = 0; i < bins; i++) flashBins.delete(i);
+    }, 220);
+  }
+
+  function updateMasterAgentStatus() {
+    if (!els.masterAgent.checked) {
+      els.masterAgentStatus.hidden = true;
+      return;
+    }
+    els.masterAgentStatus.hidden = false;
+    if (performance.now() < sweepingUntil) {
+      els.masterAgentStatus.textContent = "🤖 Master agent waking — triaging stalled backlog…";
+    } else {
+      const secs = Math.max(0, Math.ceil((nextSweepAt - performance.now()) / 1000));
+      els.masterAgentStatus.textContent = `🤖 Master-agent triage active — next sweep in ${secs}s`;
+    }
+  }
+
+  els.masterAgent.addEventListener("change", () => {
+    if (els.masterAgent.checked) {
+      nextSweepAt = performance.now() + MASTER_AGENT_SWEEP_INTERVAL_MS;
+    }
+    updateMasterAgentStatus();
+  });
+
   function step(ts) {
     const dt = Math.min(0.1, (ts - lastTs) / 1000);
     lastTs = ts;
@@ -229,6 +343,12 @@
         removeOne();
         removeAcc -= 1;
       }
+
+      if (els.masterAgent.checked && ts >= nextSweepAt) {
+        masterAgentSweep();
+        nextSweepAt = ts + MASTER_AGENT_SWEEP_INTERVAL_MS;
+      }
+      if (els.masterAgent.checked) updateMasterAgentStatus();
 
       for (let i = fallingBlocks.length - 1; i >= 0; i--) {
         const b = fallingBlocks[i];

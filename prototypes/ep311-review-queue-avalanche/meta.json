@@ -3,7 +3,7 @@
   "kind": "demo",
   "title": "Review Queue Avalanche",
   "one_liner": "Watch human code reviewers drown as AI output speeds up, until the loop closes by default.",
-  "headline": "Drag AI output and human-reviewer sliders to watch a pull-request avalanche bury code review until the \"loop closes by default.\"",
+  "headline": "Drag sliders for AI output and human reviewers and watch a pull-request avalanche bury your team until the review loop flips to 'closed by default'.",
   "episode": {
     "slug": "jensen-s-departure-nvidia-s-succession-plan-ai-doomer-response-and-demis-talks-rsi-moonshots-311-recorded-live",
     "title": "Jensen’s Departure, NVIDIA’s succession plan, AI doomer response, and Demis talks RSI | MOONSHOTS #311 (recorded live)",
@@ -13,25 +13,34 @@
   },
   "timestamp": "01:04:23",
   "idea_score": 4.55,
-  "version": 1,
+  "version": 2,
   "status": "ready",
   "scores": {
     "works": 9,
     "fidelity": 9,
-    "wow": 7,
+    "wow": 8,
     "ux": 8,
     "code": 8,
     "honesty": 9
   },
-  "overall": 8.35,
+  "overall": 8.55,
   "created": "2026-11-14T15:25:04+00:00",
-  "updated": "2026-11-14T15:25:04+00:00",
+  "updated": "2026-12-23T14:12:09+00:00",
   "history": [
     {
       "version": 1,
       "at": "2026-11-14T15:25:04+00:00",
       "overall": 8.35,
       "summary": "A tight, accurate embodiment of the Demis/Emad exchange: the canvas avalanche, gauge, and closed-loop banner all respond correctly to the sliders, every real number traces to a verified `figures` entry with correct attribution, and assumptions/illustrative values are clearly tagged throughout the UI and README. Minor polish opportunities remain (active-preset highlighting, accessible labeling of the threshold marker) but nothing blocks publishing."
+    },
+    {
+      "version": 2,
+      "at": "2026-12-23T14:12:09+00:00",
+      "overall": 8.55,
+      "summary": "A tight, self-contained canvas simulation that directly dramatizes the Demis/Emad exchange, with every real figure correctly attributed and tagged, and every made-up number (review speed, reviewer count, threshold, tokens-per-PR conversion, and the bonus 'master agent' toggle) explicitly and consistently labeled as assumption, illustrative, or hypothetical. Interactions, presets, and the mobile layout all verified against the screenshots and smoke test with no defects found.",
+      "reasons": [
+        "A newer episode (openai-s-gpt-6-3-astra-the-model-that-works-for-a-full-day-at-1-10th-the-cost-ep-322) revisits this topic: Run a simulated agent army overnight: a master agent wakes on a timer, revives stalled workers and compacts memory. (Dave says that with Astra any agent can act as master: it wakes every 15 minutes, budgets and checks the others, and context compaction no longer lobotomizes it. Alex notes real context windows are still around one to two million tokens.)"
+      ]
     }
   ]
 }
