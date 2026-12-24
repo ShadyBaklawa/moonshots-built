@@ -299,7 +299,8 @@ def cmd_upgrade(args) -> int:
         _write_out("upgrade.json", {"action": "none", "result": res})
         return 0
     body = (f"**{res['title']}** v{res['from_version']} → v{res['to_version']}\n\n"
-            f"Review {res['baseline']:.1f} → **{res['overall']:.1f}**/10\n\n{res['summary']}\n\n"
+            f"Review {res['baseline']:.1f} (published {res.get('published') or res['baseline']:.1f}) → "
+            f"**{res['overall']:.1f}**/10\n\n{res['summary']}\n\n"
             + "\n".join(["Why:", *[f"- {r}" for r in res["reasons"]],
                          *_acceptance_lines(res.get("acceptance", []))])
             + "\n\nMerge to publish the new version.")

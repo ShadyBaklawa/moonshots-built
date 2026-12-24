@@ -510,6 +510,21 @@ def test_upgrade_pick_prefers_queue_then_lowest(sandbox):
     assert pick_target() is None                            # both on cooldown
 
 
+@pytest.mark.parametrize("new,fresh,stored,queued,ok", [
+    (8.2, 8.3, 8.35, True, False),    # Coffee Cup v4 (PR #37): published although lower
+    (7.75, 7.9, 8.05, True, False),   # Neutrino Phone v2 (PR #35): same
+    (8.3, 7.0, 8.35, True, False),    # a noisy 7.0 re-review (as before v3) no longer lowers the bar
+    (8.15, 7.8, 8.15, True, True),    # Coffee Cup v5: held steady against the published score
+    (8.55, 8.3, 8.35, False, False),  # routine pass, +0.2 over the bar: not enough
+    (8.65, 8.3, 8.35, False, True),   # routine pass, +0.3 over the bar
+    (8.65, 8.3, None, False, True),   # no published score: fresh re-review is the bar
+])
+def test_accept_upgrade_uses_higher_of_fresh_and_published(new, fresh, stored, queued, ok):
+    from pipeline.upgrade import accept_upgrade
+    assert accept_upgrade(True, new, fresh, stored, queued=queued) is ok
+    assert accept_upgrade(False, 9.9, fresh, stored, queued=queued) is False  # must pass review
+
+
 def test_verify_real_browser(tmp_path):
     pytest.importorskip("playwright")
     from pipeline.verify import verify
