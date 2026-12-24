@@ -1,0 +1,85 @@
+{
+  "title": "Restore Rehearsal Co.",
+  "one_liner": "Runs quarterly 'can we actually restore?' backup drills for small firms, timing each recovery and fixing what fails.",
+  "timestamp": "00:23:12",
+  "speaker": "Peter Diamandis",
+  "context": "Peter predicts cyber attacks will triple and says security firms are already saturated. Many intrusion victims can't get help to get back up and running. Salim lists a central bank, a grocer and an asset manager that were offline for weeks.",
+  "customer": "US professional-services firms with 10–100 staff (accounting, architecture, law-adjacent admin, clinics' back offices) that have backups but have never tested a full restore",
+  "problem": "When ransomware or a vendor hack hits, they find out too late that their backups are incomplete, too slow to restore or encrypted along with everything else. Incident responders are booked up, so nobody can rescue them.",
+  "revenue_model": "Quarterly drill retainer, about $750–$1,500 per quarter per firm, plus a one-off $2,000 first-drill setup (estimate)",
+  "why_now": "The episode describes AI-assisted intrusions rising sharply and widely available hacking tools. Recovery support is already saturated, so 'get yourself back up' has to be rehearsed before the attack.",
+  "first_steps": [
+    "Write a one-page drill checklist for Microsoft 365, Google Workspace, a NAS and a line-of-business app, and run it on your own machine",
+    "Offer three local firms a free 'restore one critical folder and one mailbox' drill and time it",
+    "Turn the results into a before/after report template with recovery times and a gap list, then price the quarterly retainer"
+  ],
+  "cost_to_start": "About 2–3 weeks and under $500 (test tenant, cloud storage, insurance quote research) to run first paid drills",
+  "competition": "Managed service providers sell backup and sometimes test it. Backup vendors offer automated verification. Independent drill-only services for small firms seem uncommon.",
+  "risks": "MSPs may see it as a threat and won't cooperate. Running restores in a client's systems carries liability, so an engagement letter and insurance are needed. Some clients will want the full MSP role instead.",
+  "money": 3,
+  "ease": 4,
+  "speed": 4,
+  "evidence": 4,
+  "tool": {
+    "title": "Restore Clock",
+    "one_liner": "List your systems and backups, and get a ranked restore-drill plan with time gaps and a printable checklist.",
+    "demo": "The owner lists each system (email, files, accounting app), how it is backed up, when a restore was last tested and how long the business can survive without it. The page ranks the systems by risk: untested, backup on the same network as the original, or estimated restore time longer than the tolerance. It then produces a printable drill checklist and a quarterly schedule.",
+    "data_plan": "Customer's own input only. Estimated restore speeds come from user-editable default assumptions, labelled as estimates. Episode figures appear only in a labelled 'why this matters' note.",
+    "feasibility": 5,
+    "acceptance": [
+      "Adding three systems with different last-test dates and tolerances produces a table ranked by risk, with a reason shown for each rank",
+      "A system marked 'never tested' or 'backup on same network' gets a red flag and appears first",
+      "Clicking 'Print drill plan' shows a clean print view with one checklist section per system and a quarterly date schedule",
+      "Pressing 'Load example' fills the form with a labelled example firm so every section renders without typing",
+      "On a 375px-wide screen the form and ranked table stack in one column with no horizontal scrolling"
+    ]
+  },
+  "figures": [
+    {
+      "value": "100-fold",
+      "meaning": "Rise in AI-assisted intrusions reported by a security firm since July 2026",
+      "timestamp": "00:23:12",
+      "said": "AI-assisted intrusions was up 100-fold since July",
+      "verified": true
+    },
+    {
+      "value": "32%",
+      "meaning": "Year-over-year rise in weekly attacks per organisation on a cited industry tracker",
+      "timestamp": "00:25:15",
+      "said": "it was up 32% year over year",
+      "verified": true
+    },
+    {
+      "value": "300",
+      "meaning": "Peter's predicted year-over-year rise (percent) on that same measure for 2027",
+      "timestamp": "00:25:15",
+      "said": "that's going to go up 300 year over year",
+      "verified": true
+    },
+    {
+      "value": "about two weeks",
+      "meaning": "How long a central bank had been offline after an attack, per Salim",
+      "timestamp": "00:24:25",
+      "said": "has been offline for about two weeks",
+      "verified": true
+    },
+    {
+      "value": "trillion dollar",
+      "meaning": "Size of an asset manager Salim said had been offline for two weeks",
+      "timestamp": "00:24:25",
+      "said": "it's a trillion dollar asset management company",
+      "verified": true
+    }
+  ],
+  "score": 3.65,
+  "slug": "ep323-restore-rehearsal-co",
+  "episode": {
+    "slug": "2027-predictions-ai-cracks-physics-quantum-computing-is-cooked-and-bitcoin-hits-200k-ep-323",
+    "title": "2027 Predictions: AI Cracks Physics, Quantum Computing Is Cooked, and Bitcoin Hits $200K | EP #323",
+    "number": 323,
+    "date": "2026-12-24",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/2027-predictions-ai-cracks-physics-quantum-computing-is-cooked-and-bitcoin-hits-200k-ep-323"
+  },
+  "tool_slug": "ep323-restore-clock",
+  "created": "2026-12-24T17:22:47+00:00"
+}

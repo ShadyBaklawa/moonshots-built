@@ -1,0 +1,30 @@
+{
+  "slug": "ep323-restore-clock",
+  "kind": "tool",
+  "title": "Restore Clock",
+  "one_liner": "List your systems and backups, and get a ranked restore-drill plan with time gaps and a printable checklist.",
+  "headline": "List your systems and backups, and get a ranked restore-drill plan with time gaps and a printable checklist.",
+  "episode": {
+    "slug": "2027-predictions-ai-cracks-physics-quantum-computing-is-cooked-and-bitcoin-hits-200k-ep-323",
+    "title": "2027 Predictions: AI Cracks Physics, Quantum Computing Is Cooked, and Bitcoin Hits $200K | EP #323",
+    "number": 323,
+    "date": "2026-12-24",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/2027-predictions-ai-cracks-physics-quantum-computing-is-cooked-and-bitcoin-hits-200k-ep-323"
+  },
+  "timestamp": "00:23:12",
+  "idea_score": 3.65,
+  "version": 1,
+  "status": "draft",
+  "scores": {},
+  "overall": 0,
+  "created": "2026-12-24T17:22:46+00:00",
+  "updated": "2026-12-24T17:22:46+00:00",
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-24T17:22:46+00:00",
+      "overall": 0,
+      "summary": "Build did not finish."
+    }
+  ]
+}
