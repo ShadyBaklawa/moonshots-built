@@ -206,3 +206,6 @@
 {"at": "2026-12-23T14:08:29+00:00", "label": "review:ep311-review-queue-avalanche", "est_cost_usd": 0.2021, "turns": 9, "subtype": "success"}
 {"at": "2026-12-23T14:11:12+00:00", "label": "upgrade:ep311-review-queue-avalanche:fix1", "est_cost_usd": 0.5711, "turns": 29, "subtype": "success"}
 {"at": "2026-12-23T14:12:09+00:00", "label": "review:ep311-review-queue-avalanche", "est_cost_usd": 0.1723, "turns": 9, "subtype": "success"}
+{"at": "2026-12-24T17:19:26+00:00", "label": "extract:2027-predictions-ai-cracks-physics-quantum-computing-is-cooked-and-bitcoin-hits-200k-ep-323", "est_cost_usd": 0.6295, "turns": 2, "subtype": "success"}
+{"at": "2026-12-24T17:22:40+00:00", "label": "build:ep323-restore-clock", "est_cost_usd": 0.5526, "turns": 25, "subtype": "success"}
+{"at": "2026-12-24T17:22:47+00:00", "label": "build:ep323-horsepower-dyno", "est_cost_usd": 0.0, "turns": 1, "subtype": "success"}
