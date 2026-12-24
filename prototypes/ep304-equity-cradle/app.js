@@ -16,8 +16,8 @@
     ],
     growth_presets: [
       { id: "conservative", label: "S&P 500 average", rate: 0.07, note: "as stated on the podcast as the sober baseline comparison" },
-      { id: "bullish", label: "Elon's bullish SpaceX case", rate: 0.20, note: "illustrative scenario floated on the episode, not a forecast" },
-      { id: "moonshot", label: "Chamath's \"orders of magnitude\" bet", rate: 0.45, note: "speculative framing from the episode — definitely not financial advice" }
+      { id: "bullish", label: "Bullish scenario (illustrative)", rate: 0.20, note: "illustrative rate, not a figure from the episode and not a forecast" },
+      { id: "moonshot", label: "Moonshot scenario (illustrative)", rate: 0.45, note: "illustrative rate, not a figure from the episode — definitely not financial advice" }
     ]
   };
 

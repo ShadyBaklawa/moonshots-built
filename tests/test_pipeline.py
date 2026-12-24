@@ -153,6 +153,51 @@ def test_detect_skips_duplicate_listing_of_same_episode(sandbox, monkeypatch):
     assert cli.pending_slugs(eps) == ["figure-deep-dive", "figure-rerun"]
 
 
+def test_detect_skips_same_number_and_date_under_another_title(sandbox, monkeypatch):
+    """EP 315: podscripts listed the Jensen episode a second time as 'Thanksgiving Special ... 315'."""
+    from pipeline import cli, feed, state
+    from pipeline.feed import Episode
+    base = "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/"
+    state.save_episodes({"older-ep": {"title": "Older", "date": "2026-11-10", "status": "built"}})
+    jensen = Episode(slug="jensen-is-back-ep-315", url=base + "jensen-is-back-ep-315",
+                     title="Jensen Is Back | EP #315", date="2026-11-25", number=315)
+    copy = Episode(slug="thanksgiving-special-ep-315", url=base + "thanksgiving-special-ep-315",
+                   title="Thanksgiving Special | EP #315", date="2026-11-25", number=315)
+    real = Episode(slug="thanksgiving-special-ep-316", url=base + "thanksgiving-special-ep-316",
+                   title="Thanksgiving Special | EP #316", date="2026-11-27", number=316)
+    unnumbered = Episode(slug="guest-chat", url=base + "guest-chat", title="Guest Chat",
+                         date="2026-11-25", number=None)
+    monkeypatch.setattr(feed, "fetch_listing", lambda page=1: [real, copy, jensen, unnumbered])
+    cli.main(["detect"])
+    eps = state.load_episodes()
+    # the listing is newest first, so the first of the pair seen is kept and the other skipped
+    assert eps["jensen-is-back-ep-315"]["status"] == "duplicate"
+    assert eps["jensen-is-back-ep-315"]["duplicate_of"] == "thanksgiving-special-ep-315"
+    assert eps["thanksgiving-special-ep-316"]["status"] == "new"   # different number and date
+    assert eps["guest-chat"]["status"] == "new"                    # no number: title+date only
+
+
+def test_run_skips_a_transcript_already_processed_under_another_page(sandbox, monkeypatch):
+    from types import SimpleNamespace
+    from pipeline import build, cli, config, extract, feed, state
+    html = (FIX / "episode.html").read_text()
+    url = "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/"
+    first = feed.parse_episode(html, url + "jensen-is-back-ep-315")
+    copy = feed.parse_episode(html, url + "thanksgiving-copy")        # same transcript text
+    monkeypatch.setattr(config, "MIN_SEGMENTS", 1)
+    state.save_episodes({"jensen-is-back-ep-315": {
+        "url": first.url, "status": "built", "date": "2026-11-25",
+        "transcript_sha": cli.transcript_fingerprint(first)}})
+    monkeypatch.setattr(feed, "fetch_episode", lambda u: copy)
+    monkeypatch.setattr(extract, "extract_ideas", lambda e: pytest.fail("must not call the scout"))
+    monkeypatch.setattr(build, "build_prototype", lambda *a: pytest.fail("must not build"))
+    assert cli.cmd_run(SimpleNamespace(episode_url=copy.url, max_ideas=0)) == 0
+    rec = state.load_episodes()["thanksgiving-copy"]
+    assert rec["status"] == "duplicate" and rec["duplicate_of"] == "jensen-is-back-ep-315"
+    assert json.loads((sandbox / "out" / "run.json").read_text()) == {"action": "state"}
+    assert cli.pending_slugs(state.load_episodes()) == []
+
+
 def test_select_ranks_filters_and_routes_upgrades():
     from pipeline.extract import score, select
     mk = lambda t, f, w, fi, n, rel=None: {"title": t, "feasibility": f, "wow": w, "fidelity": fi,
@@ -463,6 +508,21 @@ def test_upgrade_pick_prefers_queue_then_lowest(sandbox):
     assert pick_target()[0].name == "ep1-a"                 # queued ignores cooldown
     state.pop_upgrade("ep1-a")
     assert pick_target() is None                            # both on cooldown
+
+
+@pytest.mark.parametrize("new,fresh,stored,queued,ok", [
+    (8.2, 8.3, 8.35, True, False),    # Coffee Cup v4 (PR #37): published although lower
+    (7.75, 7.9, 8.05, True, False),   # Neutrino Phone v2 (PR #35): same
+    (8.3, 7.0, 8.35, True, False),    # a noisy 7.0 re-review (as before v3) no longer lowers the bar
+    (8.15, 7.8, 8.15, True, True),    # Coffee Cup v5: held steady against the published score
+    (8.55, 8.3, 8.35, False, False),  # routine pass, +0.2 over the bar: not enough
+    (8.65, 8.3, 8.35, False, True),   # routine pass, +0.3 over the bar
+    (8.65, 8.3, None, False, True),   # no published score: fresh re-review is the bar
+])
+def test_accept_upgrade_uses_higher_of_fresh_and_published(new, fresh, stored, queued, ok):
+    from pipeline.upgrade import accept_upgrade
+    assert accept_upgrade(True, new, fresh, stored, queued=queued) is ok
+    assert accept_upgrade(False, 9.9, fresh, stored, queued=queued) is False  # must pass review
 
 
 def test_verify_real_browser(tmp_path):

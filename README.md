@@ -14,7 +14,7 @@ upgrades the weakest published prototype.
 │ (cron) │   │ briefs + ideas   │   │   ▲                      │ fix ×2 │   │ merge = live │
 └────────┘   └──────────────────┘   │   └──────────────────────┘        │   └──────┬───────┘
                                     └───────────────────────────────────┘          ▼
- weekly: re-review → upgrade → keep only if the score went up → PR          gallery (Pages)
+ weekly: re-review → upgrade → keep only if it beats the score   → PR          gallery (Pages)
 ```
 
 - **Scout**: Claude Opus reads the whole transcript and writes up to two business briefs
@@ -31,8 +31,10 @@ upgrades the weakest published prototype.
   "done means" line pass or fail (the PR lists them). Below 7/10, any blocking issue or any
   failed line sends it back to the builder; after two fix rounds it stays a draft.
 - **Upgrades**: a newer episode that revisits a topic queues an update for that prototype;
-  otherwise the lowest-scoring one gets a turn. The upgrade is thrown away unless the fresh
-  review score beats the old one.
+  otherwise the lowest-scoring one gets a turn. The bar is the higher of the published score
+  and a fresh re-review of the current version (review scores of unchanged code vary by about a
+  point between runs). A routine upgrade must beat the bar by 0.3; a content update for a
+  revisited topic must at least match it. Otherwise the upgrade is thrown away.
 
 ## Setup (once, ~10 minutes)
 

@@ -477,11 +477,13 @@
     "updated": "2026-11-25T02:57:28+00:00",
     "prototypes": [
       "ep315-single-point-scanner",
-      "ep315-perplexity-staircase"
+      "ep315-perplexity-staircase",
+      "ep315-bot-honesty-scorecard",
+      "ep315-token-torrent"
     ],
     "briefs": [
       "ep315-head-only-inventory",
-      "ep315-bot-or-not-check"
+      "ep315-is-this-a-bot-test-line"
     ],
     "ideas": [
       {
@@ -541,16 +543,10 @@
     "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/thanksgiving-special-the-moments-that-almost-ended-us-and-why-we-re-grateful-ep-315",
     "attempts": 0,
     "found": "2026-11-25T02:31:58+00:00",
-    "status": "built",
+    "status": "duplicate",
     "updated": "2026-11-25T14:46:15+00:00",
-    "prototypes": [
-      "ep315-bot-honesty-scorecard",
-      "ep315-token-torrent"
-    ],
-    "briefs": [
-      "ep315-is-this-a-bot-test-line",
-      "ep315-handshake-ledger"
-    ],
+    "prototypes": [],
+    "briefs": [],
     "ideas": [
       {
         "title": "Token Torrent",
@@ -595,7 +591,9 @@
         "timestamp": "00:40:38"
       }
     ],
-    "summary": "A Thanksgiving-week news episode. It covers Jensen Huang's reinstatement at NVIDIA after 11 days, with talk of government pressure, handshake deals and no succession plan, and OpenAI publishing its pre-training perplexity chart, which the hosts read as either a safety cartel or a bragging chart. Other stories: a US push to keep data centers onshore, with a 20 MW cost threshold that Alex expects to spawn 19.9 MW sites; an AI-assisted Riemann proof and 'math is cooked'; GTA 6's $3.79B launch day against generative game-making; and a viral AI avatar passing a mirror test, which raises questions about disclosure and memory."
+    "summary": "A Thanksgiving-week news episode. It covers Jensen Huang's reinstatement at NVIDIA after 11 days, with talk of government pressure, handshake deals and no succession plan, and OpenAI publishing its pre-training perplexity chart, which the hosts read as either a safety cartel or a bragging chart. Other stories: a US push to keep data centers onshore, with a 20 MW cost threshold that Alex expects to spawn 19.9 MW sites; an AI-assisted Riemann proof and 'math is cooked'; GTA 6's $3.79B launch day against generative game-making; and a viral AI avatar passing a mirror test, which raises questions about disclosure and memory.",
+    "duplicate_of": "jensen-huang-is-back-inside-nvidia-s-1-trillion-comeback-after-11-days-out-ep-315",
+    "note": "same transcript as the Jensen Huang EP 315 page; outputs re-credited to it"
   },
   "steve-jurvetson-on-the-spacex-deal-that-almost-didn-t-happen-ep-314": {
     "title": "Steve Jurvetson on the SpaceX Deal That Almost Didn’t Happen | EP #314",

@@ -42,6 +42,11 @@ actually hold the stake or dump it immediately.
   with native radio buttons.
 
 ## Changelog
+### v2.1
+- Fixed: the 20% and 45% growth presets were labeled "Elon's bullish SpaceX case" and
+  "Chamath's 'orders of magnitude' bet". They are illustrative rates, not figures from the
+  episode, so they no longer carry a real person's name (standards rule 4). The rates and
+  the quoted pledge and birth-dividend figures are unchanged.
 ### v2
 - Fixed: the birth-year slider was a dead control that updated its own label but nothing
   else. It now drives real calendar-year labels throughout (e.g. "turns 65 in 2091"),

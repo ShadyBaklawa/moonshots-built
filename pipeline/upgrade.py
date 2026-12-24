@@ -14,8 +14,8 @@ from .review import review
 from .state import all_prototypes, load_queue, now, pop_upgrade, write_meta
 from .verify import verify
 
-ROUTINE_MARGIN = 0.3   # a routine upgrade must beat the fresh baseline by this much
-QUEUED_MARGIN = -0.2   # a content update (new episode revisits the topic) may hold steady
+ROUTINE_MARGIN = 0.3   # a routine upgrade must beat the bar (see accept_upgrade) by this much
+QUEUED_MARGIN = 0.0    # a content update (a new episode revisits the topic) must hold steady
 
 
 def _age_days(iso: str) -> float:
@@ -68,11 +68,12 @@ def upgrade(slug: str | None = None) -> dict | None:
         _restore(backup, proto)
         return {"slug": proto.name, "accepted": False, "reason": str(e)}
 
-    margin = QUEUED_MARGIN if queued else ROUTINE_MARGIN
-    accepted = rv["passed"] and rv["overall"] >= baseline + margin
+    accepted = accept_upgrade(rv["passed"], rv["overall"], baseline, meta.get("overall"),
+                              queued=bool(queued))
     result = {"slug": proto.name, "title": meta.get("title"), "accepted": accepted,
               "from_version": version, "to_version": version + 1,
-              "baseline": baseline, "overall": rv["overall"], "summary": rv["summary"],
+              "baseline": baseline, "published": meta.get("overall"),
+              "overall": rv["overall"], "summary": rv["summary"],
               "reasons": reasons, "acceptance": rv.get("acceptance", [])}
     if not accepted:
         print(f"[upgrade] rejected {proto.name}: {baseline} -> {rv['overall']} "
@@ -88,6 +89,20 @@ def upgrade(slug: str | None = None) -> dict | None:
     write_meta(proto, meta)
     pop_upgrade(proto.name)
     return result
+
+
+def accept_upgrade(passed: bool, new: float, fresh: float, stored: float | None, *,
+                   queued: bool) -> bool:
+    """Keep an upgrade only if it passed review and scores at least the bar plus the margin.
+
+    The bar is the higher of the fresh re-review of the current version and its published score:
+    reviews of unchanged code vary by about a point between runs (Coffee Cup Horizon v2 was
+    published at 8.35 and re-reviewed at 7.0), so a fresh baseline alone let lower-scoring
+    versions through (v4: 8.35 -> 8.2; Neutrino Phone v2: 8.05 -> 7.75).
+    """
+    bar = fresh if stored is None else max(fresh, float(stored))
+    margin = QUEUED_MARGIN if queued else ROUTINE_MARGIN
+    return bool(passed) and new >= bar + margin
 
 
 def _restore(backup: Path, proto: Path) -> None:
