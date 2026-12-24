@@ -8,8 +8,7 @@ the speed slider is set to.
 
 ## Origin
 
-On Moonshots ep 315 ("Thanksgiving Special: The Moments That Almost Ended Us (And Why We're
-Grateful)"), around 01:12:14, Dave Blundin says real-time avatars currently run at "about 100
+On Moonshots EP #315 ("Jensen Huang Is Back: Inside NVIDIA's $1 Trillion Comeback After 11 Days Out"), around 01:12:14, Dave Blundin says real-time avatars currently run at "about 100
 tokens per second" but expects that to jump "to a million tokens per second... within 18
 months for sure" — fast enough, he says, to write a full book series every second you speak.
 This prototype turns those two numbers into something you can feel by comparing them against
@@ -49,6 +48,10 @@ your own speaking time.
 - Side-by-side cost or energy comparison for generating a book's worth of tokens at each speed.
 
 ## Changelog
+### Episode credit fix
+- Fixed: credited to the right episode. podscripts listed this episode's transcript a second time
+  as "Thanksgiving Special ... EP #315"; it is from "Jensen Huang Is Back" (EP #315). Nothing else
+  changed.
 
 ### v1.1
 - Fixed the on-button stopwatch readout: it now updates live while recording and shows the

@@ -7,7 +7,7 @@ hand-off and sales pressure.
 
 ## Origin
 
-From Moonshots EP #315 ("Thanksgiving Special"), around 01:08:22. After a viral clip of an AI
+From Moonshots EP #315 ("Jensen Huang Is Back"), around 01:08:22. After a viral clip of an AI
 avatar recognizing itself in a mirror, Peter Diamandis raised the open questions of when an AI
 must say it is an AI, who owns what it remembers, and whether lifelike AI faces will be used to
 persuade or sell. This tool turns those four questions into something a small business owner can
@@ -52,6 +52,10 @@ actually run against their own agent.
   users flag missed or wrongly-caught lines to improve it.
 
 ## Changelog
+### Episode credit fix
+- Fixed: credited to the right episode. podscripts listed this episode's transcript a second time
+  as "Thanksgiving Special ... EP #315"; it is from "Jensen Huang Is Back" (EP #315). Nothing else
+  changed.
 
 ### v1
 - Initial release: business/channel probe-script generator (20 questions across 4 categories),
