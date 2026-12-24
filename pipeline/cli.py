@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -53,25 +54,41 @@ def _episode_key(title: str, date: str) -> tuple[str, str]:
     return (" ".join(title.split()).casefold(), date)
 
 
+def _episode_keys(title: str, date: str, number: int | None) -> list[tuple]:
+    """Keys under which two listing entries count as the same episode: same title and date, or
+    same episode number and date (podscripts listed EP 315 under two different titles)."""
+    keys = [_episode_key(title, date)]
+    if number is not None and date:
+        keys.append(("#", number, date))
+    return keys
+
+
+def transcript_fingerprint(ep) -> str:
+    """Short hash of the transcript text, to spot one transcript served under two pages."""
+    text = " ".join(" ".join(t.split()).casefold() for _, t in ep.segments)
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
 def cmd_detect(_args) -> int:
     from .feed import fetch_listing
 
     listing = fetch_listing()
     eps = state.load_episodes()
     first_run = not eps
-    seen = {_episode_key(r.get("title", ""), r.get("date", "")): s for s, r in eps.items()
-            if r.get("status") != "duplicate"}
+    seen = {k: s for s, r in eps.items() if r.get("status") != "duplicate"
+            for k in _episode_keys(r.get("title", ""), r.get("date", ""), r.get("number"))}
     for i, e in enumerate(listing):  # listing is newest first
         if e.slug in eps:
             continue
         rec = {"title": e.title, "date": e.date, "number": e.number, "url": e.url,
                "attempts": 0, "found": state.now()}
-        key = _episode_key(e.title, e.date)
-        if key in seen:  # podscripts sometimes lists one episode twice ("...-2" slug)
-            rec.update(status="duplicate", duplicate_of=seen[key])
+        keys = _episode_keys(e.title, e.date, e.number)
+        twin = next((seen[k] for k in keys if k in seen), None)
+        if twin:  # podscripts sometimes lists one episode twice ("...-2" slug, or a new title)
+            rec.update(status="duplicate", duplicate_of=twin)
         else:
             rec["status"] = "skipped" if first_run and i >= config.BOOTSTRAP_LATEST else "new"
-            seen[key] = e.slug
+            seen.update({k: e.slug for k in keys})
         eps[e.slug] = rec
     state.save_episodes(eps)
     todo = pending_slugs(eps)
@@ -182,8 +199,19 @@ def cmd_run(args) -> int:
         _write_out("run.json", {"action": "state"})
         return 0
 
+    sha = transcript_fingerprint(ep)
+    twin = next((s for s, r in state.load_episodes().items()
+                 if s != slug and r.get("transcript_sha") == sha and r.get("status") != "duplicate"),
+                None)
+    if twin:  # same transcript under another page/title (EP 315 was built twice on 2026-11-25)
+        state.update_episode(slug, status="duplicate", duplicate_of=twin, transcript_sha=sha,
+                             note="same transcript as an episode already processed")
+        print(f"{slug}: same transcript as {twin} -> duplicate, skipped")
+        _write_out("run.json", {"action": "state"})
+        return 0
+
     state.update_episode(slug, status="processing", title=ep.title, date=ep.date,
-                         number=ep.number)
+                         number=ep.number, transcript_sha=sha)
     try:
         data = extract_ideas(ep)
     except Exception as e:  # noqa: BLE001
