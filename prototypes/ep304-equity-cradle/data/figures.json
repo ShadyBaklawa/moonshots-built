@@ -28,15 +28,15 @@
     },
     {
       "id": "bullish",
-      "label": "Elon's bullish SpaceX case",
-      "rate": 0.20,
-      "note": "illustrative scenario floated on the episode, not a forecast"
+      "label": "Bullish scenario (illustrative)",
+      "rate": 0.2,
+      "note": "illustrative rate, not a figure from the episode and not a forecast"
     },
     {
       "id": "moonshot",
-      "label": "Chamath's \"orders of magnitude\" bet",
+      "label": "Moonshot scenario (illustrative)",
       "rate": 0.45,
-      "note": "speculative framing from the episode — definitely not financial advice"
+      "note": "illustrative rate, not a figure from the episode — definitely not financial advice"
     }
   ]
 }
