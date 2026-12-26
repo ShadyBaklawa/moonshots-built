@@ -1,0 +1,64 @@
+{
+  "title": "Phantom Click Audit",
+  "one_liner": "Audits small brands' paid search and social ad accounts for agent and bot clicks, then reclaims or blocks wasted spend.",
+  "timestamp": "01:25:05",
+  "speaker": "Emad Mostaque",
+  "context": "Emad argues that companies pour money into the big ad platforms without knowing their ROI. AI agents now click high-paying ads themselves, he says, and the hosts call this a new generation of ad fraud.",
+  "customer": "Direct-to-consumer e-commerce brands and lead-gen local services (e.g. home-improvement contractors) spending roughly $5k–$100k a month on search and social ads (estimate)",
+  "problem": "They can't tell whether clicks come from people or automated agents, so budgets leak into clicks that never convert. Platform dashboards don't separate this out.",
+  "revenue_model": "One-off audit at $1,500–$3,000, then a monthly monitoring retainer around $400–$900, or a share of documented recovered spend (estimate)",
+  "why_now": "The episode says AI agents are already seen clicking high-CPM ads and that ad spend has grown 15–20% a year with little ROI insight. Agent traffic makes the old fraud filters less reliable.",
+  "first_steps": [
+    "Pull your own or a friend's ad account export and build a spreadsheet that flags placements, regions and hours where clicks are high and conversions zero",
+    "Offer five small brands a free 'wasted-click snapshot' from their CSV export",
+    "Write a sample report with exclusion lists and a refund-claim template, then quote the monthly retainer"
+  ],
+  "cost_to_start": "About 2 weeks and near $0 for a first CSV-based audit; later analytics tooling under $100 a month (estimate)",
+  "competition": "Click-fraud protection SaaS tools and agency PPC audits exist. Few focus on agent traffic for small accounts.",
+  "risks": "Hard to prove a click came from an agent rather than a bored human. Platforms may roll out their own agent filtering. Refunds from platforms are uncertain, so ROI claims must stay modest.",
+  "money": 3,
+  "ease": 4,
+  "speed": 4,
+  "evidence": 4,
+  "tool": {
+    "title": "Click Leak Sheet",
+    "one_liner": "Paste an ad campaign export and see which placements, hours and regions burn money without converting.",
+    "demo": "The customer pastes or uploads a CSV export with columns such as campaign, placement, region, hour, clicks, cost and conversions. The page groups the rows, flags segments where clicks are high and conversions zero or the click-through rate is abnormally high, and adds up the suspect spend. It outputs an exclusion list ready to copy and a one-page summary.",
+    "data_plan": "Customer's own CSV export, parsed in the browser with nothing uploaded. A bundled sample CSV, labelled as simulated, powers example mode.",
+    "feasibility": 5,
+    "acceptance": [
+      "Loading the sample CSV shows a table of segments sorted by suspect spend, with a total suspect dollar figure at the top",
+      "Rows with clicks but zero conversions above a user-set threshold are highlighted, with the rule that flagged them shown",
+      "Clicking 'Copy exclusion list' copies the flagged placements or regions as plain text, one per line",
+      "The sample data is visibly labelled 'Simulated example' and a pasted CSV replaces it fully",
+      "A CSV with missing or renamed columns shows a column-mapping step instead of failing silently"
+    ]
+  },
+  "figures": [
+    {
+      "value": "$220 billion",
+      "meaning": "Advertising revenue Emad attributed to each of the two biggest ad platforms",
+      "timestamp": "01:24:16",
+      "said": "with $220 billion of revenue each in that capture area",
+      "verified": true
+    },
+    {
+      "value": "15% a year, 20% a year",
+      "meaning": "Emad's description of how fast spend on the big ad platforms has grown",
+      "timestamp": "01:25:05",
+      "said": "spend has gone up like 15% a year, 20% a year",
+      "verified": true
+    }
+  ],
+  "score": 3.65,
+  "slug": "ep323-phantom-click-audit",
+  "episode": {
+    "slug": "2027-predictions-ai-cracks-physics-quantum-computing-is-cooked-and-bitcoin-hits-200k-ep-323",
+    "title": "2027 Predictions: AI Cracks Physics, Quantum Computing Is Cooked, and Bitcoin Hits $200K | EP #323",
+    "number": 323,
+    "date": "2026-12-24",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/2027-predictions-ai-cracks-physics-quantum-computing-is-cooked-and-bitcoin-hits-200k-ep-323"
+  },
+  "tool_slug": null,
+  "created": "2026-12-24T17:22:47+00:00"
+}
