@@ -23,9 +23,9 @@ USER_AGENT = _env("USER_AGENT", "Mozilla/5.0 (compatible; moonshots-built/1.0; +
 
 # Model / agent
 CLAUDE_BIN = _env("CLAUDE_BIN", "claude")
-MODEL = _env("MODEL", "claude-sonnet-5")
+MODEL = _env("MODEL", "claude-sonnet-5-6")
 REVIEW_MODEL = _env("REVIEW_MODEL", MODEL)
-SCOUT_MODEL = _env("SCOUT_MODEL", "claude-opus-5-5")  # reads the transcript, writes the briefs
+SCOUT_MODEL = _env("SCOUT_MODEL", "claude-opus-5-6")  # reads the transcript, writes the briefs
 BUILD_MAX_TURNS = int(_env("BUILD_MAX_TURNS", "90"))
 REVIEW_MAX_TURNS = int(_env("REVIEW_MAX_TURNS", "25"))
 AGENT_TIMEOUT_S = int(_env("AGENT_TIMEOUT_S", "2700"))  # 45 min per agent call
