@@ -842,15 +842,12 @@
     "date": "2026-11-17",
     "number": null,
     "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/how-figure-ai-is-outcompeting-china-and-tesla-in-robotics-robotic-deep-dive-w-brett-adcock-2",
-    "status": "built",
+    "status": "duplicate",
     "attempts": 0,
     "found": "2026-11-17T02:57:10+00:00",
     "updated": "2026-11-17T13:37:23+00:00",
     "prototypes": [],
-    "briefs": [
-      "2026-11-17-demo-forensics-desk",
-      "2026-11-17-twelve-benches-talent"
-    ],
+    "briefs": [],
     "ideas": [
       {
         "title": "Sped-Up or Real?",
@@ -895,7 +892,9 @@
         "timestamp": "00:53:52"
       }
     ],
-    "summary": "Brett Adcock walks Peter and Dave through Figure's campus, where robots now outnumber staff. He covers Helix 3's 'baby AGI' home demos, a 100x compute deal, a Figure 4 hand he calls an 'iPhone moment', a $300–$500/month home lease, 40,000 units a year of factory capacity, and a path to 20 billion humanoids. He dismisses Chinese robot demos as open-loop dancing, sped-up or teleoperated, and says compute and memory ran out worldwide in September 2026. He also discusses robot insurance, which he says doesn't exist yet, plus safety, hiring and his voice-AI company Hark."
+    "summary": "Brett Adcock walks Peter and Dave through Figure's campus, where robots now outnumber staff. He covers Helix 3's 'baby AGI' home demos, a 100x compute deal, a Figure 4 hand he calls an 'iPhone moment', a $300–$500/month home lease, 40,000 units a year of factory capacity, and a path to 20 billion humanoids. He dismisses Chinese robot demos as open-loop dancing, sped-up or teleoperated, and says compute and memory ran out worldwide in September 2026. He also discusses robot insurance, which he says doesn't exist yet, plus safety, hiring and his voice-AI company Hark.",
+    "duplicate_of": "how-figure-ai-is-outcompeting-china-and-tesla-in-robotics-robotic-deep-dive-w-brett-adcock",
+    "note": "same episode listed twice by podscripts (slug ending -2); briefs removed"
   },
   "jensen-s-departure-nvidia-s-succession-plan-ai-doomer-response-and-demis-talks-rsi-moonshots-311-recorded-live": {
     "title": "Jensen’s Departure, NVIDIA’s succession plan, AI doomer response, and Demis talks RSI | MOONSHOTS #311 (recorded live)",

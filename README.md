@@ -71,8 +71,8 @@ bigger` on any prototype PR (see `.github/workflows/claude.yml`).
 
 | Variable | Default | What it does |
 | --- | --- | --- |
-| `SCOUT_MODEL` | `claude-opus-5-5` | Model that reads the transcript and writes the briefs |
-| `MODEL` | `claude-sonnet-5` | Model for builder and reviewer |
+| `SCOUT_MODEL` | `claude-opus-5-6` | Model that reads the transcript and writes the briefs |
+| `MODEL` | `claude-sonnet-5-6` | Model for builder and reviewer |
 | `MAX_BRIEFS` | `2` | Business briefs published per episode |
 | `MAX_TOOLS` | `1` | Working tools built for the best briefs |
 | `MAX_IDEAS` | `1` | Fun demos built per episode |
