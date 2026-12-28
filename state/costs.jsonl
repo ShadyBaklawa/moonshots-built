@@ -209,3 +209,12 @@
 {"at": "2026-12-24T17:19:26+00:00", "label": "extract:2027-predictions-ai-cracks-physics-quantum-computing-is-cooked-and-bitcoin-hits-200k-ep-323", "est_cost_usd": 0.6295, "turns": 2, "subtype": "success"}
 {"at": "2026-12-24T17:22:40+00:00", "label": "build:ep323-restore-clock", "est_cost_usd": 0.5526, "turns": 25, "subtype": "success"}
 {"at": "2026-12-24T17:22:47+00:00", "label": "build:ep323-horsepower-dyno", "est_cost_usd": 0.0, "turns": 1, "subtype": "success"}
+{"at": "2026-12-28T19:08:31+00:00", "label": "extract:holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324", "est_cost_usd": 0.3504, "turns": 2, "subtype": "success"}
+{"at": "2026-12-28T19:13:17+00:00", "label": "build:ep324-morning-triage-sheet", "est_cost_usd": 0.7594, "turns": 38, "subtype": "success"}
+{"at": "2026-12-28T19:14:23+00:00", "label": "review:ep324-morning-triage-sheet", "est_cost_usd": 0.2472, "turns": 12, "subtype": "success"}
+{"at": "2026-12-28T19:18:44+00:00", "label": "build:ep324-morning-triage-sheet:fix1", "est_cost_usd": 0.871, "turns": 50, "subtype": "success"}
+{"at": "2026-12-28T19:19:52+00:00", "label": "review:ep324-morning-triage-sheet", "est_cost_usd": 0.2302, "turns": 12, "subtype": "success"}
+{"at": "2026-12-28T19:24:20+00:00", "label": "build:ep324-eighty-pill-puzzle", "est_cost_usd": 0.7306, "turns": 29, "subtype": "success"}
+{"at": "2026-12-28T19:25:32+00:00", "label": "review:ep324-eighty-pill-puzzle", "est_cost_usd": 0.2297, "turns": 12, "subtype": "success"}
+{"at": "2026-12-28T19:28:52+00:00", "label": "build:ep324-eighty-pill-puzzle:fix1", "est_cost_usd": 0.7511, "turns": 74, "subtype": "success"}
+{"at": "2026-12-28T19:29:57+00:00", "label": "review:ep324-eighty-pill-puzzle", "est_cost_usd": 0.229, "turns": 11, "subtype": "success"}

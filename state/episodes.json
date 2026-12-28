@@ -1,4 +1,73 @@
 {
+  "holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324": {
+    "title": "Holiday Special: Answering the Hardest Questions We've Ever Asked | EP #324",
+    "date": "2026-12-28",
+    "number": 324,
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324",
+    "attempts": 0,
+    "found": "2026-12-28T19:05:56+00:00",
+    "status": "built",
+    "transcript_sha": "4cb1d7d5e28d6aef",
+    "updated": "2026-12-28T19:29:57+00:00",
+    "prototypes": [
+      "ep324-morning-triage-sheet",
+      "ep324-eighty-pill-puzzle"
+    ],
+    "briefs": [
+      "ep324-overnight-findings-desk",
+      "ep324-coordination-tax-audit"
+    ],
+    "ideas": [
+      {
+        "title": "Eighty-Pill Puzzle",
+        "score": 4.55,
+        "timestamp": "01:37:13"
+      },
+      {
+        "title": "Penny on the Seabed",
+        "score": 4.3,
+        "timestamp": "01:58:27"
+      },
+      {
+        "title": "One Mile of Light",
+        "score": 4.2,
+        "timestamp": "01:23:47"
+      },
+      {
+        "title": "Cliff or Foothill",
+        "score": 4.2,
+        "timestamp": "00:05:33"
+      },
+      {
+        "title": "Beach or Build",
+        "score": 4.1,
+        "timestamp": "02:01:04"
+      }
+    ],
+    "opportunities": [
+      {
+        "title": "Overnight Findings Desk",
+        "score": 3.9,
+        "timestamp": "00:29:24"
+      },
+      {
+        "title": "Coordination Tax Audit",
+        "score": 3.6,
+        "timestamp": "01:17:04"
+      },
+      {
+        "title": "Lab Door Scouting",
+        "score": 3.25,
+        "timestamp": "00:34:03"
+      },
+      {
+        "title": "Bounty Blueprint Bench",
+        "score": 2.75,
+        "timestamp": "01:44:36"
+      }
+    ],
+    "summary": "In this holiday special, each host takes a turn in the hot seat, covering cryopreservation, the limits of computing, UAPs, venture capital in an age of fast obsolescence, AI alignment and Europe's slowdown. The most practical threads are the flood of AI output nobody has time to understand, the cost of coordination inside big companies, and physics labs that founders and investors ignore. It closes with a long riff on which prizes become worth running as AI gets far cheaper."
+  },
   "2027-predictions-ai-cracks-physics-quantum-computing-is-cooked-and-bitcoin-hits-200k-ep-323": {
     "title": "2027 Predictions: AI Cracks Physics, Quantum Computing Is Cooked, and Bitcoin Hits $200K | EP #323",
     "date": "2026-12-24",
