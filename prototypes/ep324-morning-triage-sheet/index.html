@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://api.anthropic.com; base-uri 'none'; form-action 'none'">
+  <title>Morning Triage Sheet: rank last night's agent findings</title>
+  <meta name="description" content="Paste your agents' overnight findings and get a ranked reading queue that fits the time you have.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='2' fill='%23fffdf6' stroke='%23182436' stroke-width='2'/%3E%3Cpath d='M9 10h14M9 14h14' stroke='%23182436' stroke-width='2'/%3E%3Cpath d='M3 20h26' stroke='%23c2362b' stroke-width='3' stroke-dasharray='4 2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="mast">
+    <h1>Morning Triage Sheet</h1>
+    <p>For R&amp;D and product leads whose agents work overnight: paste the findings, say how long you have, and get what to read first and what each one still lacks.</p>
+  </header>
+
+  <main>
+    <section class="intray" aria-labelledby="intray-h">
+      <h2 id="intray-h">1. Last night's findings</h2>
+      <label for="paste">Paste them here, with a blank line between findings.</label>
+      <textarea id="paste" spellcheck="false" placeholder="Finding one…&#10;Source: …&#10;&#10;Finding two…"></textarea>
+      <div class="row">
+        <button type="button" id="clear" class="primary">Clear and paste mine</button>
+        <button type="button" id="example">Load fictional example</button>
+        <button type="button" id="show">Show example and settings</button>
+      </div>
+      <p id="undo" class="undo" role="status" hidden>Text and marks replaced. <button type="button" id="undo-btn">Undo</button></p>
+      <p class="fine privacy">Your text stays in this page and is gone on reload. It leaves your browser only if you add an AI key and ask for a draft.</p>
+
+      <label for="matters">What matters this week (optional)</label>
+      <input id="matters" type="text" placeholder="e.g. checkout, billing" autocomplete="off">
+      <p class="fine">Commas between. A mention adds +50 to rank, not to score.</p>
+
+      <details class="opt">
+        <summary>How scoring and timing work</summary>
+        <p>Each finding gets 25 points for each of: a <b>number</b> (digits), a <b>source</b> (link, file, log, “Source:” line), a <b>test</b> (says how it was checked) and a <b>next action</b>. These are simple text rules and they can be wrong. Tap any check on a card to correct it.</p>
+        <p>Near-identical findings are grouped by shared words. The best-supported copy is ranked. Ties go to the shorter read. Pinned findings come first. The rest are ordered by score, plus 50 for a mention of something that matters this week.</p>
+        <label for="decide">Minutes to think about each finding, on top of reading it (illustrative, set your own)</label>
+        <input id="decide" type="number" min="0" max="60" step="0.5" value="2" inputmode="decimal">
+        <p class="fine">Reading speed assumed: 200 words a minute (illustrative). This is time for a first pass, not for fully understanding a finding.</p>
+      </details>
+
+      <details class="opt">
+        <summary>Optional: plain-language drafts with your AI key</summary>
+        <label for="key">Anthropic API key</label>
+        <input id="key" type="password" autocomplete="off" placeholder="sk-ant-…">
+        <label class="check"><input id="remember" type="checkbox"> Remember the key in this browser</label>
+        <label for="model">Model</label>
+        <input id="model" type="text" value="claude-sonnet-5-5" autocomplete="off">
+        <p class="fine">With a key, each card gets a “Draft in plain language” button. Pressing it sends that one finding to api.anthropic.com, billed to your account. Check your own confidentiality rules first. Drafts can be wrong.</p>
+      </details>
+    </section>
+
+    <section class="sheet" aria-labelledby="sheet-h">
+      <div class="budget">
+        <h2 id="sheet-h">2. Reading queue</h2>
+        <div class="dial">
+          <label for="minutes">Minutes I have</label>
+          <input id="range" type="range" min="0" max="90" step="1" value="5" aria-label="Minutes I have to read">
+          <input id="minutes" type="number" min="0" max="600" value="5" inputmode="numeric">
+        </div>
+        <p id="summary" role="status"></p>
+      </div>
+      <p id="banner" class="banner" hidden></p>
+      <p class="truth"><strong>Scores measure how well a finding is supported on paper, not whether it is true.</strong> Open sources before you act.</p>
+      <div id="queue"></div>
+    </section>
+
+    <section class="brief" aria-labelledby="brief-h">
+      <h2 id="brief-h">3. Take it with you</h2>
+      <div class="tabs" role="group" aria-label="Choose what to copy">
+        <button type="button" data-tab="brief" aria-pressed="true">Morning brief</button>
+        <button type="button" data-tab="back" aria-pressed="false">Send back to agents</button>
+        <button type="button" data-tab="format" aria-pressed="false">Format for tonight</button>
+      </div>
+      <p id="tab-note" class="fine"></p>
+      <textarea id="out" readonly aria-label="Text to copy"></textarea>
+      <div class="row">
+        <button type="button" id="copy" class="primary">Copy</button>
+        <span id="copied" role="status"></span>
+      </div>
+      <p class="fine">Rules cannot tell whether a finding matters or holds up. Someone who knows the field still has to do that. The idea behind this sheet, an “Overnight Findings Desk” (a concept, not a live service), is a person who checks and explains the top items for your team each morning.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>As stated on the podcast: Dave says their agents return 10 to 100 insights a night, and that understanding any one of them takes about a full day.</p>
+    <p>Inspired by Moonshots <a href="https://podscripts.co/podcasts/moonshots-with-peter-diamandis/holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324" rel="noopener" target="_blank">EP #324</a>, around 00:29:24. Fan-made prototype, not affiliated with the show.</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "title": "Overnight Findings Desk",
+  "one_liner": "Turns a team's nightly pile of AI agent findings into a short, checked, plain-language decision brief.",
+  "timestamp": "00:29:24",
+  "speaker": "Dave",
+  "context": "Dave says their agents now return more insights each night than anyone can absorb, that unsorted agents run down rabbit holes, and that translating AI ideas for humans is an emerging job.",
+  "customer": "Heads of R&D or product at 10–100 person software, materials and engineering startups that already run research or coding agents overnight",
+  "problem": "Agents produce far more findings than the team can read, so good ones are missed and weak ones waste senior people's time. Nobody owns sorting, checking and explaining them.",
+  "revenue_model": "Monthly retainer of about $1,500–$4,000 per team for a weekly or daily brief, plus a one-off setup fee of about $1,000 (estimates)",
+  "why_now": "Dave says this changed within the last two months: excitement turned into the start of overwhelm once agents began returning large batches of findings every night.",
+  "first_steps": [
+    "Ask five founders or R&D leads who run agents to share one night's raw output and tell you what they actually read.",
+    "Turn one of those outputs into a one-page brief: top three findings, why each matters, how it was checked and what to do next.",
+    "Offer the two most interested teams a paid two-week trial, and track how many findings led to a decision."
+  ],
+  "cost_to_start": "About one to two weeks of part-time work and under $200 in AI usage (estimate)",
+  "competition": "General AI summarizers, in-house analysts and research consultancies probably cover parts of this. A human-checked triage service for agent output looks less common, but this is not checked.",
+  "risks": "Teams may simply ask another AI to summarize. Judging technical findings needs domain knowledge, so start in one field you know. Clients may refuse to share confidential output, and a missed or wrong finding damages trust quickly.",
+  "money": 3,
+  "ease": 4,
+  "speed": 4,
+  "evidence": 5,
+  "tool": {
+    "title": "Morning Triage Sheet",
+    "one_liner": "Paste last night's agent findings and get a ranked reading queue that fits the time you have.",
+    "demo": "The customer pastes raw agent findings and enters how many minutes they have to read. The page splits the text into separate findings, groups near-duplicates, and scores each one on whether it states a number, a source, a test and a next action. It returns a ranked queue that fits the time available, a list of what each finding still needs, and a brief template to copy. With the visitor's own AI key, it also drafts a plain-language explanation of each finding.",
+    "data_plan": "The customer's own pasted text, processed in the browser with visible rule-based scoring. A bundled fictional set of findings powers example mode. Text is sent to an AI provider only if the visitor pastes a key and asks for a draft.",
+    "feasibility": 4,
+    "acceptance": [
+      "Pasting several findings separated by blank lines produces one card per finding, each with a score and the reasons behind it.",
+      "Changing the available reading minutes changes which findings sit above the 'read today' line.",
+      "Pasting two nearly identical findings groups them together as a likely duplicate.",
+      "With no API key, example mode fills the queue and the brief, and labels the findings as fictional examples.",
+      "The page states that scores measure how well a finding is supported on paper, not whether it is true."
+    ]
+  },
+  "figures": [
+    {
+      "value": "10 to 100",
+      "meaning": "insights Dave says their agents return each night",
+      "timestamp": "00:28:33",
+      "said": "coming back with 10 to 100 brilliant insights a night",
+      "verified": true
+    },
+    {
+      "value": "about a full day",
+      "meaning": "time Dave says it takes to understand any one of those insights",
+      "timestamp": "00:28:33",
+      "said": "it takes about a full day to understand",
+      "verified": true
+    }
+  ],
+  "score": 3.9,
+  "slug": "ep324-overnight-findings-desk",
+  "episode": {
+    "slug": "holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324",
+    "title": "Holiday Special: Answering the Hardest Questions We've Ever Asked | EP #324",
+    "number": 324,
+    "date": "2026-12-28",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324"
+  },
+  "tool_slug": "ep324-morning-triage-sheet",
+  "created": "2026-12-28T19:29:57+00:00"
+}

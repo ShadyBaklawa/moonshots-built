@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Eighty-Pill Puzzle: which capsules actually work?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-40 16 16)'%3E%3Crect x='3' y='10' width='26' height='12' rx='6' fill='%23e8dcc0'/%3E%3Cpath d='M16 10H9a6 6 0 0 0 0 12h7z' fill='%23c4512d'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <p class="brand"><span class="logo" aria-hidden="true"></span>Eighty-Pill Puzzle</p>
+  <h1>80 capsules. One person. <em>Which ones work?</em></h1>
+  <p class="lede">Switch capsules on or off, advance a month, watch what changes. A handful help. Some only flatter the blood test.</p>
+  <p class="disclaimer"><strong>All capsules and effects are fictional.</strong> This is a puzzle about testing, not health advice.</p>
+</header>
+
+<main>
+  <aside class="readouts" aria-label="Simulated person">
+    <div class="patient">
+      <h2 id="personName">Simulated person</h2>
+      <span class="tag">Simulated data</span>
+    </div>
+    <p class="monthline" id="monthLine" aria-live="polite"></p>
+
+    <div class="charts">
+    <figure class="chart">
+      <figcaption><span><b>Blood marker</b> <small>noisy, easy to measure</small></span><output id="markerNow"></output></figcaption>
+      <div id="markerChart" class="plot marker"></div>
+    </figure>
+    <figure class="chart">
+      <figcaption><span><b>Function test</b> <small>what you care about, with some wobble</small></span><output id="funcNow"></output></figcaption>
+      <div id="funcChart" class="plot func"></div>
+    </figure>
+    </div>
+    <p class="chartkey">▲ marks a month where the capsules changed. Tap a chart to look back.</p>
+
+    <div class="row">
+      <button type="button" class="primary" id="advance">Advance 1 month</button>
+      <button type="button" id="newPerson">New person</button>
+    </div>
+  </aside>
+
+  <section class="cabinet" aria-label="Capsule cabinet">
+    <div class="tools">
+      <div class="modes" role="group" aria-label="What tapping a capsule does">
+        <span>Tap to</span>
+        <button type="button" id="modeTake" aria-pressed="true">switch on/off</button>
+        <button type="button" id="modeFlag" aria-pressed="false">★ flag as helper</button>
+      </div>
+      <div class="bulk">
+        <button type="button" id="allOn">Take all</button>
+        <button type="button" id="allOff">Stop all</button>
+        <button type="button" id="halfOn">Random half</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </div>
+
+    <div class="log" id="log" role="group" aria-label="Month log">
+      <div class="lognav">
+        <button type="button" id="logPrev" aria-label="Look back one month">‹</button>
+        <p id="logText" aria-live="polite"></p>
+        <button type="button" id="logNext" aria-label="Look forward one month">›</button>
+      </div>
+      <div class="logacts" id="logActs" hidden>
+        <button type="button" id="logUse">Use this set next month</button>
+        <button type="button" id="logClose">Close look-back</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="inspector" id="inspector" aria-live="polite">Tap a capsule. Filled means the person is taking it.</p>
+
+    <div class="revealbar">
+      <button type="button" class="primary" id="reveal">Reveal the hidden answers</button>
+      <span>Flag your suspects first.</span>
+    </div>
+    <div class="score" id="score" hidden tabindex="-1"></div>
+  </section>
+</main>
+
+<section class="methods" aria-labelledby="methodsTitle">
+  <h2 id="methodsTitle">Or hand it to a method</h2>
+  <p>Each starts fresh on the same simulated person, judges only by the function test, one reading a month, and ignores the blood marker.</p>
+  <div class="cards">
+    <article data-method="all">
+      <h3>Take everything</h3>
+      <p>One baseline month, then all 80 together for five.</p>
+      <button type="button" data-run="all">Run it</button>
+      <div class="result" aria-live="polite"></div>
+    </article>
+    <article data-method="one">
+      <h3>One at a time</h3>
+      <p>Stop all for 3 months. Add one capsule a month. Keep it only if the function test jumps. It can credit a pair that only works together just by a lucky wobble, because each half is removed before the other is tried.</p>
+      <button type="button" data-run="one">Run it</button>
+      <div class="result" aria-live="polite"></div>
+    </article>
+    <article data-method="groups">
+      <h3>Split into random groups</h3>
+      <p>48 months, each with a fresh random 40 switched on. Then look for capsules whose months go better.</p>
+      <button type="button" data-run="groups">Run it</button>
+      <div class="result" aria-live="polite"></div>
+    </article>
+  </div>
+  <div class="crowd">
+    <button type="button" id="crowd">Average over 100 simulated people</button>
+    <div id="crowdOut" aria-live="polite"></div>
+    <p class="fine">One person can be a lucky or unlucky draw. These results depend on the invented effects, noise and decision rules in this toy, so they are not evidence about any real testing method.</p>
+  </div>
+</section>
+
+<section class="source" aria-labelledby="sourceTitle">
+  <h2 id="sourceTitle">Where the puzzle comes from</h2>
+  <dl>
+    <div><dt>80</dt><dd>different supplements or meds combined that Peter says they take <span class="tag">as stated on the podcast</span></dd></div>
+    <div><dt>once a month</dt><dd>roughly how often Peter says they get blood tests when optimizing <span class="tag">as stated on the podcast</span></dd></div>
+  </dl>
+  <p>On the show, Salim asks how anyone would know which interventions are doing the work. Peter admits not knowing, and suggests the proper way is to stop everything and add things back one at a time. This puzzle lets you try that. The capsules here are invented, and the simulated person is not Peter or anyone else.</p>
+</section>
+
+<footer>
+  Inspired by <a href="https://podscripts.co/podcasts/moonshots-with-peter-diamandis/holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324" target="_blank" rel="noopener">Moonshots EP #324</a>, around 01:37:13. Fan-made prototype, not affiliated with the show.
+</footer>
+
+<div class="dock" id="dock">
+  <p><span>Marker <b id="dockMarker"></b></span><span>Function <b id="dockFunc"></b></span><small id="dockMonth"></small></p>
+  <button type="button" class="primary" id="dockAdvance">Next month</button>
+</div>
+
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
