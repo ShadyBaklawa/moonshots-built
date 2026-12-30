@@ -1,0 +1,64 @@
+{
+  "title": "Coordination Tax Audit",
+  "one_liner": "Measures what a company spends on meetings, approvals and status updates, then automates or removes the worst of it.",
+  "timestamp": "01:17:04",
+  "speaker": "Salim",
+  "context": "Salim cites a recent study finding that most of a typical big company's cost goes to coordination and overhead rather than delivery, and says AI is well suited to cutting it.",
+  "customer": "COOs and managing directors of 50–300 person professional services, logistics and manufacturing firms",
+  "problem": "Leaders sense that work stalls in meetings, approvals and status reports, but cannot see what that costs or which part to fix first.",
+  "revenue_model": "Fixed-fee three-week audit at about $5,000–$9,000, then an optional monthly fee of about $1,500 to automate the top fixes (estimates)",
+  "why_now": "Salim argues AI is especially good at coordination, and says a pilot with medium-sized companies has just finished with strong results.",
+  "first_steps": [
+    "Map one real approval at a company you know, from request to sign-off, noting every handoff and the waiting time between them.",
+    "Ask three operations leaders for one team's calendar export and price its recurring meetings for free.",
+    "Turn the best result into a two-page sample audit and offer a paid version to ten similar firms."
+  ],
+  "cost_to_start": "About two weeks and under $300 for simple tools and outreach (estimate)",
+  "competition": "Management consultants, process-mining software and meeting analytics tools exist. Most probably target larger companies or cover only one part of the problem.",
+  "risks": "The study is not named, so its split should not be used as a sales claim until the source is found. It also describes big companies, not mid-size ones. Staff may see the audit as a headcount exercise, and Salim warns that companies resist disruptive change by default.",
+  "money": 4,
+  "ease": 3,
+  "speed": 3,
+  "evidence": 4,
+  "tool": {
+    "title": "Coordination Tax Meter",
+    "one_liner": "Load a calendar export and approval steps to see what coordination costs and what to fix first.",
+    "demo": "The customer loads a calendar file or types in recurring meetings, then adds approval chains with handling and waiting times. The page works out yearly hours and cost, and shows each approval as a timeline of work versus waiting. It returns a ranked fix list, such as shorten, merge, replace with a written update or drop an approver, with the saving for each and a printable one-page summary.",
+    "data_plan": "The customer's own calendar file and typed inputs, processed only in the browser. The coordination share mentioned in the episode appears only as a clearly labeled, unsourced reference point.",
+    "feasibility": 4,
+    "acceptance": [
+      "Adding a recurring meeting with attendees, length and hourly cost updates the yearly hours and cost totals.",
+      "Loading a calendar (.ics) file lists its meetings in an editable table, and a sample file is available to try.",
+      "Adding an approval step with waiting time lengthens the timeline and shows waiting separately from working time.",
+      "Switching a suggested fix on or off changes the projected yearly saving.",
+      "The episode's percentage is labeled as a study cited on the podcast without a named source."
+    ]
+  },
+  "figures": [
+    {
+      "value": "74%",
+      "meaning": "share of a typical big company's cost that goes to coordination and overhead management, per an unnamed study Salim cites",
+      "timestamp": "01:17:04",
+      "said": "overhead management costs are 74% of the cost",
+      "verified": true
+    },
+    {
+      "value": "26%",
+      "meaning": "share of cost that goes to delivering the core good or service, per the same unnamed study",
+      "timestamp": "01:17:46",
+      "said": "core is only 26% of the cost of the company",
+      "verified": true
+    }
+  ],
+  "score": 3.6,
+  "slug": "ep324-coordination-tax-audit",
+  "episode": {
+    "slug": "holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324",
+    "title": "Holiday Special: Answering the Hardest Questions We've Ever Asked | EP #324",
+    "number": 324,
+    "date": "2026-12-28",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324"
+  },
+  "tool_slug": null,
+  "created": "2026-12-28T19:29:57+00:00"
+}

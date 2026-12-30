@@ -1,0 +1,37 @@
+{
+  "slug": "ep324-morning-triage-sheet",
+  "kind": "tool",
+  "title": "Morning Triage Sheet",
+  "one_liner": "Paste last night's agent findings and get a ranked reading queue that fits the time you have.",
+  "headline": "Paste your agents' overnight findings, set your reading minutes, and see what to read today, which findings look like duplicates, and what each one still lacks.",
+  "episode": {
+    "slug": "holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324",
+    "title": "Holiday Special: Answering the Hardest Questions We've Ever Asked | EP #324",
+    "number": 324,
+    "date": "2026-12-28",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324"
+  },
+  "timestamp": "00:29:24",
+  "idea_score": 3.9,
+  "version": 1,
+  "status": "ready",
+  "scores": {
+    "works": 8,
+    "fidelity": 8,
+    "wow": 7,
+    "ux": 7,
+    "code": 8,
+    "honesty": 9
+  },
+  "overall": 7.75,
+  "created": "2026-12-28T19:19:52+00:00",
+  "updated": "2026-12-28T19:19:52+00:00",
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-28T19:19:52+00:00",
+      "overall": 7.75,
+      "summary": "This is a focused, honest tool that fits the idea well: the movable 'Read today' line, the duplicate grouping with its number-mismatch warning and the send-back template are all useful. All five acceptance lines pass on reading the code against the screenshots and smoke results (I did not run it myself), and the two podcast figures are correctly attributed. The main limits are that the text-matching rules can misjudge findings, ranking knows little about importance, and the phone's first screen does not reach the cut line."
+    }
+  ]
+}

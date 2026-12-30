@@ -1,0 +1,37 @@
+{
+  "slug": "ep324-eighty-pill-puzzle",
+  "kind": "demo",
+  "title": "Eighty-Pill Puzzle",
+  "one_liner": "Give a simulated person 80 supplements at once, then try to work out which ones actually do anything.",
+  "headline": "Switch 80 made-up capsules on and off for a simulated person, flag the ones you think help, and see how three testing methods handle the same puzzle.",
+  "episode": {
+    "slug": "holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324",
+    "title": "Holiday Special: Answering the Hardest Questions We've Ever Asked | EP #324",
+    "number": 324,
+    "date": "2026-12-28",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324"
+  },
+  "timestamp": "01:37:13",
+  "idea_score": 4.55,
+  "version": 1,
+  "status": "ready",
+  "scores": {
+    "works": 8,
+    "fidelity": 9,
+    "wow": 7,
+    "ux": 7,
+    "code": 8,
+    "honesty": 9
+  },
+  "overall": 7.95,
+  "created": "2026-12-28T19:29:57+00:00",
+  "updated": "2026-12-28T19:29:57+00:00",
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-28T19:29:57+00:00",
+      "overall": 7.95,
+      "summary": "A faithful, clearly labeled and visually distinctive take on the episode's question, with a nice twist in the capsules that improve only the blood marker; the two podcast figures match IDEA.json and I found no blocking defect. The weakest part is the visitor's own play, which is slow and hard to reason about before Reveal, and the method comparison sits well below the main area. I could not run code, so the advance, reveal and method results were checked by reading the code alongside the smoke test and screenshots."
+    }
+  ]
+}

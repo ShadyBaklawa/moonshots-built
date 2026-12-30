@@ -1,0 +1,46 @@
+{
+  "title": "Eighty-Pill Puzzle",
+  "one_liner": "Give a simulated person 80 supplements at once, then try to work out which ones actually do anything.",
+  "timestamp": "01:37:13",
+  "speaker": "Salim",
+  "context": "Salim asks how Peter knows which of many longevity interventions works. Peter admits not knowing, and says the proper method would be stopping everything and adding one at a time.",
+  "demo": "The visitor sees a wall of 80 fictional capsules and a simulated person with two readouts: a noisy blood marker and true function. They switch capsules on or off, advance month by month and try to name the few that help. They can compare 'take everything', 'one at a time' and 'split into random groups', then reveal the hidden answers, including capsules that improve the marker but not the person.",
+  "data_plan": "Fully simulated and labeled as such: hidden effects, interactions and noise come from a seeded random generator. The number of supplements and the testing rhythm come from the episode.",
+  "feasibility": 5,
+  "wow": 4,
+  "fidelity": 5,
+  "novelty": 4,
+  "related_existing": null,
+  "risks": "It must not look like health advice. Use invented capsule names, no real supplements or doses, and a clear note that all effects are made up. Avoid implying anything about Peter's actual health.",
+  "figures": [
+    {
+      "value": "80",
+      "meaning": "different supplements or medicines combined that Peter says they take",
+      "timestamp": "01:34:50",
+      "said": "I'm taking 80 different supplements or meds combined",
+      "verified": true
+    },
+    {
+      "value": "once a month",
+      "meaning": "roughly how often Peter says they get blood tests when optimizing",
+      "timestamp": "01:34:50",
+      "said": "I get my blood tested probably once a month",
+      "verified": true
+    }
+  ],
+  "acceptance": [
+    "Clicking capsules on or off and advancing a month adds a new point to both the marker chart and the function chart.",
+    "Running 'take everything' and 'one at a time' shows how many months each took and how many helpful capsules were correctly identified.",
+    "The reveal button marks each capsule as helpful, useless, harmful or marker-only, and scores the visitor's guesses.",
+    "The page says that all capsules and effects are fictional and that it is not health advice.",
+    "On a phone, all 80 capsules can be tapped and the charts are readable without sideways scrolling."
+  ],
+  "score": 4.55,
+  "episode": {
+    "slug": "holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324",
+    "title": "Holiday Special: Answering the Hardest Questions We've Ever Asked | EP #324",
+    "number": 324,
+    "date": "2026-12-28",
+    "url": "https://podscripts.co/podcasts/moonshots-with-peter-diamandis/holiday-special-answering-the-hardest-questions-we-ve-ever-asked-ep-324"
+  }
+}
