@@ -218,3 +218,4 @@
 {"at": "2026-12-28T19:25:32+00:00", "label": "review:ep324-eighty-pill-puzzle", "est_cost_usd": 0.2297, "turns": 12, "subtype": "success"}
 {"at": "2026-12-28T19:28:52+00:00", "label": "build:ep324-eighty-pill-puzzle:fix1", "est_cost_usd": 0.7511, "turns": 74, "subtype": "success"}
 {"at": "2026-12-28T19:29:57+00:00", "label": "review:ep324-eighty-pill-puzzle", "est_cost_usd": 0.229, "turns": 11, "subtype": "success"}
+{"at": "2026-12-30T14:33:10+00:00", "label": "review:ep308-meltdown-monday", "est_cost_usd": 0.0, "turns": 1, "subtype": "success"}
